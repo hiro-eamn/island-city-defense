@@ -4740,7 +4740,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
+  [['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
    ['2026年11月23日','ゲームの名前が「LASTLAND アイランドシティ最後の灯火」になりました。開いたときに、新しいキービジュアルが出てからタイトル画面に切り替わります。タイトル画面の色も、夜空とオーロラ、街明かりの金色に合わせました（ゆっくり動くオーロラと星、金色に光るロゴ）。新しい版があるときは、キービジュアルの裏で読み直すようにしました'],
    ['2026年11月23日','カジノのスロットを本格的に作り直し：リールを自分のボタンで止める（おまかせも選べる）、絵のならびが決まった本物式のリール、777確定のBONUSランプ、毎日変わる設定1〜6（次の日に発表）、差枚のグラフ、777の履歴、スペック表。777が前より出やすくなりました（配当は同じ）'],
@@ -4851,7 +4851,7 @@ function fsTip(){ // shown where the browser cannot go full screen
   elTip.classList.remove('off');
 }
 function setPause(v){
-  if(!me.inGame||KIDS.over||LQ.open||SHIFT.over)return;
+  if(!me.inGame||KIDS.over||LQ.open||SHIFT.over||(typeof CAS!=='undefined'&&CAS.inG))return;   // the casino stops the game by itself; the pause key must not start it again behind the tables
   paused=v;elPause.classList.toggle('off',!v);var sb=document.getElementById('pzSnd');if(sb)sb.textContent='音：'+(soundOn?'ON':'OFF');var hb=document.getElementById('pzHero');if(hb)hb.textContent='キャラモード：'+(HERO.on?'ON':'OFF');firing=false;mouseDown=false;adsHeld=false;keys={};
   elPause.querySelector('.n').textContent=NET.mode==='coop'?'協力プレイ中は、ほかの人のためにゲームは止まりません。':'ゲームを止めています。';
   try{if(ac&&NET.mode!=='coop'){if(v)ac.suspend();else ac.resume();}}catch(e){}
@@ -9556,6 +9556,21 @@ function bugMemo(m){ // the last few things that went wrong, kept on this device
 }
 window.addEventListener('error',function(e){bugMemo((e.message||'error')+' @'+(e.lineno||0)+':'+(e.colno||0));});
 var frameErrT=-99,pzW=0;
+/* the picture can stop for good when the phone takes the 3D context away (memory, a long spell in the background). Say so and offer a way back instead of a frozen screen */
+(function(){
+  var cv=renderer.domElement,lt=0,ov=null;
+  function gone(){try{return renderer.getContext().isContextLost();}catch(e){return false;}}
+  function show(){
+    if(ov||!gone())return;
+    ov=document.createElement('div');ov.id='glLost';ov.style.cssText='position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:rgba(8,18,27,.93);text-align:center;color:#fff;font:700 16px/1.6 sans-serif';
+    var t=document.createElement('div');t.textContent='画面の描画が止まりました（メモリ不足や、長いあいだ裏に回したときに起こります）。コインやこれまでの記録は残っています（いまのゲームは最初からになります）。';t.style.maxWidth='460px';
+    var b=document.createElement('button');b.type='button';b.textContent='読み込み直す';b.style.cssText='height:52px;padding:0 28px;border-radius:26px;border:2px solid #ffb000;background:rgba(255,176,0,.2);color:#ffd24a;font:700 17px sans-serif';
+    b.addEventListener('click',function(){try{location.reload();}catch(e){}});
+    ov.appendChild(t);ov.appendChild(b);document.body.appendChild(ov);
+  }
+  cv.addEventListener('webglcontextlost',function(e){try{e.preventDefault();}catch(_){}bugMemo('3D context lost');clearTimeout(lt);lt=setTimeout(show,4000);});
+  cv.addEventListener('webglcontextrestored',function(){clearTimeout(lt);if(ov){ov.remove();ov=null;}bugMemo('3D context restored');});
+})();
 function frameErr(e){
   var m=String(e&&e.message||e)+' '+String(e&&e.stack||'').split('\n').slice(1,3).join(' ').replace(/\s+/g,' ');
   if(window.__g)window.__g.err=m;
