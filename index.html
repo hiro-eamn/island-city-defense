@@ -9527,8 +9527,8 @@ bigEl.addEventListener('pointermove',function(e){
 function bigUp(e){delete bigP[e.pointerId];bigPinch=0;}
 bigEl.addEventListener('pointerup',bigUp);bigEl.addEventListener('pointercancel',bigUp);
 bigEl.addEventListener('wheel',function(e){e.preventDefault();bigZ=clamp(bigZ*(e.deltaY<0?1.25:0.8),1,10);drawBig();},{passive:false});
-function hold(b,fn){b.addEventListener('pointerdown',function(e){e.preventDefault();fn(true);try{b.setPointerCapture(e.pointerId);}catch(_){}});
-  b.addEventListener('pointerup',function(){fn(false);});b.addEventListener('pointercancel',function(){fn(false);});}
+function hold(b,fn){b._fn=fn;b._pid=null;b.addEventListener('pointerdown',function(e){e.preventDefault();b._pid=e.pointerId;fn(true);try{b.setPointerCapture(e.pointerId);}catch(_){}});
+  b.addEventListener('pointerup',function(){b._pid=null;fn(false);});b.addEventListener('pointercancel',function(){b._pid=null;fn(false);});}
 hold(bUp,function(v){heliUp=v;});hold(bDn,function(v){heliDn=v;});
 window.addEventListener('keydown',function(e){if(e.target&&(e.target.id==='nm'||e.target.id==='rid'))return;if(KIDS.over){e.preventDefault();return;}keys[e.code]=true;if(e.code==='KeyR')startReload();if(e.code==='KeyE'||e.code==='KeyF')useReq=true;if(e.code==='KeyM')toggleMap();if(e.code==='KeyP')setPause(!paused);if(e.code==='KeyV')setTps(!tps);if(me.inGame&&NET.mode==='coop'){if(e.code==='KeyY'){elChatP.classList.toggle('off');try{if(document.exitPointerLock)document.exitPointerLock();}catch(_){}}if(e.code==='KeyN')vcToggle();}if(e.code==='Tab'){e.preventDefault();if(me.inGame){try{if(document.exitPointerLock)document.exitPointerLock();}catch(_){}openSocial(0);}}if(e.code==='KeyB')setPack(!packOpen);if(e.code==='KeyQ')swapWeapon();if(e.code==='KeyH')useBand();if(e.code==='KeyJ')useKit();if(e.code==='KeyG')throwNade();if(e.code==='Digit1')takeItem(0);if(e.code==='Digit2')takeItem(1);if(e.code==='Digit3')takeItem(2);if(e.code==='KeyT'){auto=!auto;showAuto();}if(e.code==='Space')e.preventDefault();});
 window.addEventListener('keyup',function(e){keys[e.code]=false;});
@@ -9539,12 +9539,22 @@ function tClear(keep){
   if(lookId!==null&&lookId!==keep)lookId=null;
   if(fireId!==null&&fireId!==keep){fireId=null;firing=false;bF.classList.remove('on');}
   if(lookPid!==null&&lookPid!==keep){lookPid=null;lookV.x=lookV.y=0;lookKnob.style.transform='';}
-  heliUp=false;heliDn=false;
+  [bUp,bDn].forEach(function(b){if(b._pid!==null&&b._pid!==undefined&&b._pid!==keep){b._pid=null;b._fn(false);}});
 }
-window.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'&&e.isPrimary)tClear(e.pointerId);},true);   // a first finger means no other finger is on the glass
+var tLast=null;
+window.addEventListener('pointerdown',function(e){if(e.pointerType!=='touch')return;tLast=e.pointerId;if(!('ontouchstart' in window)&&e.isPrimary)tClear(e.pointerId);},true);
+window.addEventListener('touchstart',function(e){ // one finger on the glass: whatever else the game still holds is stale
+  if(!e.touches||e.touches.length!==1)return;
+  tClear(tLast);
+  if(tLast!==null&&lookId===tLast&&moveId===null&&lk.x<window.innerWidth*0.45){ // it landed on the left while the stick was still taken by a ghost: it is the stick
+    lookId=null;autoRun=false;runArm=false;joyEl.classList.remove('lock');moveId=tLast;mo.x=lk.x;mo.y=lk.y;joyEl.style.left=mo.x+'px';joyEl.style.top=mo.y+'px';joyEl.classList.remove('off');knob.style.transform='';
+  }
+},true);
+function tNone(e){if(e.touches&&e.touches.length===0)tClear();}   // no finger left: nothing is held
+window.addEventListener('touchend',tNone,true);window.addEventListener('touchcancel',tNone,true);
 function tGone(e){
   if(e.pointerType==='mouse')return;var id=e.pointerId;
-  setTimeout(function(){if(moveId===id||lookId===id||fireId===id||lookPid===id){tUp({pointerType:'touch',pointerId:id});fUp({pointerId:id});lookUp({pointerId:id});}},0);   // the lift went to some other element (a menu that opened under the finger)
+  setTimeout(function(){if(moveId===id||lookId===id||fireId===id||lookPid===id){tUp({pointerType:'touch',pointerId:id});fUp({pointerId:id});lookUp({pointerId:id});}[bUp,bDn].forEach(function(b){if(b._pid===id){b._pid=null;b._fn(false);}});},0);   // the lift went to some other element (a menu that opened under the finger)
 }
 window.addEventListener('pointerup',tGone,true);window.addEventListener('pointercancel',tGone,true);
 function tAway(){tClear();autoRun=false;joy.x=joy.y=0;joyEl.classList.add('off');joyEl.classList.remove('lock');keys={};mouseDown=false;adsHeld=false;}
