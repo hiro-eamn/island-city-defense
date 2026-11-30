@@ -9478,7 +9478,7 @@ var bigEl=$('bigmap'),bctx=bigEl.getContext('2d'),bigOpen=false,bigZ=1,bigCx=0,b
 (function(){
   var st=document.createElement('style');
   st.textContent='#bigbar{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:10;display:flex;gap:8px}'+
-    '#bigbar button{height:40px;min-width:44px;padding:0 12px;font:700 15px var(--body);color:var(--ink);background:rgba(8,18,27,.9);border:1px solid rgba(255,255,255,.55);border-radius:6px;touch-action:none}';
+    '#bigbar button{height:40px;min-width:44px;padding:0 12px;white-space:nowrap;font:700 15px var(--body);color:var(--ink);background:rgba(8,18,27,.9);border:1px solid rgba(255,255,255,.55);border-radius:6px;touch-action:none}';
   document.head.appendChild(st);bigBar.id='bigbar';bigBar.className='off';document.body.appendChild(bigBar);
   [['bmIn','＋',function(){bigZ=Math.min(10,bigZ*1.6);}],['bmOut','－',function(){bigZ=Math.max(1,bigZ/1.6);}],['bmMe','現在地',function(){bigCx=me.x;bigCz=me.z;if(bigZ<3)bigZ=3;}],['bmX','✕ 閉じる',function(){toggleMap(false);}]].forEach(function(b){
     var e=document.createElement('button');e.type='button';e.id=b[0];e.textContent=b[1];e.addEventListener('pointerdown',function(ev){ev.preventDefault();ev.stopPropagation();b[2]();if(bigOpen)drawBig();});bigBar.appendChild(e);});
@@ -9486,7 +9486,7 @@ var bigEl=$('bigmap'),bctx=bigEl.getContext('2d'),bigOpen=false,bigZ=1,bigCx=0,b
 function toggleMap(v){
   bigOpen=v===undefined?!bigOpen:v;bigEl.classList.toggle('off',!bigOpen);['bView','bPause','bFull'].forEach(function(id){var b=$(id);if(b)b.style.visibility=bigOpen?'hidden':'';});   // the map's own buttons take that spot
   bigBar.classList.toggle('off',!bigOpen);
-  if(bigOpen){setMap();bigZ=1;bigCx=MPX;bigCz=MPZ;bigP={};drawBig();}
+  if(bigOpen){setMap();bigZ=1;bigCx=MPX;bigCz=MPZ;bigP={};drawBig();var br=bigEl.getBoundingClientRect();bigBar.style.top=br.top>60?Math.max(8,Math.round(br.top-48))+'px':'';}   // held upright the map sits lower: its buttons go just above it instead of over the minimap
 }
 function drawBig(){
   setMap();
