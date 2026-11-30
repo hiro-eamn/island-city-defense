@@ -3560,6 +3560,7 @@ function engine(on,kind){ // one running-engine voice, retuned every frame
   }catch(_){eng=null;}
 }
 function enterVeh(V){
+  if(autoRun){autoRun=false;if(moveId===null){joy.x=joy.y=0;joyEl.classList.add('off');joyEl.classList.remove('lock');}}   // the run lock does not carry over into the driving seat
   myVeh=V;V.occ=true;camYaw=V.yaw;vLookYaw=0;vLookPitch=0;vSetYaw=me.yaw;me.pitch=0;firing=false;adsTog=false;me.reload=0;
   sClick(0,700,0.3);burst({dur:0.12,type:'lowpass',f:300,v:0.3,t0:0.05});engine(true,V.type);
   if(KIDS.on)banner((V.boost?'スポーツカー':VT[V.type].name)+'に のったよ','しゅっぱつ！',2.2);else banner((V.boost?'スポーツカー':VT[V.type].name)+'に乗った','乗ったまま、見ている方向へ撃てます（視点を回せば横や後ろも）',2.6);
@@ -4739,7 +4740,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
+  [['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
    ['2026年11月23日','ゲームの名前が「LASTLAND アイランドシティ最後の灯火」になりました。開いたときに、新しいキービジュアルが出てからタイトル画面に切り替わります。タイトル画面の色も、夜空とオーロラ、街明かりの金色に合わせました（ゆっくり動くオーロラと星、金色に光るロゴ）。新しい版があるときは、キービジュアルの裏で読み直すようにしました'],
    ['2026年11月23日','カジノのスロットを本格的に作り直し：リールを自分のボタンで止める（おまかせも選べる）、絵のならびが決まった本物式のリール、777確定のBONUSランプ、毎日変わる設定1〜6（次の日に発表）、差枚のグラフ、777の履歴、スペック表。777が前より出やすくなりました（配当は同じ）'],
@@ -9415,6 +9416,7 @@ function look(dx,dy,s){
 function mouseBtn(e){mouseDown=!!(e.buttons&1);adsHeld=!!(e.buttons&2);}
 TE.addEventListener('pointerdown',function(e){
   if(!me.inGame)return;e.preventDefault();
+  if(bigOpen)toggleMap(false);
   if(e.pointerType==='mouse'){
     mouseBtn(e);lk.x=e.clientX;lk.y=e.clientY;
     if(document.pointerLockElement!==TE){try{var p=TE.requestPointerLock();if(p&&p.catch)p.catch(function(){});}catch(_){}}
@@ -9482,7 +9484,8 @@ var bigEl=$('bigmap'),bctx=bigEl.getContext('2d'),bigOpen=false,bigZ=1,bigCx=0,b
     var e=document.createElement('button');e.type='button';e.id=b[0];e.textContent=b[1];e.addEventListener('pointerdown',function(ev){ev.preventDefault();ev.stopPropagation();b[2]();if(bigOpen)drawBig();});bigBar.appendChild(e);});
 })();
 function toggleMap(v){
-  bigOpen=v===undefined?!bigOpen:v;bigEl.classList.toggle('off',!bigOpen);['bView','bPause','bFull'].forEach(function(id){var b=$(id);if(b)b.style.visibility=bigOpen?'hidden':'';});   // the map's own buttons take that spotbigBar.classList.toggle('off',!bigOpen);
+  bigOpen=v===undefined?!bigOpen:v;bigEl.classList.toggle('off',!bigOpen);['bView','bPause','bFull'].forEach(function(id){var b=$(id);if(b)b.style.visibility=bigOpen?'hidden':'';});   // the map's own buttons take that spot
+  bigBar.classList.toggle('off',!bigOpen);
   if(bigOpen){setMap();bigZ=1;bigCx=MPX;bigCz=MPZ;bigP={};drawBig();}
 }
 function drawBig(){
@@ -9529,7 +9532,48 @@ function hold(b,fn){b.addEventListener('pointerdown',function(e){e.preventDefaul
 hold(bUp,function(v){heliUp=v;});hold(bDn,function(v){heliDn=v;});
 window.addEventListener('keydown',function(e){if(e.target&&(e.target.id==='nm'||e.target.id==='rid'))return;if(KIDS.over){e.preventDefault();return;}keys[e.code]=true;if(e.code==='KeyR')startReload();if(e.code==='KeyE'||e.code==='KeyF')useReq=true;if(e.code==='KeyM')toggleMap();if(e.code==='KeyP')setPause(!paused);if(e.code==='KeyV')setTps(!tps);if(me.inGame&&NET.mode==='coop'){if(e.code==='KeyY'){elChatP.classList.toggle('off');try{if(document.exitPointerLock)document.exitPointerLock();}catch(_){}}if(e.code==='KeyN')vcToggle();}if(e.code==='Tab'){e.preventDefault();if(me.inGame){try{if(document.exitPointerLock)document.exitPointerLock();}catch(_){}openSocial(0);}}if(e.code==='KeyB')setPack(!packOpen);if(e.code==='KeyQ')swapWeapon();if(e.code==='KeyH')useBand();if(e.code==='KeyJ')useKit();if(e.code==='KeyG')throwNade();if(e.code==='Digit1')takeItem(0);if(e.code==='Digit2')takeItem(1);if(e.code==='Digit3')takeItem(2);if(e.code==='KeyT'){auto=!auto;showAuto();}if(e.code==='Space')e.preventDefault();});
 window.addEventListener('keyup',function(e){keys[e.code]=false;});
-window.addEventListener('blur',function(){keys={};mouseDown=false;adsHeld=false;});
+window.addEventListener('blur',function(){keys={};mouseDown=false;adsHeld=false;tClear();});
+/* ---------- controls that mend themselves (2026-11-30): a finger whose lift the page never heard of used to hold the stick, the view or the trigger for good ---------- */
+function tClear(keep){
+  if(moveId!==null&&moveId!==keep){moveId=null;runArm=false;if(!autoRun){joy.x=joy.y=0;joyEl.classList.add('off');joyEl.classList.remove('lock');}}
+  if(lookId!==null&&lookId!==keep)lookId=null;
+  if(fireId!==null&&fireId!==keep){fireId=null;firing=false;bF.classList.remove('on');}
+  if(lookPid!==null&&lookPid!==keep){lookPid=null;lookV.x=lookV.y=0;lookKnob.style.transform='';}
+  heliUp=false;heliDn=false;
+}
+window.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'&&e.isPrimary)tClear(e.pointerId);},true);   // a first finger means no other finger is on the glass
+function tGone(e){
+  if(e.pointerType==='mouse')return;var id=e.pointerId;
+  setTimeout(function(){if(moveId===id||lookId===id||fireId===id||lookPid===id){tUp({pointerType:'touch',pointerId:id});fUp({pointerId:id});lookUp({pointerId:id});}},0);   // the lift went to some other element (a menu that opened under the finger)
+}
+window.addEventListener('pointerup',tGone,true);window.addEventListener('pointercancel',tGone,true);
+function tAway(){tClear();autoRun=false;joy.x=joy.y=0;joyEl.classList.add('off');joyEl.classList.remove('lock');keys={};mouseDown=false;adsHeld=false;}
+document.addEventListener('visibilitychange',function(){if(document.hidden)tAway();});window.addEventListener('pagehide',tAway);
+function bugMemo(m){ // the last few things that went wrong, kept on this device and shown small in the pause menu
+  try{if(typeof KIDS!=='undefined'&&KIDS.on)return;var a=JSON.parse(localStorage.getItem('ic_err')||'[]');m=String(m).slice(0,170);
+    if(a.length&&a[a.length-1].m===m)a[a.length-1].n=(a[a.length-1].n||1)+1;else a.push({t:(function(d){function z(n){return (n<10?'0':'')+n;}return (d.getMonth()+1)+'/'+d.getDate()+' '+z(d.getHours())+':'+z(d.getMinutes());})(new Date()),m:m});
+    while(a.length>6)a.shift();localStorage.setItem('ic_err',JSON.stringify(a));}catch(e){}
+}
+window.addEventListener('error',function(e){bugMemo((e.message||'error')+' @'+(e.lineno||0)+':'+(e.colno||0));});
+var frameErrT=-99,pzW=0;
+function frameErr(e){
+  var m=String(e&&e.message||e)+' '+String(e&&e.stack||'').split('\n').slice(1,3).join(' ').replace(/\s+/g,' ');
+  if(window.__g)window.__g.err=m;
+  if(now-frameErrT>5){frameErrT=now;bugMemo('frame: '+m);try{console.error(e);}catch(_){}}
+  try{drawScene(true);}catch(_){}
+}
+setInterval(function(){
+  if(!(INTRO.t>0))document.documentElement.classList.remove('intro');   // the opening flight hides every button; never past its end
+  if(!me.inGame||!paused){pzW=0;return;}
+  var pe=document.getElementById('pzErr'),bx=elPause&&elPause.querySelector('.box');
+  if(!pe&&bx){pe=document.createElement('div');pe.id='pzErr';pe.style.cssText='grid-column:1/-1;font:500 10px/1.3 var(--body);color:var(--dim);word-break:break-all;text-align:left';bx.appendChild(pe);}
+  if(pe){var a=[];try{a=JSON.parse(localStorage.getItem('ic_err')||'[]');}catch(e){}pe.textContent=a.length?('不具合メモ '+a.length+'件：'+a[a.length-1].t+' '+a[a.length-1].m):'';}
+  if(KIDS.over||LQ.open||SHIFT.over||(typeof CAS!=='undefined'&&CAS.inG)){pzW=0;return;}
+  var W=window.innerWidth,H=window.innerHeight,bare=true;
+  [[0.5,0.5],[0.2,0.6],[0.8,0.6]].forEach(function(q){var e=document.elementFromPoint(W*q[0],H*q[1]);if(e&&e!==TE&&e.id!=='c'&&!(e.closest&&e.closest('.hud,.btn')))bare=false;});
+  if(!bare){pzW=0;return;}
+  if(++pzW>=3){pzW=0;paused=false;try{if(ac)ac.resume();}catch(e){}bugMemo('paused with no menu on screen: released');}   // the game was stopped and nothing on screen could start it again
+},500);
 
 /* ---------- HUD ---------- */
 var el={hp:$('hpbar'),hpt:$('hptxt'),wave:$('wave'),mates:$('mates'),zone:$('zone'),net:$('net'),banner:$('banner'),cross:$('cross'),hurt:$('hurt'),ammo:$('ammoN'),netline:$('netline')};
@@ -9850,6 +9894,9 @@ function drawScene(withGun){
 }
 function frame(tms,manual){
   if(manual!==true)requestAnimationFrame(frame);
+  try{frame1(tms);}catch(e){frameErr(e);}
+}
+function frame1(tms){
   var dt=Math.min(0.05,(tms-last)/1000),i;last=tms;if(!(dt>0))dt=0.016;dt=fxTime(dt);now+=dt;
   skyU.uTime.value=seaU.uTime.value=windU.value=now;
   if(paused&&me.inGame&&NET.mode!=='coop'){now-=dt;drawScene(true);return;}
