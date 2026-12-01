@@ -778,6 +778,7 @@ function shopFront(p,h,title,sub,roadDist){ // entrance canopy, glazed lobby and
 /* ---------- other places reached by warp: dome district, stadium city, shopping mall; plus gates, the key-only car park, Forest Place gate ---------- */
 var ZONES=[{i:0,n:'アイランドシティ',p:ISL,x:0,z:0}],WARPS=[],PARK=null,MALL=null,KEYSPOTS=[],FPC=null,FPG=null;
 D.poi.forEach(function(q){if(q[0].indexOf('フォレストプレイス')>=0)FPC=[q[1]/10,q[2]/10];});
+var SEGS=[];   // where the standing scooters wait: [x,z,yaw]
 function zoneOf(x,z){ // which walkable area a point belongs to
   if(ZONES.length<2||(Math.abs(x)<3200&&Math.abs(z)<3200))return ZONES[0];
   var b=ZONES[0],bd=9e6;for(var i=1;i<ZONES.length;i++){var d=(x-ZONES[i].x)*(x-ZONES[i].x)+(z-ZONES[i].z)*(z-ZONES[i].z);if(d<bd){bd=d;b=ZONES[i];}}
@@ -936,26 +937,105 @@ function buildZones(W,roofM,AOP,ROADS,cars,signals){
   var pc=addCol(rect(pgx,pgz,1.4,1.4),14);pc.nn=true;
   WARPS.push({x:pgx-3,z:pgz,to:[NAGA[0],NAGA[1]+118,0],label:'ピースワープ',need:null,peace:true});
   KEYSPOTS.push([pgx-8,pgz+6,0.4]);
-  // ---- stadium city
-  ground(NAGA[0],NAGA[1],560,500,'スタジアムシティ（長崎）');
-  var cxn=NAGA[0],czn=NAGA[1],GRa=[0.95,1.05,0.9],GRb=[0.78,0.9,0.74],SEAT=rgb(0x1f4f9a),CONC=rgb(0xb9b6ae);
+  // ---- stadium city, laid out after the real place: the pitch in the middle, the hotel standing as the north stand, the arena and the office block to the west,
+  //      shops and the hot spring to the east, the river road along the south and the tram along the north. Standing scooters wait at marked bays (SEGS)
+  ground(NAGA[0],NAGA[1],660,540,'スタジアムシティ（長崎）');
+  var cxn=NAGA[0],czn=NAGA[1],GRa=[0.95,1.05,0.9],GRb=[0.78,0.9,0.74],SEAT=rgb(0x1f4f9a),SEAT2=rgb(0xd9731c),CONC=rgb(0xb9b6ae),LN=[0.9,0.9,0.88];
+  var WHn=[0.92,0.93,0.95],DKn=[0.05,0.055,0.06],STn=[0.4,0.41,0.43],WDn=rgb(0x8a6a48),BLn=rgb(0x2f8fd0),nG=new GB(),zw=new MB(),PLs=new THREE.PlaneGeometry(1,1),q5,q6;
+  function nSign(x,y,z,ry,w,h,t1,t2,bg,fg){var big=w>20,m=new THREE.MeshBasicMaterial({map:signTex(big?1024:512,big?256:128,t1,t2||'',bg||'#0b1a3a',fg||'#e07a1f')});m.color.setRGB(0.9,0.9,0.9);
+    var pl=new THREE.Mesh(PLs,m);pl.scale.set(w,h,1);pl.position.set(cxn+x,y,czn+z);pl.rotation.y=ry;scene.add(pl);return pl;}
+  function nCol(x,z,w,d,h){var c=addCol(rect(cxn+x,czn+z,w,d),h);c.nn=true;return c;}
+  function nBox(w,h,d,x,y,z,col){nG.box(w,h,d,cxn+x,y,czn+z,col);}
+  function nCyl(ra,rb,h,x,y,z,col,seg){nG.cyl(ra,rb,h,seg||8,cxn+x,y,czn+z,col);}
+  function nBay(x,z,n,a,sx2,sz2){ // a painted bay with n scooters side by side and a small sign
+    var along=Math.abs(Math.sin(a))>0.5;cap(zl,rect(cxn+x,czn+z,along?2.6:n*1.7+1,along?n*1.7+1:2.6),0,[0.2,0.45,0.95],0.2);
+    for(var k=0;k<n;k++){var o=(k-(n-1)/2)*1.7;SEGS.push([cxn+x+(along?0:o),czn+z+(along?o:0),a]);}
+    var px=x+(along?0:-(n*0.85+1.1)),pz=z+(along?-(n*0.85+1.1):0);nCyl(0.05,0.05,2.5,px,1.25,pz,STn);nSign(px+(sx2||0)*0.06,2.8,pz+(sz2===undefined?1:sz2)*0.06,a,2.4,0.6,'SEGWAY','のりば','#1f4f9a','#ffffff');
+  }
+  // the pitch: mown stripes, lines, goals, corner flags, boards round the touchline
   for(i=0;i<10;i++)cap(zgr,rect(cxn-47.25+i*10.5,czn,10.5,68),0,i%2?GRa:GRb,0.2);
-  [[0,-34,105,0.3],[0,34,105,0.3],[-52.5,0,0.3,68],[52.5,0,0.3,68],[0,0,0.3,68],[-36,0,0.3,40.3],[36,0,0.3,40.3],[-44.25,-20.15,16.5,0.3],[-44.25,20.15,16.5,0.3],[44.25,-20.15,16.5,0.3],[44.25,20.15,16.5,0.3]].forEach(function(l){cap(zl,rect(cxn+l[0],czn+l[1],l[2],l[3]),0,[0.9,0.9,0.88],0.2);});
+  [[0,-36.75,117,5.5],[0,36.75,117,5.5],[-55.5,0,6,68],[55.5,0,6,68]].forEach(function(l){cap(zgr,rect(cxn+l[0],czn+l[1],l[2],l[3]),0,GRb,0.2);});
+  [[0,-34,105,0.3],[0,34,105,0.3],[-52.5,0,0.3,68],[52.5,0,0.3,68],[0,0,0.3,68],[-36,0,0.3,40.3],[36,0,0.3,40.3],[-44.25,-20.15,16.5,0.3],[-44.25,20.15,16.5,0.3],[44.25,-20.15,16.5,0.3],[44.25,20.15,16.5,0.3]].forEach(function(l){cap(zl,rect(cxn+l[0],czn+l[1],l[2],l[3]),0,LN,0.2);});
   var cc=[];for(i=0;i<28;i++)cc.push([cxn+Math.cos(i/28*6.283)*9.15,czn+Math.sin(i/28*6.283)*9.15]);
-  for(i=0;i<28;i++){var a1=cc[i],b1=cc[(i+1)%28];cap(zl,[a1,b1,[cxn+(b1[0]-cxn)*0.965,czn+(b1[1]-czn)*0.965],[cxn+(a1[0]-cxn)*0.965,czn+(a1[1]-czn)*0.965]],0,[0.9,0.9,0.88],0.2);}
-  [-1,1].forEach(function(sd){ // stands on all four sides, corners left open as ways onto the pitch
-    for(i=0;i<11;i++){
-      mbBox(W.plain,cxn,0,czn+sd*(41+i*2.3),112,1.2+i*1.25,2.3,0,i%3===2?CONC:SEAT);mbBox(W.plain,cxn+sd*(59.5+i*2.3),0,czn,2.3,1.2+i*1.25,62,0,i%3===2?CONC:SEAT);
-    }
-    addCol(rect(cxn,czn+sd*52.5,112,25.5),15);addCol(rect(cxn+sd*71,czn,25.5,62),15);AOP.push([rect(cxn,czn+sd*52.5,112,25.5),15]);AOP.push([rect(cxn+sd*71,czn,25.5,62),15]);
-    mbBox(roofM,cxn,21,czn+sd*52,118,0.6,30,0,[1.3,1.3,1.32]);for(i=-2;i<=2;i++)mbBox(W.plain,cxn+i*26,0,czn+sd*65.5,0.9,21,0.9,0,[0.8,0.8,0.82]);
+  for(i=0;i<28;i++){var a1=cc[i],b1=cc[(i+1)%28];cap(zl,[a1,b1,[cxn+(b1[0]-cxn)*0.965,czn+(b1[1]-czn)*0.965],[cxn+(a1[0]-cxn)*0.965,czn+(a1[1]-czn)*0.965]],0,LN,0.2);}
+  [-1,1].forEach(function(sd){
     mbBox(W.plain,cxn+sd*49.5,0,czn,0.12,2.44,0.12,0,WH);[-3.66,3.66].forEach(function(gz2){mbBox(W.plain,cxn+sd*52.5,0,czn+gz2,0.12,2.44,0.12,0,WH);});mbBox(W.plain,cxn+sd*52.5,2.44,czn,0.12,0.12,7.44,0,WH);
+    [-1,1].forEach(function(s2){nCyl(0.03,0.03,1.5,sd*52.5,0.75,s2*34,WHn,6);nBox(0.4,0.3,0.03,sd*52.5+0.2,1.35,s2*34,SEAT2);});
+    for(var q=-5;q<5;q++)nBox(9.7,0.9,0.2,q*10+5,0.6,sd*38.4,[SEAT,WHn,SEAT2][(q+6)%3]);
+    for(q=-3;q<3;q++)nBox(0.2,0.9,9.7,sd*57.4,0.6,q*10+5,[SEAT2,SEAT,WHn][(q+6)%3]);
+    nCol(0,sd*38.4,100,0.4,1);nCol(sd*57.4,0,0.4,60,1);
   });
-  blk(rect(cxn,czn-98,150,26),62,'resi',WH);blk(rect(cxn+150,czn-70,46,46),56,'office',[0.85,0.92,1]);blk(rect(cxn-170,czn+40,80,110),22,'shed',[0.9,0.9,0.92]);blk(rect(cxn+175,czn+70,70,130),26,'office',[0.95,0.93,0.9]);
-  road([[cxn-250,czn+150],[cxn+250,czn+150]],6);road([[cxn-110,czn-200],[cxn-110,czn+150]],5);
-  for(i=0;i<12;i++){tree(cxn-240+i*44,czn+164,11+i%3);if(i<7)tree(cxn-122,czn-190+i*46,12);}
+  // stands: the big main stand on the river side, a low tier under the hotel, one behind each goal; the corners stay open as ways onto the pitch
+  for(i=0;i<12;i++){(function(i){var tc=i%4===3?CONC:(i>7?SEAT2:SEAT),th=1.2+i*1.3;
+    mbBox(W.plain,cxn,0,czn+41+i*2.3,116,th,2.3,0,tc);if(i<6)mbBox(W.plain,cxn,0,czn-41-i*2.3,116,th,2.3,0,tc);
+    if(i<11)[-1,1].forEach(function(sd){mbBox(W.plain,cxn+sd*(59.5+i*2.3),0,czn,2.3,th,62,0,tc);});})(i);}
+  mbBox(W.plain,cxn,0,czn+70.8,120,23,6.4,0,[0.93,0.94,0.96]);
+  addCol(rect(cxn,czn+57,120,34.3),16);AOP.push([rect(cxn,czn+57,120,34.3),23]);addCol(rect(cxn,czn-47.3,116,14.9),8);
+  [-1,1].forEach(function(sd){addCol(rect(cxn+sd*71.6,czn,26.5,62),15);AOP.push([rect(cxn+sd*71.6,czn,26.5,62),15]);
+    nBox(34,0.9,72,sd*73,21.45,0,WHn);[-30,0,30].forEach(function(z3){nBox(0.9,21,0.9,sd*89,10.5,z3,STn);nCol(sd*89,z3,0.9,0.9,21);});
+    nBox(0.7,7.4,23,sd*56.6,17.3,0,DKn);nSign(sd*56.2,17.3,0,sd>0?-H:H,21.6,5.4,'NAGASAKI','STADIUM CITY');});
+  nBox(126,0.9,42,0,24.45,56,WHn);nBox(120,1,5,0,23.5,71,STn);
+  var rc=cvs(1024,256),rg=rc.getContext('2d');rg.fillStyle='#eceef1';rg.fillRect(0,0,1024,256);rg.fillStyle='#8f959d';rg.textAlign='center';rg.textBaseline='middle';rg.font='900 150px "Arial Black","Helvetica Neue",Arial,sans-serif';rg.fillText('PEACE STADIUM',512,134,960);
+  var rt=new THREE.CanvasTexture(rc);rt.encoding=THREE.sRGBEncoding;rt.anisotropy=ANISO;var rp=new THREE.Mesh(PLs,new THREE.MeshBasicMaterial({map:rt}));rp.material.color.setRGB(0.92,0.92,0.92);rp.scale.set(108,27,1);rp.rotation.x=-H;rp.position.set(cxn,24.95,czn+57);scene.add(rp);
+  nSign(0,18,74.2,0,48,6,'NAGASAKI STADIUM CITY','長崎スタジアムシティ');nSign(-42,8,74.2,0,24,4.8,'FOOD HALL','スタジアム 2F','#3a2a1c');nSign(42,8,74.2,0,24,4.8,'TEAM SHOP','グッズ・チケット','#1f4f9a','#ffffff');
+  // the hotel: fourteen floors of balconies looking down on the pitch, a pool deck at its west end, a restaurant wing at the east end
+  blk(rect(cxn,czn-66,150,22),56,'resi',WH);
+  for(i=2;i<14;i++)nBox(150,0.25,1.7,0,i*4,-54.1,WHn);for(i=-10;i<=10;i++)nBox(0.3,48,1.7,i*7.5,32,-54.1,WHn);
+  nSign(0,58.6,-54.8,0,44,5.5,'STADIUM CITY HOTEL','NAGASAKI');nSign(0,58.6,-77.2,Math.PI,44,5.5,'STADIUM CITY HOTEL','NAGASAKI');
+  nBox(26,0.4,8,0,4.2,-81,WHn);[-11,11].forEach(function(x3){nCyl(0.2,0.2,4,x3,2,-84.5,STn);nCol(x3,-84.5,0.5,0.5,4);});
+  blk(rect(cxn-95,czn-66,40,22),26,'office',[0.95,0.96,1]);nBox(36,0.12,18,-95,26.86,-66,WDn);nBox(28,0.3,8,-95,26.95,-64,BLn);
+  blk(rect(cxn+93,czn-66,36,22),18,'office',[0.95,0.93,0.9]);
+  [[86,-66],[93,-62],[100,-68]].forEach(function(v){nCyl(0.04,0.04,2.4,v[0],20,v[1],STn,6);nCyl(0.05,1.7,0.6,v[0],21.2,v[1],SEAT2,10);});
+  // the arena: an eight-sided hall with courts on the roof
+  var ax0=cxn-190,az0=czn+25,AP=[[-30,-42],[30,-42],[48,-24],[48,24],[30,42],[-30,42],[-48,24],[-48,-24]].map(function(v){return [ax0+v[0],az0+v[1]];});
+  walls(W.office,AP,0,7,[0.75,0.8,0.86],{bay:true,uo:0,vo:0,alt:W.plain});walls(W.plain,AP,7,22,[1.04,1.04,1.06],{tile:6,flat:true});walls(W.plain,AP,22,25,[0.3,0.31,0.34],{tile:6,flat:true,both:true});
+  cap(roofM,AP,24,[0.8,0.8,0.82],0.25);addCol(AP,24);AOP.push([AP,24]);cap(zgr,rect(ax0,az0,72,56),24.08,GRa,0.2);
+  [[0,-28,72,0.3],[0,28,72,0.3],[-36,0,0.3,56],[36,0,0.3,56],[0,0,0.3,56],[-18,0,0.3,56],[18,0,0.3,56]].forEach(function(l){cap(zl,rect(ax0+l[0],az0+l[1],l[2],l[3]),24.1,LN,0.2);});
+  nSign(-141.7,15,25,H,36,9,'HAPPINESS ARENA','アリーナ');nSign(-190,15,67.3,0,36,9,'HAPPINESS ARENA','アリーナ');
+  nBox(6,0.4,20,-139,4.5,25,WHn);[-9,9].forEach(function(z3){nCyl(0.2,0.2,4.5,-136.6,2.25,25+z3,STn);nCol(-136.6,25+z3,0.5,0.5,4.5);});
+  // the north block: shops below with a pitch on the roof, the office tower at its west end
+  blk(rect(cxn-195,czn-95,100,64),16,'office',[0.97,0.97,1]);blk(rect(cxn-222,czn-102,44,44),52,'office',[0.85,0.92,1]);
+  cap(zgr,rect(cxn-170,czn-95,40,52),16.08,GRa,0.2);[[0,-26,40,0.3],[0,26,40,0.3],[-20,0,0.3,52],[20,0,0.3,52],[0,0,40,0.3]].forEach(function(l){cap(zl,rect(cxn-170+l[0],czn-95+l[1],l[2],l[3]),16.1,LN,0.2);});
+  nSign(-180,10.5,-62.7,0,44,5.5,'STADIUM CITY NORTH','オフィス・ショップ');nSign(-199.7,46,-102,H,36,4.5,'NAGASAKI STADIUM CITY','');
+  // the south block: shops and restaurants, with the open-air hot spring and the zip line's landing deck on the terrace facing the stadium
+  blk(rect(cxn+200,czn+10,90,120),26,'office',[0.95,0.93,0.9]);blk(rect(cxn+135,czn+10,40,90),16,'office',[1,0.98,0.95]);
+  nBox(36,0.1,86,135,16.86,10,WDn);nCyl(8.6,8.6,0.5,135,17.1,-12,[0.85,0.85,0.83],28);nCyl(7.8,7.8,0.52,135,17.12,-12,BLn,28);
+  [[126,8],[144,8],[135,18]].forEach(function(v){nCyl(0.04,0.04,2.4,v[0],18.1,v[1],STn,6);nCyl(0.05,1.7,0.6,v[0],19.3,v[1],WHn,10);});
+  nSign(154.7,21.5,10,-H,44,5.5,'STADIUM CITY SOUTH','ショップ・レストラン');nSign(200,20,70.3,0,48,6,'STADIUM CITY SOUTH','ショップ・レストラン');
+  nSign(114.7,11,-12,-H,28,5.6,'ONSEN & SAUNA','天然温泉　足湯','#3a2a1c');nSign(114.7,11,42,-H,24,4.8,'ZIP LINE GOAL','ジップライン ゴール','#17335c','#f0a81c');
+  // the car park, with a few cars left outside it
+  blk(rect(cxn+215,czn-120,110,60),15,'shed',[0.9,0.9,0.92]);for(i=0;i<20;i++)cap(zl,rect(cxn+167.5+i*5,czn-120,0.15,44),15.05,LN,0.2);
+  nSign(215,10,-89.7,0,30,6,'PARKING','立体駐車場','#17335c','#f0a81c');
+  for(i=0;i<6;i++){var px4=cxn+172+i*13,pz4=czn-72,ca4=i%2?H:-H;cars.push([px4,pz4,ca4,i%2,i*3%7]);var cc4=addCol(rectP(px4,pz4,2.2,0.86,ca4),1.5);cc4.nn=true;cars[cars.length-1].c=cc4;}
+  // the tram along the north side: two tracks, wires, a stop with a car waiting at it
+  road([[cxn-300,czn-195],[cxn+300,czn-195]],5.5);[-2.9,-1.5,1.5,2.9].forEach(function(o){cap(zl,rect(cxn,czn-195+o,600,0.14),0,[0.22,0.22,0.24],0.2);});
+  for(i=-7;i<=7;i++){nCyl(0.12,0.14,7,i*40,3.5,-201.2,STn);nBox(0.1,0.1,7.4,i*40,6.7,-197.6,STn);}
+  nBox(600,0.03,0.03,0,6.4,-197.2,DKn);nBox(600,0.03,0.03,0,6.4,-192.8,DKn);
+  nBox(34,0.3,3,-150,0.28,-188,CONC);nBox(20,0.15,2.6,-150,3,-188,WHn);[-9,9].forEach(function(x3){nCyl(0.07,0.07,2.8,-150+x3,1.6,-187,STn,6);});
+  nSign(-150,3.7,-186.6,0,8,2,'スタジアムシティ ノース','電停','#17335c','#f0a81c');
+  nBox(11,0.45,2,-150,0.36,-192.8,DKn);nBox(13,1.1,2.3,-150,1.1,-192.8,rgb(0x2f6b4a));nBox(13,1.2,2.3,-150,2.25,-192.8,rgb(0xe9e2c8));nBox(12.2,0.7,2.34,-150,2.2,-192.8,DKn);nBox(12.6,0.2,2.1,-150,2.95,-192.8,STn);
+  nG.tube([cxn-151,3.05,czn-192.8],[cxn-150,6.35,czn-192.8],0.03,0.03,DKn,5);nG.tube([cxn-149,3.05,czn-192.8],[cxn-150,6.35,czn-192.8],0.03,0.03,DKn,5);nCol(-150,-192.8,13,2.3,3);
+  // the river road along the south, a railing, then the river
+  road([[cxn-300,czn+165],[cxn+300,czn+165]],7);for(i=-18;i<=18;i++)cap(zl,rect(cxn+i*16,czn+165,5,0.2),0,LN,0.2);
+  nBox(600,0.08,0.08,0,1.1,186,STn);nBox(600,0.06,0.06,0,0.6,186,STn);for(i=-50;i<=50;i++)nBox(0.1,1.1,0.1,i*6,0.55,186,STn);
+  cap(zw,rect(cxn,czn+227.5,600,81),0,[0.14,0.3,0.38],0.2);nCol(0,186,600,0.6,1.2);nCol(-300,227,0.6,82,1.2);nCol(300,227,0.6,82,1.2);
+  // the open ground between them: flags and stalls in front of the main stand, benches, trees
+  for(i=0;i<10;i++){nCyl(0.07,0.09,9,-63+i*14,4.5,98,STn);nBox(2.4,1.5,0.05,-61.75+i*14,8.1,98,i%2?SEAT2:SEAT);}
+  [[-78,'FOOD',rgb(0xb5341d)],[-52,'DRINK',rgb(0x2f7d4f)],[52,'SOUVENIR',SEAT],[78,'TICKET',SEAT2]].forEach(function(v){
+    nBox(5,2.6,3,v[0],1.3,90,[0.9,0.89,0.86]);nBox(5.6,0.15,1.8,v[0],2.75,92.2,v[2]);nBox(5,0.1,0.5,v[0],1.05,91.7,WDn);nCol(v[0],90,5,3,2.6);nSign(v[0],3.4,91.6,0,4.8,1.2,v[1],'');});
+  [[-116,-30,1],[-116,0,1],[-116,50,1],[-30,104,0],[30,104,0],[102,-20,1],[102,55,1],[-60,-100,0],[60,-100,0]].forEach(function(v){
+    var w3=v[2]?0.5:2.2,d3=v[2]?2.2:0.5;nBox(w3,0.1,d3,v[0],0.5,v[1],WDn);nBox(v[2]?0.4:0.1,0.44,v[2]?0.1:0.4,v[0]-(v[2]?0:0.9),0.22,v[1]-(v[2]?0.9:0),DKn);nBox(v[2]?0.4:0.1,0.44,v[2]?0.1:0.4,v[0]+(v[2]?0:0.9),0.22,v[1]+(v[2]?0.9:0),DKn);nCol(v[0],v[1],w3,d3,0.6);});
+  for(i=0;i<15;i++){tree(cxn-280+i*40,czn+150,11+i%3);if(i<6){tree(cxn-106,czn-40+i*22,11);tree(cxn-128,czn-29+i*22,12);}if(i<8)tree(cxn-120+i*37,czn-140,12);if(i<5)tree(cxn+101,czn-45+i*24,11);}
+  // lawns under the trees, a small blue court in the south-west corner, and the town carrying on beyond the tram line
+  cap(zgr,rect(cxn-117,czn+15,26,112),0,GRa,0.2);cap(zgr,rect(cxn,czn+150,600,6),0,GRb,0.2);cap(zgr,rect(cxn,czn+179,600,9),0,GRa,0.2);cap(zgr,rect(cxn+10,czn-140,290,8),0,GRb,0.2);cap(zgr,rect(cxn+101,czn+3,8,106),0,GRa,0.2);
+  cap(zl,rect(cxn-262,czn+112,38,22),0,[0.16,0.36,0.72],0.2);[[0,-10,36,0.25],[0,10,36,0.25],[-18,0,0.25,20.25],[18,0,0.25,20.25],[0,0,0.25,20]].forEach(function(l){cap(zl,rect(cxn-262+l[0],czn+112+l[1],l[2],l[3]),0.03,LN,0.2);});
+  [-1,1].forEach(function(sd){nBox(0.1,2,0.1,-262+sd*18,1,110.5,WHn);nBox(0.1,2,0.1,-262+sd*18,1,113.5,WHn);nBox(0.1,0.1,3.1,-262+sd*18,2,112,WHn);});
+  for(i=0;i<9;i++)blk(rect(cxn-256+i*64,czn-240,[44,52,38,56,46,50,40,54,44][i],28),[14,22,10,30,18,12,26,16,20][i],i%3===1?'office':'resi',[[1,1,1],[0.95,0.93,0.9],[0.9,0.94,1]][i%3]);
+  nBay(-14,110,4,0);nBay(-96,12,3,H);nBay(-24,-98,3,Math.PI);nBay(98,32,3,-H);nBay(-152,78,2,0);nBay(148,-64,2,0);
   gate(cxn+8,czn+124,0,'ワープゲート','ドームエリアへ',[pgx-10,pgz+4,0]);
   KEYSPOTS.push([cxn,czn,0]);
+  var nM=new THREE.Mesh(nG.geo(),stdMat({roughness:0.6,metalness:0.2}));nM.castShadow=true;nM.receiveShadow=true;scene.add(nM);
+  zw.mesh(lvl(stdMat({roughness:0.12,metalness:0.35}),3),0.11);
   // ---- shopping mall by the island approach (reached with a ride ticket): car park outside, one big sales floor inside
   ground(SHOP[0],SHOP[1],360,300,'香椎浜ショッピングモール');
   var mxc=SHOP[0],mzc=SHOP[1]-30,MW=120,MD=70,MH=6.2,M=shopMats(),MG=new THREE.Group(),ex=new GB(),inn=new GB(),lt=new GB(),fl=new GB(),gl=new GB(),PLm=new THREE.PlaneGeometry(1,1);
@@ -3422,6 +3502,7 @@ var crateV=(function(){
 var VEH=[],myVeh=null,meAlt=0,camYaw=0,heliUp=false,heliDn=false,PRB={x:0,z:0},eng=null,edgeT=0,noEnterT=0;
 var VT={car:{r:1.0,len:1.3,max:30,acc:8.5,brk:17,steer:0.62,wb:2.64,reach:3.8,touch:2.1,name:'車'},
         bike:{r:0.55,len:0.62,max:36,acc:12,brk:16,steer:0.5,wb:1.4,reach:2.9,touch:1.45,name:'バイク'},
+        seg:{r:0.45,len:0.25,max:9,acc:7,brk:14,steer:1,wb:1,reach:2.3,touch:1.0,name:'セグウェイ'},
         heli:{r:4.2,reach:6,touch:3.1,name:'ヘリコプター'}};
 var vehMat=stdMat({roughness:0.3,metalness:0.4}),vehSoft=stdMat({roughness:0.8,metalness:0.02});
 var wheelGeo=(function(){
@@ -3436,6 +3517,15 @@ function riderGeo(){ // someone astride the bike, hands on the bars
   [-1,1].forEach(function(s){
     b.tube([s*0.2,1.38,-0.04],[s*0.31,1.2,0.24],0.055,0.048,UN,7);b.tube([s*0.31,1.2,0.24],[s*0.31,1.08,0.45],0.048,0.042,UN,7);
     b.tube([s*0.13,0.9,-0.3],[s*0.21,0.72,0.14],0.085,0.07,PT,8);b.tube([s*0.21,0.72,0.14],[s*0.2,0.34,-0.04],0.065,0.05,PT,8);b.box(0.1,0.1,0.26,s*0.2,0.3,0.02,BT);
+  });
+  return b.geo();
+}
+function standGeo(){ // someone standing on the scooter, hands on the bar
+  var b=new GB(),UN=[0.10,0.12,0.075],PT=[0.085,0.10,0.065],BT=[0.02,0.02,0.02],HL=[0.03,0.032,0.036];
+  b.tube([0,1.08,-0.02],[0,1.6,0.02],0.16,0.19,UN,8);b.sph(0.115,0,1.8,0.04,rgb(0xd9b08c));b.add(SPH,HL,0,1.83,0.03,0,0,0,0.145,0.14,0.16);
+  [-1,1].forEach(function(s){
+    b.tube([s*0.2,1.56,0.02],[s*0.27,1.32,0.12],0.055,0.048,UN,7);b.tube([s*0.27,1.32,0.12],[s*0.21,1.15,0.2],0.048,0.042,UN,7);
+    b.tube([s*0.12,1.1,-0.02],[s*0.14,0.72,0.02],0.085,0.07,PT,8);b.tube([s*0.14,0.72,0.02],[s*0.14,0.42,-0.02],0.065,0.05,PT,8);b.box(0.1,0.08,0.26,s*0.14,0.4,0.02,BT);
   });
   return b.geo();
 }
@@ -3465,6 +3555,15 @@ function makeVeh(type,x,z,yaw,ci,mdl,col){
     var rw=part(wheelGeo,vehMat);rw.position.set(0,0.32,-0.7);rw.scale.set(0.6,0.97,0.97);
     V.wheels.push(fw,rw);V.steer.push(fk);
     V.rider=part(riderGeo(),vehSoft);V.rider.visible=false;
+  }else if(type==='seg'){ // two wheels side by side, a board to stand on, a post with a bar
+    var SD=[0.03,0.032,0.036],SL=[0.55,0.56,0.58];paint=col||[rgb(0xeceef0),rgb(0x1f5fa8),rgb(0xd9731c)][ci%3];
+    b=new GB();
+    b.box(0.5,0.07,0.36,0,0.3,0,SD);b.box(0.44,0.02,0.3,0,0.345,0,[0.14,0.14,0.15]);b.box(0.22,0.13,0.3,0,0.22,0,paint);
+    b.tube([0,0.3,0.14],[0,1.12,0.2],0.028,0.024,SL,8);b.tube([-0.24,1.12,0.2],[0.24,1.12,0.2],0.02,0.02,SD,6);b.box(0.12,0.07,0.03,0,1.04,0.22,paint);
+    [-1,1].forEach(function(s){b.box(0.07,0.05,0.4,s*0.34,0.5,0,paint);});
+    part(b.geo(),vehMat);
+    [-1,1].forEach(function(s){var w=part(wheelGeo,vehMat);w.position.set(s*0.34,0.24,0);w.scale.set(0.45,0.73,0.73);V.wheels.push(w);});
+    V.rider=part(standGeo(),vehSoft);V.rider.visible=false;
   }else{
     var BD=paint,GL=[0.012,0.018,0.026],DK2=[0.05,0.052,0.056],WH=rgb(0xe8eaec),rb=new GB(),tb=new GB();
     b=new GB();
@@ -3521,6 +3620,7 @@ function makeVeh(type,x,z,yaw,ci,mdl,col){
   });
   for(i=0;i<D.poi.length;i+=2)put(i%4?'bike':'car',kerb(D.poi[i][1]/10,D.poi[i][2]/10));
   if(PARK){var sv=makeVeh('car',PARK.sx,PARK.sz,PARK.ang,0);sv.boost=1.6;}                  // the fast one, kept behind the chain
+  SEGS.forEach(function(q,k){makeVeh('seg',q[0],q[1],q[2],k);});                              // standing scooters at Stadium City
 })();
 var CARP=[0xe9eaec,0xd2d5d8,0x1b1d20,0x8d9399,0x7e1d1d,0x243e63,0xb9b2a2],ZM=new THREE.Matrix4().makeScale(0,0,0);
 function wakeCar(i){ // a parked car turns into a real vehicle the first time anyone gets in; the same number on every player's side
@@ -3564,13 +3664,13 @@ function enterVeh(V){
   myVeh=V;V.occ=true;camYaw=V.yaw;vLookYaw=0;vLookPitch=0;vSetYaw=me.yaw;me.pitch=0;firing=false;adsTog=false;me.reload=0;
   sClick(0,700,0.3);burst({dur:0.12,type:'lowpass',f:300,v:0.3,t0:0.05});engine(true,V.type);
   if(KIDS.on)banner((V.boost?'スポーツカー':VT[V.type].name)+'に のったよ','しゅっぱつ！',2.2);else banner((V.boost?'スポーツカー':VT[V.type].name)+'に乗った','乗ったまま、見ている方向へ撃てます（視点を回せば横や後ろも）',2.6);
-  if(V.type!=='heli'){burst({dur:0.5,type:'lowpass',f:700,f1:200,v:0.25,t0:0.12});}
+  if(V.type!=='heli'&&V.type!=='seg'){burst({dur:0.5,type:'lowpass',f:700,f1:200,v:0.25,t0:0.12});}
 }
 function leaveVeh(){
   var V=myVeh;if(!V)return;var onS=V.type==='heli'&&SHIP&&SHIP.land?SHIP.land(V.x,V.z):0;
   if(onS===1){banner('ここでは降りられません','船の前よりのヘリポート（H）か、屋上プールデッキに着陸してください',3);return;}
   myVeh=null;V.occ=false;V.s=0;
-  var sd=V.type==='heli'?3.6:(V.type==='car'?2.5:1.8);noEnterT=now+2.5;
+  var sd=V.type==='heli'?3.6:(V.type==='car'?2.5:(V.type==='seg'?1.3:1.8));noEnterT=now+2.5;
   me.x=V.x+Math.cos(V.yaw)*sd;me.z=V.z-Math.sin(V.yaw)*sd;if(onS===2){SHIP.st.roof=true;SHIP.st.lv=0;SHIP.st.on=false;banner('クルーズ船の屋上','リフトで船内へ降りられます',2.4);}else{resolve(me,0.6);clampIsland(me,2.5);}
   me.yaw=V.yaw+Math.PI;me.pitch=0;me.vx=me.vz=0;meAlt=0;engine(false);sClick(0,700,0.25);
 }
@@ -3581,7 +3681,7 @@ function driveGround(V,dt,jx,jy){
   else if(jy<-0.05){if(s>0.6)s-=T.brk*-jy*dt;else s=Math.max(-7,s+T.acc*0.5*jy*dt);}
   s-=s*0.22*dt;if(Math.abs(jy)<0.05){s-=Math.sign(s)*Math.min(Math.abs(s),1.6*dt);}
   if(keys.Space){s-=Math.sign(s)*Math.min(Math.abs(s),24*dt);}
-  V.yaw-=V.st*T.steer/(1+Math.abs(s)*0.055)*s/T.wb*dt;
+  if(V.type==='seg')V.yaw-=V.st*2.1*dt*(s<-0.4?-1:1);else V.yaw-=V.st*T.steer/(1+Math.abs(s)*0.055)*s/T.wb*dt;   // the scooter turns on the spot
   sn=Math.sin(V.yaw);cs=Math.cos(V.yaw);
   V.x+=sn*s*dt;V.z+=cs*s*dt;
   var hit=0,k;
@@ -3593,14 +3693,14 @@ function driveGround(V,dt,jx,jy){
     if(Math.abs(s)>7&&hit>0.08){shake=Math.max(shake,Math.min(1,Math.abs(s)/22));burst({dur:0.25,type:'lowpass',f:600,f1:120,v:Math.min(0.9,Math.abs(s)/20)});fxSparks(V.x+sn*T.len*Math.sign(s),0.6,V.z+cs*T.len*Math.sign(s),8,-sn,0.4,-cs,0.8);if(Math.abs(s)>16)hurt(Math.abs(s)-12);}
     s*=Math.max(0.1,1-hit*5);
   }
-  if(Math.abs(s)>4)views.forEach(function(v){ // ramming
+  if(Math.abs(s)>4&&V.type!=='seg')views.forEach(function(v){ // ramming
     var fx=V.x+sn*T.len*Math.sign(s),fz=V.z+cs*T.len*Math.sign(s),R=TYPES[v.t];
     if(Math.hypot(v.x-fx,v.z-fz)<R.r+T.r+0.2&&now-(v.ram||0)>0.5){
       v.ram=now;var key='e'+v.id;myDmg[key]=(myDmg[key]||0)+Math.round(Math.abs(s)*(V.type==='car'?10:5));dmgTime[key]=now;v.flinch=1;
       fxSparks(v.x,1,v.z,12,sn,0.5,cs,1);sMetal(1.5,false);burst({dur:0.2,type:'lowpass',f:500,v:0.6});shake=Math.max(shake,0.5);s*=v.t===2?0.3:0.7;if(V.type==='bike')hurt(6);
     }});
-  V.s=s;V.roll+=((V.type==='bike'?V.st*clamp(Math.abs(s)/11,0,1)*0.6*Math.sign(s||1):-V.st*clamp(Math.abs(s)/20,0,1)*0.04)-V.roll)*Math.min(1,dt*6);
-  V.tilt+=((jy>0.05?-0.012:(jy<-0.05&&s>1?0.02:0))-V.tilt)*Math.min(1,dt*5);
+  V.s=s;V.roll+=((V.type==='seg'?-V.st*clamp(Math.abs(s)/6,0,1)*0.12:V.type==='bike'?V.st*clamp(Math.abs(s)/11,0,1)*0.6*Math.sign(s||1):-V.st*clamp(Math.abs(s)/20,0,1)*0.04)-V.roll)*Math.min(1,dt*6);
+  V.tilt+=((V.type==='seg'?clamp(jy,-1,1)*0.1:(jy>0.05?-0.012:(jy<-0.05&&s>1?0.02:0)))-V.tilt)*Math.min(1,dt*5);
   if(Math.abs(s)>14&&Math.abs(V.st)>0.7&&Math.random()<dt*30)smoke.emit(V.x-sn*T.len,0.15,V.z-cs*T.len,rnd(-0.5,0.5),0.4,rnd(-0.5,0.5),0.8,0.5,1.2,0.5,0.5,0.5,0.25,0,1.5);
 }
 function flyHeli(V,dt,jx,jy,up){
@@ -3635,7 +3735,7 @@ function updVehicles(dt,jx,jy,use){
   for(i=0;i<others.length;i++){ // vehicles driven by other players follow their reports
     o=others[i].v;if(!o||!fin(o[0])||!fin(o[1])||!fin(o[2])||!fin(o[3]))continue;V=vehById(o[0]|0);if(!V||V===myVeh)continue;
     V.remote=true;var k=Math.min(1,dt*10),dy=o[3]-V.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));
-    V.x+=(clamp(o[1],-2500,2500)-V.x)*k;V.z+=(clamp(o[2],-2500,2500)-V.z)*k;V.yaw+=dy*k;V.y+=((fin(o[4])?clamp(o[4],0,300):0)-V.y)*k;V.s=fin(o[5])?o[5]:0;
+    V.x+=(clamp(o[1],-12000,12000)-V.x)*k;V.z+=(clamp(o[2],-12000,12000)-V.z)*k;V.yaw+=dy*k;V.y+=((fin(o[4])?clamp(o[4],0,300):0)-V.y)*k;V.s=fin(o[5])?o[5]:0;
     V.gnd=groundAt(V.x,V.z);
   }
   if(myVeh&&me.down)leaveVeh();
@@ -3684,6 +3784,7 @@ function updVehicles(dt,jx,jy,use){
     V=myVeh;var t=ac.currentTime,sp=Math.abs(V.s);
     if(V.type==='heli'){eng.o.frequency.setTargetAtTime(38+V.spool*30,t,0.1);eng.o2.frequency.setTargetAtTime(76+V.spool*60,t,0.1);eng.f.frequency.setTargetAtTime(260,t,0.1);
       eng.g.gain.setTargetAtTime(0.05*V.spool,t,0.1);eng.ng.gain.setTargetAtTime(0.16*V.spool,t,0.1);eng.lg.gain.setTargetAtTime(0.14*V.spool,t,0.1);eng.lfo.frequency.setTargetAtTime(3+V.spool*11,t,0.1);}
+    else if(V.type==='seg'){eng.o.frequency.setTargetAtTime(150+sp*45,t,0.05);eng.o2.frequency.setTargetAtTime(300+sp*90,t,0.05);eng.f.frequency.setTargetAtTime(900+sp*120,t,0.08);eng.g.gain.setTargetAtTime(sp>0.3?0.006+sp*0.0012:0,t,0.08);eng.ng.gain.setTargetAtTime(0,t,0.1);eng.lg.gain.setTargetAtTime(0,t,0.1);}
     else{var bk=V.type==='bike',rpm=(bk?70:48)+(sp%(bk?13:11))*(bk?9:6)+sp*(bk?1.6:1.1);
       eng.o.frequency.setTargetAtTime(rpm,t,0.05);eng.o2.frequency.setTargetAtTime(rpm*0.5,t,0.05);eng.f.frequency.setTargetAtTime(300+sp*30+Math.abs(jy)*500,t,0.08);
       eng.g.gain.setTargetAtTime((bk?0.06:0.045)+Math.abs(jy)*0.05,t,0.08);eng.ng.gain.setTargetAtTime(Math.min(0.08,sp*0.003),t,0.1);eng.lg.gain.setTargetAtTime(0,t,0.1);}
@@ -3714,7 +3815,7 @@ function pushFromVehicles(o,r){ // people on foot cannot walk through parked veh
   }
 }
 function vehCamera(dt){ // chase view that you can turn freely; it drifts back behind the vehicle when left alone. Pulls in when a wall is in the way
-  var V=myVeh,C=V.type==='heli'?[18,6,2.2]:(V.type==='car'?[7.4,2.9,1.2]:[5.4,2.3,1.2]);
+  var V=myVeh,C=V.type==='heli'?[18,6,2.2]:(V.type==='car'?[7.4,2.9,1.2]:(V.type==='seg'?[4.6,2.5,1.4]:[5.4,2.3,1.2]));
   var dl=me.yaw-vSetYaw;dl=Math.atan2(Math.sin(dl),Math.cos(dl));
   if(Math.abs(dl)>1e-4||Math.abs(me.pitch)>1e-4){vLookYaw+=dl;vLookPitch=clamp(vLookPitch+me.pitch,-0.5,0.75);vLookT=now;}
   if(vLookYaw>Math.PI)vLookYaw-=6.2832;else if(vLookYaw<-Math.PI)vLookYaw+=6.2832;
@@ -4740,7 +4841,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
+  [['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
    ['2026年11月23日','ゲームの名前が「LASTLAND アイランドシティ最後の灯火」になりました。開いたときに、新しいキービジュアルが出てからタイトル画面に切り替わります。タイトル画面の色も、夜空とオーロラ、街明かりの金色に合わせました（ゆっくり動くオーロラと星、金色に光るロゴ）。新しい版があるときは、キービジュアルの裏で読み直すようにしました'],
    ['2026年11月23日','カジノのスロットを本格的に作り直し：リールを自分のボタンで止める（おまかせも選べる）、絵のならびが決まった本物式のリール、777確定のBONUSランプ、毎日変わる設定1〜6（次の日に発表）、差枚のグラフ、777の履歴、スペック表。777が前より出やすくなりました（配当は同じ）'],
@@ -5147,21 +5248,21 @@ function gasMap(g,X,Z,k,W,H){ // the safe circle on the minimap and the full map
 
 /* ---------- zip line at Stadium City: from the roof of the tall block, over both stand roofs and the pitch, down to a tower on the far side ---------- */
 var ZIP=(function(){
-  var cx=-9000,cz=-5200,A=[cx-55,66.2,cz-92],B=[cx+62,28,cz+104],SAG=4,LEN=Math.hypot(B[0]-A[0],B[1]-A[1],B[2]-A[2]),H=Math.PI/2,i;
-  var Z={on:false,t:0,v:0,y:0,sx:cx-55,sz:cz-79,ex:B[0]+3.5,ez:B[2]+4,wind:0};
+  var cx=-9000,cz=-5200,A=[cx-60,60.2,cz-58],B=[cx+135,20.4,cz+42],RB=16.9,SAG=4,LEN=Math.hypot(B[0]-A[0],B[1]-A[1],B[2]-A[2]),H=Math.PI/2,i;
+  var Z={on:false,t:0,v:0,y:0,sx:cx-60,sz:cz-81.5,ex:cx+109,ez:cz+42,wind:0};
   function at(t,o){o[0]=A[0]+(B[0]-A[0])*t;o[1]=A[1]+(B[1]-A[1])*t-SAG*4*t*(1-t);o[2]=A[2]+(B[2]-A[2])*t;return o;}
   var g=new GB(),ST=[0.32,0.33,0.35],YL=rgb(0xd9a21a),DK=[0.05,0.055,0.06],WD=rgb(0x8a6a48),p0=[0,0,0],p1=[0,0,0],yaw=Math.atan2(B[0]-A[0],B[2]-A[2]);
   for(i=0;i<24;i++){at(i/24,p0);at((i+1)/24,p1);g.tube(p0.slice(),p1.slice(),0.035,0.035,[0.12,0.12,0.13],5);}                 // the cable
   // launch frame on the roof
-  [-1,1].forEach(function(d){var ox=Math.cos(yaw)*d*1.6,oz=-Math.sin(yaw)*d*1.6;g.tube([A[0]+ox,62,A[2]+oz],[A[0]+ox,67,A[2]+oz],0.12,0.12,YL,8);g.tube([A[0]+ox,67,A[2]+oz],[A[0]+ox-Math.sin(yaw)*3,62,A[2]+oz-Math.cos(yaw)*3],0.07,0.07,ST,6);});
-  g.tube([A[0]+Math.cos(yaw)*1.7,67,A[2]-Math.sin(yaw)*1.7],[A[0]-Math.cos(yaw)*1.7,67,A[2]+Math.sin(yaw)*1.7],0.12,0.12,YL,8);
-  g.box(4.6,0.2,3.4,A[0],62.9,A[2],WD,0,yaw);
+  [-1,1].forEach(function(d){var ox=Math.cos(yaw)*d*1.6,oz=-Math.sin(yaw)*d*1.6;g.tube([A[0]+ox,56,A[2]+oz],[A[0]+ox,61,A[2]+oz],0.12,0.12,YL,8);g.tube([A[0]+ox,61,A[2]+oz],[A[0]+ox-Math.sin(yaw)*3,56,A[2]+oz-Math.cos(yaw)*3],0.07,0.07,ST,6);});
+  g.tube([A[0]+Math.cos(yaw)*1.7,61,A[2]-Math.sin(yaw)*1.7],[A[0]-Math.cos(yaw)*1.7,61,A[2]+Math.sin(yaw)*1.7],0.12,0.12,YL,8);
+  g.box(4.6,0.2,3.4,A[0],56.9,A[2],WD,0,yaw);
   // landing tower: four legs, cross braces, a deck and rails
   var TH=B[1]-2.6,q;
   [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(c,k){
-    g.tube([B[0]+c[0]*2.6,0,B[2]+c[1]*2.6],[B[0]+c[0]*1.7,TH,B[2]+c[1]*1.7],0.14,0.11,ST,8);
+    g.tube([B[0]+c[0]*2.6,RB,B[2]+c[1]*2.6],[B[0]+c[0]*1.7,TH,B[2]+c[1]*1.7],0.14,0.11,ST,8);
     var n=[[1,-1],[1,1],[-1,1],[-1,-1]][k];
-    for(q=0;q<4;q++){var y0=q*TH/4,y1=(q+1)*TH/4,f0=2.6-0.9*q/4,f1=2.6-0.9*(q+1)/4;g.tube([B[0]+c[0]*f0,y0,B[2]+c[1]*f0],[B[0]+n[0]*f1,y1,B[2]+n[1]*f1],0.045,0.045,ST,5);}
+    for(q=0;q<4;q++){var y0=RB+q*(TH-RB)/4,y1=RB+(q+1)*(TH-RB)/4,f0=2.6-0.9*q/4,f1=2.6-0.9*(q+1)/4;g.tube([B[0]+c[0]*f0,y0,B[2]+c[1]*f0],[B[0]+n[0]*f1,y1,B[2]+n[1]*f1],0.045,0.045,ST,5);}
   });
   g.box(4.4,0.22,4.4,B[0],TH,B[2],WD);[-1,1].forEach(function(d){g.box(4.4,0.08,0.08,B[0],TH+1.1,B[2]+d*2.15,YL);g.box(0.08,0.08,4.4,B[0]+d*2.15,TH+1.1,B[2],YL);});
   g.tube([B[0],TH,B[2]],[B[0],B[1]+0.6,B[2]],0.1,0.1,YL,8);
@@ -5171,7 +5272,6 @@ var ZIP=(function(){
   var m=new THREE.Mesh(g.geo(),stdMat({roughness:0.5,metalness:0.45}));m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;scene.add(m);
   var sm=new THREE.MeshBasicMaterial({map:signTex(512,128,'ZIP LINE','ジップライン　スタジアム上空へ','#17335c','#f0a81c'),side:THREE.DoubleSide});sm.color.setRGB(0.9,0.9,0.9);
   var sg=new THREE.Mesh(new THREE.PlaneGeometry(1,1),sm);sg.scale.set(3.6,0.9,1);sg.position.set(Z.sx,4.4,Z.sz);scene.add(sg);
-  var c1=addCol(rectP(B[0],B[2],2.8,2.8,0),TH);c1.nn=true;
   // the trolley the rider hangs from
   var tb=new GB();tb.box(0.16,0.2,0.5,0,0,0,YL);tb.cyl(0.07,0.07,0.06,10,0,0.12,0.15,DK,0,0,H);tb.cyl(0.07,0.07,0.06,10,0,0.12,-0.15,DK,0,0,H);tb.tube([0,-0.1,0],[0,-0.75,0],0.02,0.02,DK,5);tb.tube([-0.28,-0.75,0],[0.28,-0.75,0],0.025,0.025,DK,6);
   var tr=new THREE.Mesh(tb.geo(),stdMat({roughness:0.5,metalness:0.5}));tr.visible=false;tr.rotation.y=yaw;scene.add(tr);
@@ -5179,7 +5279,7 @@ var ZIP=(function(){
     if(Z.on){
       if(me.down){Z.on=false;tr.visible=false;return;}
       Z.v=Math.min(21,Z.v+3.2*dt);if(Z.t>0.9)Z.v=Math.max(7,Z.v-16*dt);Z.t+=Z.v*dt/LEN;
-      if(Z.t>=1){Z.on=false;tr.visible=false;me.x=Z.ex;me.z=Z.ez;me.vx=me.vz=0;warpT=0.35;sClick(0,900,0.3);burst({dur:0.2,type:'lowpass',f:300,v:0.3});banner('到着','スタジアムの反対側に降りた',2);return;}
+      if(Z.t>=1){Z.on=false;tr.visible=false;me.x=Z.ex;me.z=Z.ez;me.vx=me.vz=0;warpT=0.35;sClick(0,900,0.3);burst({dur:0.2,type:'lowpass',f:300,v:0.3});banner('到着','サウス棟のテラスに着いた。下の広場へ',2.4);return;}
       at(Z.t,p0);me.x=p0[0];me.z=p0[2];me.vx=me.vz=0;me.amp=0;Z.y=p0[1]-0.95-EYE;tr.position.set(p0[0],p0[1],p0[2]);
       Z.wind-=dt;if(Z.wind<=0){Z.wind=0.45;burst({dur:0.7,type:'bandpass',f:500+Z.v*25,q:0.5,v:0.05+Z.v*0.006});tone({f:180+Z.v*14,dur:0.5,v:0.012,type:'sawtooth'});}
       if(!promptAct)promptTxt='ジップライン滑空中　高さ '+Math.round(p0[1]-2.6)+'m';
@@ -9785,7 +9885,7 @@ var FOGD=0.00021;
   sec('ライフ',[['♥ 3つ','ダウンすると1つ減って、その場ですぐ復活'],['最後の1つ','ダウンするとソロは最初から。協力は仲間が近づくと蘇生']]);
   sec('毒ガス',[['約3分ごと','安全エリアが狭まる。緑の外にいると体力が減り続ける'],['次の安全エリア','地図の白い点線の円。ガスが来る前に入っておく']]);
   sec('強くなる',[['補給箱','地図の緑の四角。銃・スコープ・グレネード・防弾チョッキ・包帯'],['Cマート','世界のコーラが集まるコンビニ。品出し：納品ケース（3つまで持てる）を同じ色に光る棚へ。続けて並べるとコンボ、白く光る「急ぎの棚」はボーナス。武器強化とコイン。早いほど高ランク'],['品出しの段位','並べるほど 見習い → 10級 … 1級 → 初段 … 十段 → 名人。Sランクやチャレンジの高得点で早く上がる'],['レジ','コインでコーラ・イカフライ・弾・装備を買う'],['回復','包帯、応急処置セット、コーラ、イカフライ、バーベキュー']]);
-  sec('移動と行ける場所',[['乗り物','車・バイク・ヘリは歩いて触れると乗れる。停まっている車もほぼ全部。乗ったまま、見ている方向へ撃てる（視点を回せば横や後ろも）'],['ワープ','スタートそばのゲート → ドーム → ピースワープ → 長崎（ジップラインあり）'],['クルーズ船','岸壁からタラップで乗船。3階吹き抜けのプロムナードに店が並ぶ。入ってすぐのクリスタルの螺旋階段を回って上の階へ'],['のるーと','利用券1枚でショッピングモールへ。限定の服が買える'],['公園の遊具','ブランコは近づいて「乗る」。こいでいる間に「飛ぶ」でとびおりる（PCは X）。すべり台は、はしごや階段のそばで「登る」→ 上で「すべる」']]);
+  sec('移動と行ける場所',[['乗り物','車・バイク・ヘリは歩いて触れると乗れる。停まっている車もほぼ全部。乗ったまま、見ている方向へ撃てる（視点を回せば横や後ろも）'],['ワープ','スタートそばのゲート → ドーム → ピースワープ → 長崎スタジアムシティ'],['スタジアムシティ','青い「SEGWAY のりば」のセグウェイに歩いて触れると乗れる（その場で向きを変えられる）。ホテルの北側の足元からジップラインで、ピッチの上を渡ってサウス棟のテラスへ'],['クルーズ船','岸壁からタラップで乗船。3階吹き抜けのプロムナードに店が並ぶ。入ってすぐのクリスタルの螺旋階段を回って上の階へ'],['のるーと','利用券1枚でショッピングモールへ。限定の服が買える'],['公園の遊具','ブランコは近づいて「乗る」。こいでいる間に「飛ぶ」でとびおりる（PCは X）。すべり台は、はしごや階段のそばで「登る」→ 上で「すべる」']]);
   sec('そのほか',[['キッズモード','あそぶ時間を決めて始める。時間になると「おしまい」と出て止まる。みずでっぽう（ロボットを故障させるだけ）か、じゅうを選べる。まなびモードにすると、乗り物に乗る前に かず・てんき・いろ・かたち のクイズが出る。ひとり用'],['キャラモード','相棒のガーディアンがついてきて一緒に戦う。トップかポーズで切り替え'],['視点','一人称と三人称を切り替えられる']]);
   grid=grids[1];
   if(isTouch){
