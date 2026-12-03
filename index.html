@@ -747,7 +747,7 @@ function buildStore(cx,cz,ang){
   STORES.push(S);return S;
 }
 function inStore(S,x,z,m){var dx=x-S.x,dz=z-S.z,lx=dx*S.cs-dz*S.sn,lz=dx*S.sn+dz*S.cs;m=m||0;return Math.abs(lx)<SW/2-0.2+m&&Math.abs(lz)<SD/2-0.2+m;}
-function shopFront(p,h,title,sub,roadDist){ // entrance canopy, glazed lobby and a sign board on the wall that faces the street
+function shopFront(p,h,title,sub,roadDist,opp){ // entrance canopy, glazed lobby and a sign board on the wall that faces the street
   var s=sarea(p)>0?1:-1,best=null,j=p.length-1,i;
   for(i=0;i<p.length;j=i++){
     var ax=p[j][0],az=p[j][1],bx=p[i][0],bz=p[i][1],l=Math.hypot(bx-ax,bz-az);if(l<16)continue;
@@ -755,6 +755,12 @@ function shopFront(p,h,title,sub,roadDist){ // entrance canopy, glazed lobby and
     if(!best||d<best.d)best={d:d,mx:mx,mz:mz,nx:nx,nz:nz,l:l};
   }
   if(!best)return null;
+  if(opp){ // the door is on the far side from the street: the longest wall that faces the other way, with walls in line with it joined up
+    var E=[],lg=null,qx=-best.nx,qz=-best.nz,ux=-qz,uz=qx;j=p.length-1;
+    for(i=0;i<p.length;j=i++){var l2=Math.hypot(p[i][0]-p[j][0],p[i][1]-p[j][1]);if(l2<1)continue;var n2x=(p[i][1]-p[j][1])/l2*s,n2z=-(p[i][0]-p[j][0])/l2*s;if(n2x*qx+n2z*qz<0.95)continue;var e={P:p[j],Q:p[i],nx:n2x,nz:n2z,l:l2};E.push(e);if(!lg||l2>lg.l)lg=e;}
+    if(lg){var wx=-lg.nz,wz=lg.nx,P0=null,P1=null,a0=1e9,a1=-1e9;E.forEach(function(e){if(e.nx*lg.nx+e.nz*lg.nz<0.995||Math.abs(e.P[0]*lg.nx+e.P[1]*lg.nz-lg.P[0]*lg.nx-lg.P[1]*lg.nz)>1.2)return;[e.P,e.Q].forEach(function(v){var t=v[0]*wx+v[1]*wz;if(t<a0){a0=t;P0=v;}if(t>a1){a1=t;P1=v;}});});
+      var cl=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]),cnx=(P1[1]-P0[1])/cl,cnz=-(P1[0]-P0[0])/cl;if(cnx*lg.nx+cnz*lg.nz<0){cnx=-cnx;cnz=-cnz;}best={d:0,mx:(P0[0]+P1[0])/2,mz:(P0[1]+P1[1])/2,nx:cnx,nz:cnz,l:cl};}
+  }
   var M=shopMats(),G=new THREE.Group(),ex=new GB(),gl=new GB(),lt=new GB(),PL=new THREE.PlaneGeometry(1,1),sw=Math.min(best.l*0.55,18),sy=Math.max(4.6,Math.min(h-1.5,6.2));
   var ALU=[0.42,0.43,0.45],CW=rgb(0xdfe1e3),NAVY=rgb(0x8f1f1f),STL=[0.3,0.31,0.33],KICK=[0.05,0.055,0.06];
   G.position.set(best.mx,0,best.mz);G.rotation.y=Math.atan2(best.nx,best.nz);scene.add(G);
@@ -1254,7 +1260,7 @@ function cparkBuild(AOP,W,roofM){
     var st=gk?1:(n>14?2:1);
     for(q=0;q<n;q+=st){for(r=0;r<TG.length-1;r++)gw.tube(pt(q,TG[r]),pt(q,TG[r+1]),0.07,0.07,MUL,4);gw.tube(pt(q,TG[TG.length-1]),[c[0],Y(0)+0.04,c[1]],0.07,0.07,MUL,4);}
     [0,2].forEach(function(r2){for(var q3=0;q3<n;q3++)gw.tube(pt(q3,TG[r2]),pt(q3+1,TG[r2]),0.08,0.08,MUL,4);});
-    addCol(p,H);AOP.push([p,H]);(CPK.clr||(CPK.clr=[])).push(p);
+    var dcl=addCol(p,H),dR=0;p.forEach(function(v){dR=Math.max(dR,Math.hypot(v[0]-c[0],v[1]-c[1]));});hillAdd(dcl,c[0],c[1],dR+0.5,Y(0),hillPoly(p,c,Y),gk?'ガラスのドーム':'緑の丘');AOP.push([p,H]);(CPK.clr||(CPK.clr=[])).push(p);
   });
   accMesh(sh,mGrass());
   accMesh(gl,stdMat({roughness:0.22,metalness:0.1}));
@@ -1408,7 +1414,7 @@ function cparkBuild(AOP,W,roofM){
   /* the arena forecourt: red paving and the big basketball mound */
   cpRing(gB,545,-147,0,9,0.07,rgb(0xa8483a),28);gw.add(SPH,rgb(0xc8401c),545,0,-147,0,0,0,4.2,2.3,4.2);
   [0,1.05,2.1].forEach(function(a5){for(var q5=0;q5<14;q5++){var t0=q5/14*Math.PI,t1=(q5+1)/14*Math.PI;gw.tube([545+Math.cos(a5)*Math.cos(t0)*4.25,Math.sin(t0)*2.33,-147+Math.sin(a5)*Math.cos(t0)*4.25],[545+Math.cos(a5)*Math.cos(t1)*4.25,Math.sin(t1)*2.33,-147+Math.sin(a5)*Math.cos(t1)*4.25],0.05,0.05,DK,4);}});
-  var bc5=addCol(rectP(545,-147,3,3,0),1.6);bc5.nn=true;
+  var bc5=addCol(rectP(545,-147,3,3,0),1.6);bc5.nn=true;hillAdd(bc5,545,-147,4.4,2.3,function(x,z){var d=Math.hypot(x-545,z+147)/4.2;return d<1?2.3*Math.sqrt(1-d*d):0;},'バスケットボールの丘');
   /* Island Tower podium: a paved roof terrace with planting */
   if(CPK.pod){cap(roofM,cpGrow(CPK.pod,0.93).p,14.06,[1.25,0.9,0.66],0.25);cap(roofM,cpGrow(CPK.pod,0.55).p,14.1,[0.55,0.95,0.45],0.25);var pc=cpGrow(CPK.pod,1).c;for(i=0;i<10;i++){var pa=i/10*6.2832;gw.add(FS,[0.1,0.26,0.08],pc[0]+Math.cos(pa)*17,14.6,pc[1]+Math.sin(pa)*13,0,pa,0,1.5,1.1,1.5);}}
   /* Seseragi park: the toddlers' play corner, two white tent shelters, and the ladybirds on the Ladybird Lawn */
@@ -1964,7 +1970,7 @@ function carGeo(mdl,paint,noW){
     }
     var h=f[0]/10,p=P2(f,1),a=Math.abs(sarea(p)),small=h<8.5&&a<260,big=a>2500&&h<20,kd,col,cb=addCol(p,h);
     AOP.push([p,h]);
-    var sfr=special[bi]>1?shopFront(p,h,SHOPNAME[special[bi]][0],SHOPNAME[special[bi]][1],roadDist):null;
+    var sfr=special[bi]>1?shopFront(p,h,SHOPNAME[special[bi]][0],SHOPNAME[special[bi]][1],roadDist,special[bi]===2):null;
     if(h>40){kd=mapRng()<0.8?'resi':'office';col=pick(tower);}
     else if(small){kd='house';col=pick(house);}
     else if(big){kd='shed';col=pick(shed);}
@@ -2169,7 +2175,7 @@ function resolve(o,r,veh){
     var g=grid[gkey(Math.floor(o.x/CELL),Math.floor(o.z/CELL))];if(!g)return;
     var moved=false;
     for(var i=0;i<g.length;i++){
-      var c=g[i];if(c.off||(c.veh&&!veh)||(c===INCB&&o===me))continue;
+      var c=g[i];if(c.off||(c.veh&&!veh)||(c===INCB&&o===me)||(c.walk&&o===me))continue;
       if(o.x<c.x0-r||o.x>c.x1+r||o.z<c.z0-r||o.z>c.z1+r)continue;
       var d=nearP(o.x,o.z,c.p),qx=NP.x,qz=NP.z;
       if(d<1e-6)continue;
@@ -2214,7 +2220,7 @@ function wallDistW(ox,oy,oz,dx,dy,dz,max){
   for(var ix=Math.floor(xa/CELL);ix<=Math.floor(xb/CELL);ix++)for(var iz=Math.floor(za/CELL);iz<=Math.floor(zb/CELL);iz++){
     var g=grid[gkey(ix,iz)];if(!g)continue;
     for(var k=0;k<g.length;k++){
-      var c=g[k];if(c.s===qstamp||c.off)continue;c.s=qstamp;
+      var c=g[k];if(c.s===qstamp||c.off||(c.walk&&HILLON&&HILLON.c===c))continue;c.s=qstamp;
       if(xb<c.x0||xa>c.x1||zb<c.z0||za>c.z1)continue;
       t=rayPrism(ox,oy,oz,dx,dy,dz,c,best);if(t<best){if(c.inb){var t2=inPass(c.inb,ox,oy,oz,dx,dy,dz,t);if(t2>t){if(t2<best){best=t2;HN.x=inPass.n[0];HN.y=inPass.n[1];HN.z=inPass.n[2];HN.k=inPass.n[3];}continue;}}best=t;HN.x=RN.x;HN.y=RN.y;HN.z=RN.z;HN.k=2;}
     }
@@ -4409,7 +4415,7 @@ var SHIP=null,meGy=0;
   function col(lx,lz,hx,hz,h,nn){var p=Wp(lx,lz),c=addCol(rectP(p[0],p[1],hz,hx,th),h);if(nn)c.nn=true;return c;}
   // ----- inside: a three-storey atrium. One long promenade down the middle, open to the lit ceiling, shops along both sides on every floor like a street; galleries and bridges above; a crystal spiral staircase facing you as you come in
   var CR=[0.62,0.6,0.55],DKW=rgb(0x4a2f1c),GOLD=rgb(0xc9a24a),ALU=[0.42,0.43,0.45],STL=[0.3,0.31,0.33],TEAL=rgb(0x1f6f78),RED=rgb(0x8f2a2a),KICK=[0.05,0.055,0.06],GRN=[0.1,0.3,0.1],ONE=[1,1,1],MAR=[0.78,0.76,0.72],HX=70,HZ=18;
-  var FH=4.2,AH=11.75,PW=6.5,GWd=3,RO=3.2,RI=0.95,SX0=DX,BRG=[SX0+RO+1.5,22,56],OBS=[],ST={lv:0,on:false,t:0,a:0,out:0,roof:false,from:1};
+  var FH=4.2,AH=11.75,PW=6.5,GWd=3,RO=3.2,RI=0.95,SX0=DX,BRG=[SX0+RO+1.5,22,56],OBS=[],SEATP=[],SEATR=[],DRK=[],ST={lv:0,on:false,t:0,a:0,out:0,roof:false,from:1};
   var cc=cvs(512),cg=cc.getContext('2d');cg.scale(4,4);cg.fillStyle='#1d2f52';cg.fillRect(0,0,128,128);cg.strokeStyle='#b8974a';cg.lineWidth=3;
   for(i=-1;i<3;i++){cg.beginPath();cg.moveTo(i*64,0);cg.lineTo(i*64+64,64);cg.lineTo(i*64,128);cg.moveTo(i*64+64,0);cg.lineTo(i*64,64);cg.lineTo(i*64+64,128);cg.stroke();}
   cg.fillStyle='#8a2f3a';for(i=0;i<4;i++)cg.fillRect((i%2)*64+26,Math.floor(i/2)*64+26,12,12);
@@ -4477,12 +4483,12 @@ var SHIP=null,meGy=0;
   [-62,-45,-30,-6,10,34,46,64].forEach(function(lx,li){[-1,1].forEach(function(sd){var lz=sd*(PW-0.9);
     if(li%2===(sd>0?0:1)){inn.cyl(0.07,0.1,3.2,8,lx,H0+1.6,lz,KICK);inn.cyl(0.2,0.14,0.2,8,lx,H0+0.1,lz,KICK);lt.add(SPH,[2.2,2.0,1.6],lx,H0+3.35,lz,0,0,0,0.22,0.22,0.22);inn.box(0.5,0.04,0.04,lx,H0+3.1,lz,GOLD);OBS.push([lx,lz,0.5]);}
     else{inn.cyl(0.5,0.4,0.7,10,lx,H0+0.35,lz,[0.5,0.42,0.3]);inn.cyl(0.07,0.09,1.6,6,lx,H0+1.45,lz,DKW);for(var f=0;f<7;f++){var fa=f*0.9;inn.box(0.16,0.03,1.3,lx+Math.cos(fa)*0.55,H0+2.35,lz+Math.sin(fa)*0.55,GRN,0.5,-fa+Hq,0);}OBS.push([lx,lz,0.8]);}});});
-  [[-52,TEAL],[-36,RED],[2,TEAL],[14,RED],[30,TEAL],[62,RED]].forEach(function(sf){[-1,1].forEach(function(sd){inn.box(3.0,0.45,0.9,sf[0],H0+0.25,sd*1.1,sf[1]);inn.box(3.0,0.5,0.22,sf[0],H0+0.65,sd*0.72,sf[1]);});OBS.push([sf[0]-0.9,0,1.3],[sf[0]+0.9,0,1.3]);});
+  [[-52,TEAL],[-36,RED],[2,TEAL],[14,RED],[30,TEAL],[62,RED]].forEach(function(sf){[-1,1].forEach(function(sd){inn.box(3.0,0.45,0.9,sf[0],H0+0.25,sd*1.1,sf[1]);inn.box(3.0,0.5,0.22,sf[0],H0+0.65,sd*0.72,sf[1]);[-0.75,0.75].forEach(function(o){SEATP.push({x:sf[0]+o,z:sd*1.2,y:H0+0.475,dx:0,dz:sd,r:1.3,n:'ソファ'});});});OBS.push([sf[0]-0.9,0,1.3],[sf[0]+0.9,0,1.3]);});
   inn.box(1.5,0.3,2.6,-58,H0+0.95,2,[0.015,0.015,0.018],0,0.5);inn.box(1.5,0.9,0.12,-57.4,H0+0.5,1,[0.015,0.015,0.018],0,0.5);inn.box(0.5,0.45,1.2,-59.4,H0+0.22,3.2,[0.02,0.02,0.02],0,0.5);OBS.push([-58,2,2]);
   inn.cyl(1.3,1.3,1.1,18,-42,H0+0.55,0,DKW);inn.cyl(1.4,1.4,0.06,18,-42,H0+1.13,0,GOLD);OBS.push([-42,0,1.9]);
   var is=new THREE.Mesh(PL,new THREE.MeshBasicMaterial({map:signTex(1024,128,'INFORMATION','','#4a2f1c','#c9a24a')}));is.scale.set(2.4,0.34,1);is.position.set(-42,H0+0.8,-1.32);is.rotation.y=Math.PI;G.add(is);
   inn.cyl(2.5,2.5,1.1,24,42,H0+0.55,0,DKW);inn.cyl(2.65,2.65,0.08,24,42,H0+1.14,0,GOLD);inn.cyl(0.9,0.9,2.8,14,42,H0+1.4,0,[0.12,0.1,0.09]);lt.cyl(0.94,0.94,0.06,14,42,H0+2.5,0,[1,0.8,0.5]);OBS.push([42,0,3.2]);
-  for(i=0;i<10;i++){var ba=i*0.6283;inn.cyl(0.2,0.2,0.06,10,42+Math.cos(ba)*3.3,H0+0.76,Math.sin(ba)*3.3,RED);inn.cyl(0.04,0.14,0.74,6,42+Math.cos(ba)*3.3,H0+0.37,Math.sin(ba)*3.3,STL);}
+  for(i=0;i<10;i++){var ba=i*0.6283;inn.cyl(0.2,0.2,0.06,10,42+Math.cos(ba)*3.3,H0+0.76,Math.sin(ba)*3.3,RED);inn.cyl(0.04,0.14,0.74,6,42+Math.cos(ba)*3.3,H0+0.37,Math.sin(ba)*3.3,STL);SEATP.push({x:42+Math.cos(ba)*3.3,z:Math.sin(ba)*3.3,y:H0+0.79,dx:-Math.cos(ba),dz:-Math.sin(ba),r:1.0,n:'スツール'});}
   for(i=0;i<3;i++)pr.add(new THREE.CylinderGeometry(0.93,0.93,0.42,18,1,true),[1.3,1.3,1.3],42,H0+1.4+i*0.46,0,0,0,0,1,1,1,prow(i%2?3:2,5,0));
   [-1,1].forEach(function(sd){var zf=sd*PW;   // the casino's front: a frame of gold bulbs, a red carpet, slot machines either side of the door
     for(i=0;i<=14;i++)lt.sph(0.07,2+i,H0+3.02,zf-sd*0.14,[2.6,2.0,0.8]);
@@ -4499,7 +4505,7 @@ var SHIP=null,meGy=0;
   function ding(up){tone({f:up?880:660,dur:0.5,v:0.06,type:'sine'});tone({f:up?1320:495,dur:0.7,v:0.05,type:'sine',t0:0.16});}
   function roofClamp(lx,lz){ // the pool deck: stay on the terrace, walk round the loungers, the bar, the tubs and the palms; the lift takes you back down
     if(lx>LFX-0.35&&lx<LFX+0.7&&Math.abs(lz)<1.3){ST.roof=false;ST.lv=0;ST.on=false;ding(false);banner('プロムナード','',1.4);return [ST.from*(HX-3.3),0];}
-    lx=clamp(lx,RX0,RX1);lz=clamp(lz,-RZ,RZ);var k,e=0.32;
+    lx=clamp(lx,RX0,RX1);lz=clamp(lz,-RZ,RZ);var k,e=0.32;if(PLAY.mode==='swim'){lx=clamp(lx,PLX0+0.7,PLX1-0.7);lz=clamp(lz,-PLZ+0.7,PLZ-0.7);}   // a swimmer stays in the water
     for(k=0;k<RC.length;k++){var c=RC[k],ex=lx-c[0],ez=lz-c[1],ed=Math.hypot(ex,ez),rr=c[2]+e;if(ed<rr&&ed>1e-4){lx=c[0]+ex/ed*rr;lz=c[1]+ez/ed*rr;}}
     for(k=0;k<RB.length;k++){var b=RB[k];if(lx>b[0]-e&&lx<b[1]+e&&lz>b[2]-e&&lz<b[3]+e){var d0=lx-(b[0]-e),d1=(b[1]+e)-lx,d2=lz-(b[2]-e),d3=(b[3]+e)-lz,m=Math.min(d0,d1,d2,d3);if(m===d0)lx=b[0]-e;else if(m===d1)lx=b[1]+e;else if(m===d2)lz=b[2]-e;else lz=b[3]+e;}}
     return [lx,lz];
@@ -4611,8 +4617,9 @@ var SHIP=null,meGy=0;
   [-1,1].forEach(function(sd){rf.box(0.5,2.6,0.5,-46.6,PD+1.3,sd*7.6,STL);rf.box(0.9,3.4,1.3,-45.3,PD+2.3,sd*11,[0.04,0.04,0.045]);rf.cyl(0.36,0.36,0.04,14,-44.84,PD+3.1,sd*11,[0.12,0.12,0.13],0,0,Hq);rf.cyl(0.36,0.36,0.04,14,-44.84,PD+2.1,sd*11,[0.12,0.12,0.13],0,0,Hq);rf.cyl(0.2,0.2,0.04,12,-44.84,PD+1.25,sd*11,[0.12,0.12,0.13],0,0,Hq);
     for(k=0;k<10;k++)rl.box(0.06,0.06,0.5,-46.3,PD+2.55,sd*(0.9+k*0.85),k%2?[2.4,0.9,1.4]:[0.6,1.9,2.4]);});
   // loungers in pairs with a little table and a drink between them; parasols along the sides
-  function drink(x,y,z,ci){var c=[[1,0.45,0.05],[1,0.2,0.4],[0.3,0.85,0.4],[0.2,0.6,1],[1,0.8,0.1]][ci%5];rf.cyl(0.045,0.032,0.13,8,x,y+0.065,z,c);rf.box(0.008,0.16,0.008,x+0.02,y+0.13,z,[0.95,0.95,0.95],0,0,-0.25);rf.cyl(0.03,0.03,0.008,8,x-0.04,y+0.132,z,SUNY,1.25,0,0);}
+  function drink(x,y,z,ci){DRK.push({x:x,y:y,z:z,c:[[1,0.45,0.05],[1,0.2,0.4],[0.3,0.85,0.4],[0.2,0.6,1],[1,0.8,0.1]][ci%5],t:0,i:0});}   // every glass is its own instance, so it can be picked up and drunk
   function lounger(x,z,cu){ // feet toward the screen
+    SEATR.push({x:x+0.15,z:z,y:PD+0.41,dx:-1,dz:0,r:1.7,n:'デッキチェア',lie:1});
     rf.box(1.25,0.06,0.68,x-0.3,PD+0.3,z,WH);rf.box(0.05,0.3,0.6,x-0.85,PD+0.15,z,WH);rf.box(0.05,0.3,0.6,x+0.2,PD+0.15,z,WH);rf.box(0.05,0.34,0.6,x+0.82,PD+0.17,z,WH);
     rf.box(0.8,0.06,0.68,x+0.62,PD+0.53,z,WH,0,0,0.62);rf.box(1.2,0.08,0.6,x-0.3,PD+0.37,z,cu);rf.box(0.74,0.08,0.6,x+0.59,PD+0.6,z,cu,0,0,0.62);rf.box(0.2,0.1,0.44,x+0.84,PD+0.85,z,STONE,0,0,0.62);
   }
@@ -4627,7 +4634,7 @@ var SHIP=null,meGy=0;
   rf.cyl(2.4,2.3,1.05,24,BARX,PD+0.525,0,BAMB);rf.cyl(2.58,2.58,0.07,24,BARX,PD+1.09,0,rgb(0xd9b877));rf.cyl(0.95,0.95,2.3,14,BARX,PD+1.15,0,DKW);rf.cyl(1.15,1.15,0.05,14,BARX,PD+1.5,0,rgb(0xd9b877));rf.cyl(1.1,1.1,0.05,14,BARX,PD+2.0,0,rgb(0xd9b877));
   rf.cyl(0.25,3.9,1.7,16,BARX,PD+3.75,0,STRAW);rf.cyl(0.1,2.3,1.0,16,BARX,PD+4.75,0,rgb(0xc79a45));rf.cyl(3.95,3.95,0.12,16,BARX,PD+2.9,0,rgb(0x8a6426));
   for(i=0;i<8;i++){var ba2=i*0.7854+0.39;rf.cyl(0.08,0.09,2.9,7,BARX+Math.cos(ba2)*2.45,PD+1.45,Math.sin(ba2)*2.45,BAMB);rl.sph(0.09,BARX+Math.cos(ba2)*3.4,PD+2.72,Math.sin(ba2)*3.4,[2.4,1.8,0.9]);}
-  for(i=0;i<12;i++){var ba3=i*0.5236;rf.cyl(0.21,0.21,0.06,10,BARX+Math.cos(ba3)*3.25,PD+0.74,Math.sin(ba3)*3.25,i%2?CORAL:TURQ);rf.cyl(0.035,0.12,0.72,6,BARX+Math.cos(ba3)*3.25,PD+0.36,Math.sin(ba3)*3.25,ALU);
+  for(i=0;i<12;i++){var ba3=i*0.5236;rf.cyl(0.21,0.21,0.06,10,BARX+Math.cos(ba3)*3.25,PD+0.74,Math.sin(ba3)*3.25,i%2?CORAL:TURQ);rf.cyl(0.035,0.12,0.72,6,BARX+Math.cos(ba3)*3.25,PD+0.36,Math.sin(ba3)*3.25,ALU);SEATR.push({x:BARX+Math.cos(ba3)*3.25,z:Math.sin(ba3)*3.25,y:PD+0.77,dx:-Math.cos(ba3),dz:-Math.sin(ba3),r:0.9,n:'スツール'});
     drink(BARX+Math.cos(ba3+0.26)*2.35,PD+1.125,Math.sin(ba3+0.26)*2.35,i);
     rf.cyl(0.04,0.045,0.3,6,BARX+Math.cos(ba3)*1.05,PD+1.675,Math.sin(ba3)*1.05,[[0.1,0.4,0.15],[0.6,0.3,0.05],[0.7,0.1,0.1],[0.9,0.9,0.95]][i%4]);rf.cyl(0.04,0.045,0.3,6,BARX+Math.cos(ba3+0.2)*1.0,PD+2.175,Math.sin(ba3+0.2)*1.0,[[0.9,0.7,0.1],[0.1,0.3,0.6],[0.9,0.9,0.95],[0.5,0.1,0.4]][i%4]);}
   [-1,1].forEach(function(sd){var bs=new THREE.Mesh(PL,new THREE.MeshBasicMaterial({map:signTex(512,128,'TIKI BAR','TROPICAL DRINKS','#5a3a12','#ffc21a')}));bs.scale.set(2.6,0.65,1);bs.rotation.y=-sd*Hq;bs.position.set(BARX-sd*3.98,PD+2.55,0);G.add(bs);});
@@ -4637,7 +4644,7 @@ var SHIP=null,meGy=0;
     var cgm=new THREE.CircleGeometry(1.74,24),tw=new THREE.Mesh(cgm,wmat);tw.rotation.x=-Hq;tw.position.set(tx,PD+0.53,tz);tw.renderOrder=3;G.add(tw);
     [[24.5,7.2],[29,11.2],[25.5,12.6]].forEach(function(tp,ti){var x=tp[0],z=sd*tp[1];rf.cyl(0.55,0.55,0.04,14,x,PD+0.74,z,WH);rf.cyl(0.04,0.04,0.72,6,x,PD+0.36,z,ALU);rf.cyl(0.3,0.3,0.03,10,x,PD+0.02,z,ALU);
       rf.cyl(0.03,0.03,1.9,6,x,PD+1.7,z,WH);rf.cyl(0.05,1.5,0.4,8,x,PD+2.75,z,[SUNY,TURQ,CORAL][ti]);drink(x+0.2,PD+0.76,z+0.1,ti);drink(x-0.15,PD+0.76,z-0.18,ti+3);
-      for(var c2=0;c2<4;c2++){var ca2=c2*1.5708+0.4,chx=x+Math.cos(ca2)*0.95,chz=z+Math.sin(ca2)*0.95;rf.box(0.42,0.05,0.42,chx,PD+0.45,chz,WH,0,-ca2,0);rf.box(0.05,0.45,0.42,chx+Math.cos(ca2)*0.2,PD+0.7,chz+Math.sin(ca2)*0.2,WH,0,-ca2,0);rf.box(0.36,0.45,0.04,chx,PD+0.225,chz,ALU,0,-ca2,0);}
+      for(var c2=0;c2<4;c2++){var ca2=c2*1.5708+0.4,chx=x+Math.cos(ca2)*0.95,chz=z+Math.sin(ca2)*0.95;rf.box(0.42,0.05,0.42,chx,PD+0.45,chz,WH,0,-ca2,0);rf.box(0.05,0.45,0.42,chx+Math.cos(ca2)*0.2,PD+0.7,chz+Math.sin(ca2)*0.2,WH,0,-ca2,0);rf.box(0.36,0.45,0.04,chx,PD+0.225,chz,ALU,0,-ca2,0);SEATR.push({x:chx,z:chz,y:PD+0.475,dx:-Math.cos(ca2),dz:-Math.sin(ca2),r:1.2,n:'いす'});}
       RC.push([x,z,1.25]);});
     [[-41.3,13.6,5.2,1],[-10.2,14.1,4.6,-1],[5.2,14.4,5.4,1],[13.6,13.4,4.4,-1],[31,14,5,1],[13,5.6,4.8,sd]].forEach(function(pm){palm(pm[0],sd*pm[1],pm[2],pm[3]);});});
   function palm(x,z,h,lean){
@@ -4681,6 +4688,75 @@ var SHIP=null,meGy=0;
   var rfm=new THREE.Mesh(rf.geo(),M.ext);rfm.castShadow=true;rfm.receiveShadow=true;G.add(rfm);
   var rdm=new THREE.Mesh(rd.geo(),teak);rdm.receiveShadow=true;G.add(rdm);G.add(new THREE.Mesh(rp.geo(),stdMat({map:mkTex(pc,true),roughness:0.3})));
   G.add(new THREE.Mesh(rl.geo(),M.light));var rgm=new THREE.Mesh(rg.geo(),M.glass);rgm.renderOrder=5;G.add(rgm);
+  // ----- things to do aboard: sit on the loungers, chairs, stools and sofas, drink the drinks standing about, swim in the pool
+  var dgb=new GB(),DM=null,dmt=new THREE.Matrix4(),dcl=new THREE.Color(),WY=PD-0.14,sipEl=null;
+  dgb.cyl(0.045,0.032,0.13,8,0,0.065,0,ONE);dgb.box(0.008,0.16,0.008,0.02,0.13,0,ONE,0,0,-0.25);dgb.cyl(0.03,0.03,0.008,8,-0.04,0.132,0,[1,0.9,0.4],1.25,0,0);
+  function dShow(d,on){if(on)dmt.makeTranslation(d.x,d.y,d.z);else dmt.makeScale(0,0,0);DM.setMatrixAt(d.i,dmt);DM.instanceMatrix.needsUpdate=true;}
+  if(DRK.length){DM=new THREE.InstancedMesh(dgb.geo(),stdMat({roughness:0.3}),DRK.length);DM.frustumCulled=false;DRK.forEach(function(d,di){d.i=di;dShow(d,true);dcl.setRGB(d.c[0],d.c[1],d.c[2]);DM.setColorAt(di,dcl);});G.add(DM);}
+  (function(){
+    var st=document.createElement('style');
+    st.textContent='#sip{position:fixed;left:50%;bottom:-190px;width:84px;height:170px;margin-left:-42px;z-index:5;pointer-events:none;transform-origin:50% 100%;--jc:#ff8a1e}'+
+      '#sip.on{animation:sipA 1.7s ease-in-out}'+
+      '@keyframes sipA{0%{bottom:-190px;transform:rotate(0)}22%{bottom:4%;transform:rotate(0)}40%{bottom:11%;transform:rotate(-26deg)}72%{bottom:11%;transform:rotate(-26deg)}100%{bottom:-190px;transform:rotate(0)}}'+
+      '#sip i{position:absolute;left:10px;right:10px;bottom:0;height:120px;background:linear-gradient(to top,var(--jc) 0,var(--jc) 76%,rgba(255,255,255,.28) 76%,rgba(255,255,255,.2) 100%);clip-path:polygon(0 0,100% 0,84% 100%,16% 100%);box-shadow:inset 9px 0 0 rgba(255,255,255,.22),inset -4px 0 0 rgba(0,0,0,.12)}'+
+      '#sip b{position:absolute;left:50px;bottom:52px;width:6px;height:112px;background:#fff;border-radius:3px;transform:rotate(13deg);box-shadow:inset -2px 0 0 #e33}'+
+      '#sip u{position:absolute;left:0;top:34px;width:34px;height:34px;border-radius:50%;background:radial-gradient(#ffe89a 0,#ffe89a 54%,#ffb400 56%,#ffb400 100%)}'+
+      '@media (max-height:540px){#sip{width:64px;height:130px;margin-left:-32px}#sip i{height:92px;left:8px;right:8px}#sip b{left:38px;bottom:40px;height:86px}#sip u{top:26px;width:26px;height:26px}}';
+    document.head.appendChild(st);sipEl=document.createElement('div');sipEl.id='sip';sipEl.innerHTML='<i></i><b></b><u></u>';document.body.appendChild(sipEl);
+  })();
+  function refill(tn){for(var k=0;k<DRK.length;k++){var d=DRK[k];if(d.t&&tn>d.t){d.t=0;dShow(d,true);}}}
+  function nearDrink(lx,lz,r){var b=null,bd=r,k;for(k=0;k<DRK.length;k++){var d=DRK[k];if(d.t)continue;var dd=Math.hypot(lx-d.x,lz-d.z);if(dd<bd){bd=dd;b=d;}}return b;}
+  function sip(d,tn){ // pick the glass up, a clink of ice, a few gulps; the table is set again half a minute later
+    d.t=tn+30;dShow(d,false);me.hp=Math.min(100,me.hp+12);
+    banner('ジュース',KIDS.on?'ごくごく…　おいしい！':'ごくごく…　体力 +12',1.8);
+    tone({f:1500,dur:0.05,v:0.03,type:'triangle'});tone({f:1900,dur:0.06,v:0.03,type:'triangle',t0:0.08});
+    for(var k=0;k<4;k++)tone({f:290-k*14,f1:170,dur:0.1,v:0.06,type:'sine',t0:0.62+k*0.19});
+    tone({f:520,f1:760,dur:0.22,v:0.035,type:'sine',t0:1.5});
+    if(sipEl){sipEl.style.setProperty('--jc','rgb('+Math.round(d.c[0]*255)+','+Math.round(d.c[1]*255)+','+Math.round(d.c[2]*255)+')');sipEl.classList.remove('on');void sipEl.offsetWidth;sipEl.classList.add('on');}
+  }
+  function inPool(lx,lz,m){return lx>PLX0+m&&lx<PLX1-m&&Math.abs(lz)<PLZ-m;}
+  function splash(v,sd){
+    burst({dur:0.3,type:'bandpass',f:rnd(700,1100),q:0.7,v:0.07*v});burst({dur:0.12,type:'highpass',f:2600,v:0.025*v});
+    var fx=-Math.sin(me.yaw),fz=-Math.cos(me.yaw),k;
+    for(k=0;k<6;k++)smoke.emit(me.x+fx*0.75+fz*sd*0.45+rnd(-0.2,0.2),WY+0.05,me.z+fz*0.75-fx*sd*0.45+rnd(-0.2,0.2),rnd(-0.9,0.9),rnd(1.2,2.6)*v,rnd(-0.9,0.9),0.5,0.07,0.2,0.85,0.95,1,0.6,7,0.6);
+  }
+  function seatYaw(S){var wx=ux*S.dx+zx*S.dz,wz=uz*S.dx+zz*S.dz;return Math.atan2(-wx,-wz);}
+  function act(dt,use,fly){ // called from the playground tick: returns true when it has taken the action button
+    var P=PLAY,p=loc(me.x,me.z),lx=p[0],lz=p[1],tn=performance.now()/1000,k,d,bd,S=null,D=null,SL,w;
+    if(P.mode==='seat'){
+      S=P.on;w=Wp(S.x,S.z);me.x=w[0];me.z=w[1];me.vx=me.vz=0;me.amp=0;P.y=S.y-0.46;P.sit=1;P.drop=S.lie?0.55:0.44;P.lie=!!S.lie;
+      if(now-me.lastHurt>3&&me.hp<100)me.hp=Math.min(100,me.hp+4*dt);   // a rest does you good
+      if(S.rf){refill(tn);D=nearDrink(S.x,S.z,1.5);}
+      promptTxt='立つ';promptAct=true;
+      if(D){P.bfT='ジュースを飲む';if(!isTouch)promptTxt+='　／　X：ジュースを飲む';if(fly)sip(D,tn);}
+      if(use){plEnd();sStep(0.7);}
+      return true;
+    }
+    if(P.mode==='swim'){
+      if(!ST.roof||!inPool(lx,lz,0)){plEnd();return false;}
+      var sp=Math.hypot(me.vx,me.vz);P.ph+=dt*(1.5+sp*1.5);P.y=WY-0.3+Math.sin(P.ph*2)*0.03;P.sit=0;P.drop=EYE-0.5;P.lie=false;
+      var n=Math.floor(P.ph/Math.PI);
+      if(n!==P.last){P.last=n;if(sp>0.6){splash(0.45+sp*0.14,n%2?1:-1);if(++P.cnt%12===0&&P.cnt<=72)plCoin(5,'泳いだ！');}}
+      promptTxt='泳ぐのをやめる';promptAct=true;
+      if(use){plEnd();splash(0.9,0);}
+      return true;
+    }
+    if(!inHall2(lx,lz))return false;
+    if(ST.roof){
+      refill(tn);
+      if(inPool(lx,lz,0.25)){promptTxt='泳ぐ';promptAct=true;
+        if(use){P.mode='swim';P.on=null;P.ph=0;P.last=0;P.cnt=0;autoRun=false;splash(1.3,0);banner('スイミング',isTouch?'スティックで泳ぐ　大きく倒すと速く泳げます':'W A S D で泳ぐ　Shift で速く泳げます',2.6);}
+        return true;}
+      SL=SEATR;D=nearDrink(lx,lz,2.1);
+    }else if(ST.lv===0&&!ST.on)SL=SEATP;else return false;
+    bd=1e9;for(k=0;k<SL.length;k++){d=Math.hypot(lx-SL[k].x,lz-SL[k].z);if(d<SL[k].r&&d<bd){bd=d;S=SL[k];}}
+    if(S){promptTxt=S.n+'に座る';promptAct=true;
+      if(D){P.bfT='ジュースを飲む';if(!isTouch)promptTxt+='　／　X：ジュースを飲む';if(fly)sip(D,tn);}
+      if(use){P.mode='seat';P.on=S;S.rf=ST.roof;autoRun=false;joy.x=joy.y=0;me.yaw=P.syaw=seatYaw(S);me.pitch=S.lie?0.1:0;sStep(0.6);tone({f:330,f1:250,dur:0.18,v:0.03,type:'triangle'});}
+      return true;}
+    if(D){promptTxt='ジュースを飲む';promptAct=true;if(use||fly)sip(D,tn);return true;}
+    return false;
+  }
   var rT=0,rDr=0,rIn=false;
   function roofTick(lx,lz){ // while you are up there: the water moves, the film plays, the bar serves
     var tn=performance.now()/1000,dt=Math.min(0.1,Math.max(0,tn-rT));rT=tn;
@@ -4719,7 +4795,7 @@ var SHIP=null,meGy=0;
   function deckY(x,z){var p=loc(x,z),lx=p[0],az=Math.abs(p[1]);if(lx>DX0&&lx<70.2&&az<DZ)return PD;if(lx>-120&&lx<104&&az<17)return 55;if(lx>-146&&lx<118&&az<21)return 46;if(inP(x,z,W0))return 16;return 0;}
   function overS(x,z){var p=loc(x,z);return Math.abs(p[0])<178&&Math.abs(p[1])<46;}
   function landS(x,z){var p=loc(x,z);return deckY(x,z)<1?0:(inHall2(p[0],p[1])&&p[0]>DX0?2:1);}
-  SHIP={deck:deckY,over:overS,land:landS,up:upMe,uy:upY,rfix:rFix,cas:casNear,wp:Wp,loc:loc,h:height,hMe:hMe,clamp:clampMe,st:ST,FH:FH,poly:W0,x:CX,z:CZ,H0:H0,gw:Wp(DX,q*(HB+RUN-1)),door:Wp(DX,q*(HZ-4)),inHall:function(x,z){if(ST.roof)return false;var p=loc(x,z);return Math.abs(p[0])<HX+0.3&&Math.abs(p[1])<HZ+0.3;}};
+  SHIP={act:act,seats:[SEATP,SEATR],drinks:DRK,pool:[PLX0,PLX1,PLZ],deck:deckY,over:overS,land:landS,up:upMe,uy:upY,rfix:rFix,cas:casNear,wp:Wp,loc:loc,h:height,hMe:hMe,clamp:clampMe,st:ST,FH:FH,poly:W0,x:CX,z:CZ,H0:H0,gw:Wp(DX,q*(HB+RUN-1)),door:Wp(DX,q*(HZ-4)),inHall:function(x,z){if(ST.roof)return false;var p=loc(x,z);return Math.abs(p[0])<HX+0.3&&Math.abs(p[1])<HZ+0.3;}};
 })();
 
 /* ---------- barbecue on the lawn beside Forest Place: grill the meat well and eat it for health or a spell of toughness ---------- */
@@ -4841,7 +4917,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
+  [['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
    ['2026年11月23日','ゲームの名前が「LASTLAND アイランドシティ最後の灯火」になりました。開いたときに、新しいキービジュアルが出てからタイトル画面に切り替わります。タイトル画面の色も、夜空とオーロラ、街明かりの金色に合わせました（ゆっくり動くオーロラと星、金色に光るロゴ）。新しい版があるときは、キービジュアルの裏で読み直すようにしました'],
    ['2026年11月23日','カジノのスロットを本格的に作り直し：リールを自分のボタンで止める（おまかせも選べる）、絵のならびが決まった本物式のリール、777確定のBONUSランプ、毎日変わる設定1〜6（次の日に発表）、差枚のグラフ、777の履歴、スペック表。777が前より出やすくなりました（配当は同じ）'],
@@ -4913,7 +4989,7 @@ function updMeta(dt,use){
   if(PARK){
     var pd=Math.hypot(PARK.gx-me.x,PARK.gz-me.z),want=hasKey&&pd<16;
     PARK.open+=((want?1:0)-PARK.open)*Math.min(1,dt*4);PARK.chain.off=PARK.open>0.5;PARK.mesh.position.y=0.13-PARK.open*0.8;
-    if(!hasKey&&pd<5.5&&!promptTxt)promptTxt='歩いてなら入れます（車で入るには駐車場の自動キーが必要）';
+    if(!hasKey&&pd<7){if(!promptTxt)promptTxt='歩いてなら入れます（車で入るには駐車場の自動キーが必要）';howKey();}
   }
   if(me.down||myVeh||carry)return;
   // the mall's clothes counter
@@ -4925,7 +5001,7 @@ function updMeta(dt,use){
   if(promptAct)return;
   for(var i=0;i<WARPS.length;i++){
     var W=WARPS[i];if(Math.hypot(W.x-me.x,W.z-me.z)>3.4)continue;
-    if(W.need&&tickets<=0){promptTxt='のるーと利用券が必要です（クリアするともらえます）';return;}
+    if(W.need&&tickets<=0){promptTxt='のるーと利用券がありません（手に入れ方は上の案内）';howTix();return;}
     promptTxt=(W.peace?'✌ ピースワープ：長崎スタジアムシティへ':W.label+(W.need?'に乗る（利用券 '+tickets+'枚）':'を使う'));promptAct=true;
     if(use){
       if(W.need){tickets--;saveMeta();}
@@ -5079,7 +5155,7 @@ function updBody(dt){
   myBody.up.rotation.set((aim+kick*0.035-rl*0.32)*(1-Math.min(1,Math.abs(tw)*3))+me.sprint*0.1,clamp(headYaw,-0.9,0.9)*0.55+s*0.07*a+tw,-s*0.03*a);
   myBody.flash.visible=flashT>0;if(myBody.flash.visible)myBody.flash.rotation.z=Math.random()*6.28;
   myBody.g.position.set(me.x,meGy,me.z);myBody.g.rotation.set(0,myBody.by,0);myBody.g.rotateX(-0.16*me.sprint-0.04*a);
-  if(me.down){myBody.g.rotation.x=-Math.PI/2;myBody.g.position.y=meGy+0.25;}else{stPose(myBody,ST.cr,ST.pr,ST.jy,meGy,me.x,me.z);if(PLAY.sit>0)plSit(myBody,PLAY.sit);}
+  if(me.down){myBody.g.rotation.x=-Math.PI/2;myBody.g.position.y=meGy+0.25;}else{stPose(myBody,ST.cr,ST.pr,ST.jy,meGy,me.x,me.z);if(PLAY.sit>0)plSit(myBody,PLAY.sit);plBody(myBody);}
 }
 function tpsCamera(){ // pull the camera back over the right shoulder; come in close when a wall is behind
   if(!tps||myVeh||scopedNow())return;
@@ -6232,7 +6308,7 @@ function tipTick(dt){
 })();
 
 /* ---------- interiors: most buildings on the map have a door you can walk through and a furnished ground floor ---------- */
-var INB=null,INCB=null,INS=[],INK={house:[7.5,6.8,2.5,1.2],lobby:[11,8,2.9,1.9],office:[13,9.5,2.9,1.9],cafe:[9.5,7.2,2.8,1.6],clinic:[11,8,2.8,1.9],ware:[18,13,5.4,3.4],super:[26,18,4.2,3.0],spa:[14,10,3.0,1.9],ramen:[7.5,6.6,2.7,1.5]},
+var INB=null,INCB=null,INS=[],INK={house:[7.5,6.8,2.5,1.2],lobby:[11,8,2.9,1.9],office:[13,9.5,2.9,1.9],cafe:[9.5,7.2,2.8,1.6],clinic:[11,8,2.8,1.9],ware:[18,13,5.4,3.4],super:[70,70,7.5,3.6],spa:[14,10,3.0,1.9],ramen:[7.5,6.6,2.7,1.5]},
     INNAME={house:'住宅',lobby:'マンションのエントランス',office:'オフィスビル',cafe:'カフェ',clinic:'クリニック',ware:'倉庫',super:'スーパー',spa:'スパ・温泉',ramen:'鮨・割烹'},INT=0.3,INROAD,INM=null,INP=null,inT=0,inNear=[],inHintB=null,inReady=false;
 function inHash(B){var c=B.cb;return Math.abs(Math.round((c.x0+c.x1)*37.3+(c.z0+c.z1)*91.7+B.h*13))|0;}
 function inKind(B){ // what is behind the door: by the building's type and size, varied by a hash of where it stands
@@ -6453,6 +6529,7 @@ function inTick(dt,use){
       inL(A,camera.position.x,camera.position.z,_il);if(A.open>0.5&&_il.v<0.02){var o=P[A.kind].op;o.visible=true;o.position.set(A.ox-A.nx*0.012,0,A.oz-A.nz*0.012);o.rotation.y=A.ang;o.scale.set(A.dw/INK[A.kind][3],1,1);}}
   }
   for(i=0;i<INS.length;i++){var Z=INS[i];if(Z!==A)Z.open+=((INB===Z?1:0)-Z.open)*Math.min(1,dt*6);if(Z.anim)Z.anim(Z.open,dt);}
+  if(INB&&INB.shop&&!promptAct)supTick(INB,use);
   var Z2=INB;
   if(Z2&&Z2.loot&&!INLOOT[Z2.B.id]&&!promptAct&&!me.down){inL(Z2,me.x,me.z,_il);
     if(Math.hypot(_il.u-Z2.loot.u,_il.v-Z2.loot.v)<1.6){promptTxt=KIDS.on?'たからばこを あける':'物資ケースを開ける';promptAct=true;
@@ -6702,7 +6779,146 @@ function inBuild(A){
     sign('安全第一',1.6,0.4,0,Math.min(H-0.5,3.6),zb-0.02,PI,'#f5f5f0','#1b7a3c',1.6);sign('フォークリフト注意',1.2,0.24,-side*(hw-0.02),2.2,T+D*0.3,side*Hq,'#f2c200','#1a1a1a',2);
     exting(side*(dw/2+0.4)>hw-0.2?hw-0.2:side*(dw/2+0.4),T+0.2);exting(-side*(hw-0.2),zb-0.3);
   }
-  function inSuper(){ // supermarket: tills by the door, gondola aisles, chillers along the back, produce down one side
+  function inSuper(){ // a supercentre as large as its building: food on the left as you come in, household goods on the right, checkouts front right
+    if(W<30||D<22){inSuperS();return;}
+    var L=1,i,k,q,S={rects:[],tills:[],svc:[]},YL=[0.95,0.74,0.06],BLU=[0.05,0.14,0.46],FRZ=[0.86,0.89,0.93],PAL=[0.5,0.38,0.22],GRY=[0.3,0.31,0.33],SLV=[0.6,0.62,0.64],ORG=[0.85,0.38,0.06],CB=[0.62,0.5,0.34],GRN=[0.1,0.5,0.26],
+        PC=[[0.8,0.2,0.12],[0.15,0.35,0.7],[0.9,0.72,0.15],[0.25,0.58,0.3],[0.85,0.85,0.82],[0.55,0.25,0.5],[0.9,0.45,0.1]];
+    A.shop=S;
+    var SY=3.5,BY=Math.min(H-1.3,4.7),LY=Math.min(H-0.5,5.3),zx=T+Math.max(24,D*0.62),zE=zb-4.6,
+        FB=[[T+26.5,zx-1.7],[zx+1.7,zE]],DB=[[T+14.5,zx-1.7],[zx+1.7,zE]];
+    function rect(u0,u1,v0,v1,it,nm){S.rects.push({u0:Math.min(u0,u1),u1:Math.max(u0,u1),v0:v0,v1:v1,it:it,n:nm});}
+    function hang(txt,w,h,x,y,z,bg,fg,wide,both){bx(w+0.12,h+0.12,0.05,x,y-h/2-0.06,z,GRY);bx(0.02,H-y-h/2,0.02,x-w/2+0.1,y+h/2,z,DK);bx(0.02,H-y-h/2,0.02,x+w/2-0.1,y+h/2,z,DK);sign(txt,w,h,x,y,z-0.03,PI,bg,fg,wide);if(both)sign(txt,w,h,x,y,z+0.03,0,bg,fg,wide);}
+    function strip(x,z,w,d){lt.box(w,0.05,d,x,LY,z,[2.6,2.6,2.5]);bx(w+0.06,0.05,d+0.06,x,LY+0.04,z,[0.5,0.5,0.5]);if(H-LY>0.7){var e=d>w;bx(0.015,H-LY-0.3,0.015,x-(e?0:w*0.4),LY+0.08,z-(e?d*0.4:0),DK);bx(0.015,H-LY-0.3,0.015,x+(e?0:w*0.4),LY+0.08,z+(e?d*0.4:0),DK);}}
+    // ---- the shell: open steel roof with trusses and ducts far overhead, a blue band with a yellow stripe round the walls
+    for(k=1;k<Math.round(D/7);k++){var tz=T+k*D/Math.round(D/7);bx(W,0.12,0.16,0,H-0.2,tz,[0.5,0.51,0.53]);bx(W,0.1,0.14,0,H-0.95,tz,[0.5,0.51,0.53]);for(i=0;i<Math.round(W/1.8);i++)bx(0.07,0.7,0.07,-hw+0.9+i*W/Math.round(W/1.8),H-0.9,tz,[0.5,0.51,0.53]);}
+    for(k=1;k<Math.round(W/9);k++)bx(0.14,0.24,D,-hw+k*W/Math.round(W/9),H-0.3,zc,[0.56,0.57,0.59]);
+    [-0.56,-0.2,0.2,0.56].forEach(function(f,fi){g.cyl(fi%3?0.3:0.42,fi%3?0.3:0.42,D-2,10,hw*f,H-1.5,zc,SLV,Hq,0,0);for(k=0;k<Math.round(D/9);k++)bx(0.55,0.14,0.55,hw*f,H-2.0,T+D*(k+0.5)/Math.round(D/9),[0.75,0.76,0.78]);});
+    bx(W,0.7,0.03,0,BY,zb-0.015,BLU);bx(0.03,0.7,D,-hw+0.015,BY,zc,BLU);bx(0.03,0.7,D,hw-0.015,BY,zc,BLU);bx(W,0.7,0.03,0,BY,T+0.015,BLU);
+    bx(W,0.08,0.035,0,BY-0.1,zb-0.018,YL);bx(0.035,0.08,D,-hw+0.018,BY-0.1,zc,YL);bx(0.035,0.08,D,hw-0.018,BY-0.1,zc,YL);bx(W,0.08,0.035,0,BY-0.1,T+0.018,YL);
+    for(i=0;i<12;i++){var cx=-hw+W*(i%4+0.5)/4,cz=T+D*(Math.floor(i/4)+0.5)/3;bx(0.02,H-4.4,0.02,cx,4.4,cz,DK);g.sph(0.11,cx,4.4,cz,DK);}   // camera domes on drop rods
+    bx(0.08,0.004,D-8,-4.1*L,F+0.004,zc+2,YL);bx(0.08,0.004,D-8,4.1*L,F+0.004,zc+2,YL);   // the main aisle is lined on the floor
+    // ---- entrance (left of the door): baskets, nested trolleys, flyers, service counter, recycling
+    var bp=at(L*(dw/2+0.8),T+0.6,0);for(i=0;i<9;i++)bp(0.46,0.07,0.32,0,0.12+i*0.07,0,i%3?[0.72,0.1,0.08]:[0.1,0.3,0.62]);bp(0.5,0.12,0.36,0,0,0,STL);bp.sol(0.5,0.36);
+    for(k=0;k<3;k++){for(i=0;i<8;i++){var cp=at(L*(dw/2+2.0+i*0.3),T+0.8+k*1.05,-L*Hq);cp(0.52,0.4,0.78,0,0.58,0,[0.66,0.68,0.7]);cp(0.5,0.04,0.04,0,1.02,-0.44,k===2?GRN:(k?RED:BLU));cp(0.44,0.03,0.7,0,0.12,0,STL);if(k===2)cp(0.3,0.22,0.03,0,1.06,-0.4,DK);if(i===0||i===7){cp(0.04,0.5,0.04,-0.22,0.1,-0.34,STL);cp(0.04,0.5,0.04,0.22,0.1,-0.34,STL);}}
+      solid(L*(dw/2+2.0+1.05),T+0.8+k*1.05,3.3,0.6);}
+    bx(3.7,0.9,0.05,L*(dw/2+3.05),F,T+3.2,STL);sign('カート置き場',1.3,0.26,L*(dw/2+3.05),F+2.0,T+0.035,0,'#0d2a66','#ffffff',1.6);sign('スマートカート',1.3,0.22,L*(dw/2+3.05),F+1.7,T+0.035,0,'#0f6a3a','#ffffff',1.6);
+    board(L*9.2,1.3,T+0.03,0,1.8,1.1);sign('今週のチラシ',1.0,0.2,L*9.2,F+2.05,T+0.035,0,'#f2c200','#b3261e',1.6);
+    var scx=L*16,scz=T+2.6,sc=at(scx,scz,0);sc(5.4,1.05,0.7,0,0,0,BLU);sc(5.5,0.05,0.8,0,1.05,0,WHT);sc(5.4,0.08,0.72,0,0.5,0.01,YL);sc.sol(5.4,0.8);
+    sc(4.8,2.0,0.4,0,0,-1.9,WDL);for(i=0;i<12;i++)sc(0.3,0.26,0.3,-2.1+(i%6)*0.84,0.5+Math.floor(i/6)*0.62,-1.84,PC[i%7]);sc(0.4,0.3,0.3,0,1.1,-0.1,DK);sc(0.3,0.4,0.25,2.2,1.1,0,WHT);
+    hang('サービスカウンター',3.4,0.55,scx,SY,scz+0.6,'#0d2a66','#ffffff',3,true);
+    sign('のるーと利用券',1.5,0.3,scx-1.35,F+0.72,scz+0.365,0,'#ffffff','#0d2a66',1.8);sign('駐車場の自動キー',1.5,0.3,scx+1.35,F+0.72,scz+0.365,0,'#ffffff','#0d2a66',1.8);
+    S.svc.push({u:scx-1.35,v:scz+1.1,k:'tix'},{u:scx+1.35,v:scz+1.1,k:'key'});
+    [[0.2,0.4,0.75],[0.75,0.6,0.1],[0.3,0.55,0.3],[0.6,0.6,0.6]].forEach(function(c,ci){var rb=at(L*(22.5+ci*0.8),T+0.4,0);rb(0.6,0.9,0.5,0,0,0,c);rb(0.3,0.08,0.02,0,0.62,0.26,DK);rb.sol(0.6,0.5);});
+    vending(L*(hw-2.2),T+0.45,0,[0.1,0.25,0.55]);vending(L*(hw-3.4),T+0.45,0,[0.7,0.12,0.1]);var atm=at(L*27.5,T+0.4,0);atm(0.8,1.5,0.6,0,0,0,[0.86,0.87,0.88]);atm(0.5,0.34,0.03,0,0.95,0.3,DK);atm(0.8,0.3,0.62,0,1.5,0,GRN);atm.sol(0.8,0.6);
+    sign('ありがとうございました　またお越しくださいませ',6.4,0.5,0,BY+0.1,T+0.04,0,'#f2c200','#0d2a66',4);
+    sign('いらっしゃいませ',2.6,0.4,0,dh+0.75,T+0.035,0,'#b3261e','#ffffff',2.2);
+    hang('食品',4.2,1.0,L*17,BY-0.2,T+8.2,'#14532d','#ffffff',1.4);hang('日用品・衣料・住まい',6.4,1.0,-L*17,BY-0.2,T+12.6,'#0d2a66','#ffffff',3.2);
+    // ---- checkout, front right. Nearest the door: the lanes a smart cart rolls straight through; then six self-checkouts; then one row of staffed tills
+    [0,1].forEach(function(gi){var lx=-L*(dw/2+3.1+gi*2.7),lz=T+6.2;
+      [-0.8,0.8].forEach(function(o){bx(0.16,1.0,4.0,lx+o,F,lz,[0.86,0.87,0.88]);bx(0.18,0.06,4.02,lx+o,F+1.0,lz,GRN);solid(lx+o,lz,0.16,4.0);bx(0.1,2.7,0.1,lx+o,F,lz,SLV);bx(0.14,0.5,0.1,lx+o,F+1.15,lz+1.2,DK);});
+      bx(1.8,0.36,0.14,lx,F+2.6,lz,GRN);sign('スマートカート専用',1.6,0.28,lx,F+2.78,lz+0.075,0,'#0f6a3a','#ffffff',2.2);sign('そのまま通過',1.6,0.28,lx,F+2.78,lz-0.075,PI,'#0f6a3a','#ffffff',2);
+      lt.box(0.3,0.1,0.02,lx-0.55,F+2.3,lz+0.08,[0.4,1.9,0.6]);lt.box(0.3,0.1,0.02,lx+0.55,F+2.3,lz+0.08,[0.4,1.9,0.6]);
+      bx(1.44,0.004,5.2,lx,F+0.004,lz,[0.14,0.5,0.3]);for(q=0;q<3;q++)bx(0.5,0.005,0.16,lx,F+0.006,lz+1.6-q*1.4,WHT);
+      S.tills.push({u:lx,v:lz,pass:1});});
+    hang('会員さま スマートカートレーン',3.6,0.5,-L*(dw/2+4.45),SY+0.5,T+9.2,'#0f6a3a','#ffffff',3.4,true);
+    var sx0=dw/2+9.6;
+    for(i=0;i<6;i++){var kx=-L*(sx0+i*1.75),kp=at(kx,T+5.4,0);kp(0.6,1.0,0.55,0,0,0,[0.86,0.87,0.88]);kp(0.5,0.36,0.05,0,1.08,0.1,DK);kp(0.5,0.02,0.4,0,1.0,0.02,[0.16,0.3,0.26]);kp(0.55,0.45,0.5,0.58,0,0,SLV);kp(0.05,1.3,0.05,-0.27,1.0,-0.2,STL);kp(0.12,0.2,0.12,0.2,1.0,-0.12,DK);kp.sol(1.2,0.6,0.28,0);
+      var kq=at(kx,T+5.4,0,lt);kq(0.42,0.3,0.012,0,1.11,0.13,[0.5,0.9,1.3]);kq(0.2,0.2,0.06,-0.27,2.4,-0.2,[0.4,1.9,0.6]);S.tills.push({u:kx,v:T+6.0,self:1});}
+    [sx0-1.3,sx0+5*1.75+1.6].forEach(function(fx){bx(0.06,1.1,3.2,-L*fx,F,T+5.0,[0.86,0.87,0.88]);bx(0.08,0.05,3.22,-L*fx,F+1.1,T+5.0,BLU);solid(-L*fx,T+5.0,0.1,3.2);});
+    bx(10.6,1.1,0.06,-L*(sx0+4.5),F,T+3.4,[0.86,0.87,0.88]);solid(-L*(sx0+4.5),T+3.4,10.6,0.1);
+    hang('セルフレジ',3.2,0.6,-L*(sx0+4.4),SY+0.4,T+8.4,'#0f6a3a','#ffffff',2.2,true);
+    var tx0=sx0+13.2,nl=Math.max(1,Math.min(5,Math.floor((hw-tx0-0.6)/2.4)+1)),lz=T+5.6;
+    for(i=0;i<nl;i++){var lx=-L*(tx0+i*2.4),tp=at(lx,lz,0),open=i===0;
+      tp(0.72,0.88,2.6,0,0,0,[0.8,0.8,0.78]);tp(0.74,0.1,2.62,0,0,0,GRY);tp(0.56,0.02,1.45,0,0.88,0.5,[0.05,0.05,0.06]);tp(0.42,0.015,0.42,0,0.885,-0.5,[0.16,0.3,0.26]);tp(0.6,0.03,0.6,0,0.88,-1.0,SLV);
+      tp(0.05,0.55,0.05,0.27,0.88,-0.6,STL);tp(0.36,0.28,0.05,0.27,1.43,-0.6,DK);tp(0.13,0.08,0.17,-0.24,0.88,0.05,DK);tp(0.5,0.035,0.035,0,0.9,1.12,YL);
+      tp(0.05,1.75,0.05,0.3,0.88,-1.22,STL);tp(0.5,1.15,0.38,0,0,1.56,WHT);for(q=0;q<6;q++)tp(0.2,0.14,0.3,-0.13+(q%2)*0.26,0.2+Math.floor(q/2)*0.34,1.6,PC[(q+i)%7]);
+      tp.sol(0.72,3.1,0,0.2);var lq=at(lx,lz,0,lt);lq(0.34,0.34,0.07,0.3,2.72,-1.22,open?[0.4,1.9,0.6]:[0.42,0.42,0.42]);var sp=tp.pos(0.3,-1.18);sign(open?'レジ '+(i+1):'休止中',0.36,0.2,sp[0],F+2.82,sp[1],0,open?'#0d2a66':'#555555','#ffffff');
+      if(!open){bx(1.5,0.04,0.04,lx+L*1.15,F+0.92,lz+1.5,RED);bx(0.05,0.94,0.05,lx+L*1.9,F,lz+1.5,STL);}
+      S.tills.push({u:lx+L*1.1,v:lz,closed:!open});}
+    hang('有人レジ',2.6,0.6,-L*(tx0+(nl-1)*1.2),SY+0.4,T+8.6,'#b3261e','#ffffff',2,true);
+    var pk0=dw/2+3,pkL=hw-pk0-1.2,pkx=-L*(pk0+pkL/2),np=Math.round(pkL/2.6);bx(pkL,0.05,0.62,pkx,F+0.82,T+0.5,WHT);bx(pkL,0.5,0.04,pkx,F+0.3,T+0.22,[0.7,0.7,0.68]);
+    for(i=0;i<=np;i++){bx(0.05,0.82,0.5,pkx-pkL/2+0.05+i*(pkL-0.1)/np,F,T+0.5,STL);if(i<np)g.cyl(0.06,0.06,0.3,8,pkx-pkL/2+1.3+i*(pkL-0.1)/np,F+1.02,T+0.42,[0.92,0.92,0.95],0,0,Hq);}
+    solid(pkx,T+0.5,pkL,0.62);sign('サッカー台',1.0,0.2,pkx,F+1.75,T+0.035,0,'#e9e9e4','#333333',1.6);
+    // ---- gondolas
+    var FCAT=[['お菓子','snack'],['カップ麺・レトルト','noodle'],['調味料・乾物',null],['飲料・水','drink'],['お酒',null],['米・缶詰',null],['パン・シリアル','bread'],['コーヒー・お茶',null],['冷凍食品・アイス','ice'],['冷凍食品・アイス','ice'],['冷凍食品・アイス','ice']],
+        DCAT=[['日用品','band'],['医薬品・衛生','kit'],['洗剤・紙製品',null],['ペット用品',null],['文具・おもちゃ',null],['アウトドア・花火','nade'],['防災・作業用品','vest'],['スポーツ・ホビー','ammo'],['キッチン用品',null],['衣料・くつ下',null],['インテリア・収納',null]];
+    function gond(gx,za,zz,gi,tall){var len=zz-za,gz=(za+zz)/2,nk=tall?6:5,hh=tall?2.25:1.85;bx(1.0,0.16,len,gx,F,gz,GRY);bx(0.06,hh,len,gx,F,gz,WHT);bx(1.04,0.04,len,gx,F+hh,gz,tall?BLU:WHT);
+      for(var k2=0;k2<nk;k2++){var y=F+0.2+k2*0.34;bx(0.98,0.025,len,gx,y-0.03,gz,WHT);
+        [-1,1].forEach(function(sd){bx(0.012,0.04,len,gx+sd*0.496,y-0.05,gz,(k2+gi)%3?WHT:YL);pr.add(BOX,[1,1,1],gx+sd*0.45,y+0.15,gz,0,0,0,0.02,0.3,len-0.06,prow((gi*3+k2+(sd>0?2:0))%8,len/0.75,r()));});}
+      solid(gx,gz,1.0,len);}
+    function pallet(x,z,gi){var p=at(x,z,0),c=PC[gi%7],c2=PC[(gi+3)%7];p(1.0,0.14,0.9,0,0,0,PAL);for(var l=0;l<3;l++){p(0.96,0.3,0.86,0,0.14+l*0.31,0,l%2?c2:c);p(0.98,0.05,0.88,0,0.26+l*0.31,0,WHT);}p(0.7,0.42,0.03,0,1.25,0,YL);p(0.4,0.16,0.035,0,1.42,0.004,RED);p(0.03,0.2,0.03,0,1.07,0,STL);p.sol(1.0,0.9);}
+    function endcap(x,z,gi,dir){var p=at(x,z,dir>0?0:PI);p(0.96,1.5,0.4,0,0,-0.03,WHT);for(var l=0;l<4;l++){p(0.96,0.025,0.5,0,0.16+l*0.36,0.02,WHT);p(0.9,0.26,0.36,0,0.19+l*0.36,0.05,PC[(gi+l)%7]);p(0.96,0.04,0.012,0,0.14+l*0.36,0.275,YL);}p.sol(0.96,0.5);}
+    var ng=Math.max(2,Math.floor((hw-9.4)/2.9)+1),an=0;
+    function block(sd,BL,CATS,tall){
+      for(var i2=0;i2<=ng;i2++){var gx=sd*(4.6+i2*2.9),ax=sd*(4.6+(i2-0.5)*2.9),ct=CATS[(i2+CATS.length-1)%CATS.length];if(i2)an++;
+        BL.forEach(function(sg,si){if(sg[1]-sg[0]<4)return;
+          var chest=sd*L>0&&si===1&&i2>=ng-3,wear=sd*L<0&&si===1&&i2>=ng-3;
+          if(i2<ng&&!chest&&!wear){gond(gx,sg[0],sg[1],i2+si*5+(tall?3:0),tall);if(si===0&&!tall)pallet(gx,sg[0]-0.6,i2);else endcap(gx,sg[0]-0.42,i2,-1);endcap(gx,sg[1]+0.42,i2+2,1);}
+          if(i2===0)return;
+          if(chest||wear){if(i2===ng-2)strip(sd*(4.6+(ng-2)*2.9),(sg[0]+sg[1])/2,0.22,sg[1]-sg[0]-0.6);return;}
+          strip(ax,(sg[0]+sg[1])/2,0.22,sg[1]-sg[0]-0.6);
+          hang(an+'　'+ct[0],1.7,0.42,ax,SY,sg[0]+0.7,tall?'#0d2a66':'#14532d','#ffffff',2.4,true);
+          rect(ax-0.95,ax+0.95,sg[0]-0.3,sg[1]+0.3,ct[1],ct[0]);});}
+    }
+    block(L,FB,FCAT,false);block(-L,DB,DCAT,true);
+    for(k=0;k<Math.floor((zE-T-16)/7);k++){var pz2=T+16+k*7;if(Math.abs(pz2-zx)<2.4)continue;pallet(0,pz2,k);pallet(0,pz2+1.0,k+2);}   // bargain stacks down the middle of the main aisle
+    hang('毎日が特売　EVERYDAY LOW PRICE',7,0.8,0,BY-0.1,zx,'#f2c200','#b3261e',4,true);
+    // ---- back wall: open chillers across the food half and beyond (meat, fish, dairy); big boxed goods on steel racking in the household corner
+    var cL=hw-0.7+Math.min(hw-12,8),cxm=L*(hw-0.7-cL/2),DEP=[['精肉','#8f1d1d',[0.5,0.08,0.08],'meat'],['鮮魚','#0d3f7a',[0.05,0.2,0.45],'sashimi'],['乳製品・デザート','#1a6a3a',[0.08,0.36,0.18],'milk']];
+    bx(cL,2.05,0.85,cxm,F,zb-0.425,[0.85,0.87,0.89]);bx(cL,0.3,0.9,cxm,F,zb-0.45,GRY);solid(cxm,zb-0.43,cL,0.86);lt.box(cL-0.3,0.05,0.1,cxm,F+1.98,zb-0.8,[1.7,2.1,2.5]);
+    for(k=0;k<5;k++){pr.add(BOX,[1.15,1.2,1.25],cxm,F+0.44+k*0.31,zb-0.86+k*0.02,0,0,0,cL-0.3,0.28,0.02,prow((k+5)%8,cL/0.9,0.2*k));bx(cL-0.2,0.035,0.012,cxm,F+0.27+k*0.31,zb-0.87+k*0.02,k%2?WHT:YL);}
+    DEP.forEach(function(d,di){var w3=cL/3,dx=cxm+L*w3*(1-di);bx(w3-0.04,0.42,0.9,dx,F+2.05,zb-0.45,d[2]);sign(d[0],Math.min(4.6,w3-1),0.8,dx,BY-0.75,zb-0.04,PI,d[1],'#ffffff',di===2?3:1.6);rect(dx-w3/2,dx+w3/2,zb-3.4,zb,d[3],d[0]);});
+    strip(cxm,zb-2.6,cL-2,0.22);
+    function rack(cx,cz,len,ry){var p=at(cx,cz,ry),nb=Math.max(1,Math.round(len/2.7)),bw=len/nb,top=Math.min(H-1.6,5.2);
+      for(var b=0;b<=nb;b++){p(0.09,top,0.09,-len/2+b*bw,0,-0.5,BLU);p(0.09,top,0.09,-len/2+b*bw,0,0.5,BLU);p(0.05,0.05,1.0,-len/2+b*bw,top*0.5,0,BLU);}
+      [0.08,1.75,3.3,4.6].forEach(function(y,yi){if(y>top-0.5)return;p(len,0.1,0.06,0,y,0.5,ORG);p(len,0.1,0.06,0,y,-0.5,ORG);p(len,0.03,1.0,0,y+0.1,0,[0.7,0.62,0.45]);
+        for(var b2=0;b2<nb;b2++)for(var e=0;e<2;e++){var bh=yi?0.7+r()*0.5:1.1+r()*0.4;if(yi>1&&r()<0.2)continue;p(bw/2-0.14,bh,0.86,-len/2+(b2+0.25+e*0.5)*bw,y+0.13,0,yi>1?mul(CB,0.85+r()*0.3):(r()<0.6?mul(CB,0.9+r()*0.25):PC[Math.floor(r()*7)]));if(yi<2)p(bw/2-0.3,0.2,0.012,-len/2+(b2+0.25+e*0.5)*bw,y+0.3,0.44,WHT);}});
+      p.sol(len,1.1);}
+    var rx0=cxm-L*cL/2-L*0.6,rx1=-L*(hw-0.4);if(Math.abs(rx1-rx0)>4){rack((rx0+rx1)/2,zb-0.7,Math.abs(rx1-rx0),PI);sign('家電・寝具・収納',4.6,0.8,(rx0+rx1)/2,BY-0.75,zb-0.04,PI,'#0d2a66','#ffffff',3);rect(rx0,rx1,zb-3.4,zb,null,'家電・寝具・収納');strip((rx0+rx1)/2,zb-2.6,Math.abs(rx1-rx0)-2,0.22);}
+    // ---- right wall: steel racking the whole way; clothes on round racks in the far right corner
+    var rz0=T+13.5,rz1=zb-1.7;rack(-L*(hw-0.7),(rz0+rz1)/2,rz1-rz0,L*Hq);sign('インテリア・収納・カー用品',5.4,0.8,-L*(hw-0.04),BY-0.75,(rz0+rz1)/2,L*Hq,'#0d2a66','#ffffff',3.4);rect(-L*hw,-L*(hw-3.2),rz0,rz1,null,'インテリア・収納・カー用品');strip(-L*(hw-2.8),(rz0+rz1)/2,0.22,rz1-rz0-2);
+    // ---- left wall: produce at the front, then the deli and bento cases, then the bakery
+    var pz0=T+7.5,pz1=T+25,pL=pz1-pz0,pz=(pz0+pz1)/2,pw=at(L*(hw-0.5),pz,-L*Hq),FV=[[0.9,0.5,0.1],[0.75,0.12,0.1],[0.35,0.6,0.2],[0.9,0.8,0.2],[0.55,0.3,0.55],[0.85,0.3,0.2],[0.2,0.45,0.15],[0.95,0.9,0.5]];
+    pw(pL,0.5,0.9,0,0,0,[0.16,0.2,0.16]);for(k=0;k<3;k++){pw(pL,0.04,0.8-k*0.18,0,0.5+k*0.42,-0.05-k*0.09,[0.2,0.22,0.2]);for(i=0;i<Math.floor(pL/0.6);i++)pw(0.52,0.16,0.4,-pL/2+0.35+i*0.6,0.54+k*0.42,-0.02-k*0.09,mul(pk([[0.2,0.5,0.15],[0.3,0.6,0.2],[0.15,0.4,0.12],[0.75,0.2,0.12],[0.9,0.6,0.15],[0.85,0.85,0.75]]),0.85+r()*0.3));}
+    pw(pL,0.12,1.1,0,2.2,0.05,[0.1,0.42,0.16]);pw.sol(pL,0.9);var pq=at(L*(hw-0.5),pz,-L*Hq,lt);pq(pL-0.3,0.04,0.08,0,2.16,0.35,[2.0,2.5,2.0]);
+    sign('野菜・果物',4.6,0.8,L*(hw-0.04),BY-0.75,pz,-L*Hq,'#14532d','#ffffff',2);
+    var npc=Math.max(1,Math.floor((hw-7.5)/5.2));
+    for(i=0;i<npc;i++)[0,1].forEach(function(row){var tl=4.6,tz2=T+11.6+tl/2+row*(tl+2.2),pt=at(L*(6.2+i*5.2),tz2,0);
+      pt(1.9,0.62,tl,0,0,0,[0.3,0.2,0.12]);pt(0.5,0.3,tl,0,0.62,0,[0.3,0.2,0.12]);pt.sol(1.9,tl);
+      var nb=Math.floor(tl/0.7);for(var b=0;b<nb;b++)[-1,1].forEach(function(sd){var fc=FV[(b+i*3+row*2+(sd>0?4:0))%8],bz2=-tl/2+0.38+b*0.7;
+        pt(0.62,0.14,0.62,sd*0.6,0.62,bz2,[0.62,0.48,0.3]);pt(0.54,0.05,0.54,sd*0.6,0.74,bz2,mul(fc,0.8));
+        for(var q2=0;q2<4;q2++)pt.sph(0.095,sd*0.6-0.13+(q2%2)*0.26,0.86,bz2-0.13+Math.floor(q2/2)*0.26,mul(fc,0.9+r()*0.25));
+        pt(0.2,0.13,0.012,sd*0.6,0.98,bz2+0.3,YL);});
+      strip(L*(6.2+i*5.2+2.6),tz2,0.22,tl);});
+    hang('野菜・果物',3.4,0.7,L*(6.2+(npc-1)*2.6),SY+0.3,T+10.6,'#14532d','#ffffff',2,true);rect(L*4.2,L*hw,T+9.5,T+25.5,'banana','野菜・果物');
+    FB.forEach(function(sg,si){var dL=sg[1]-sg[0];if(dL<4)return;var dz=(sg[0]+sg[1])/2,dp=at(L*(hw-0.55),dz,-L*Hq),dq=at(L*(hw-0.55),dz,-L*Hq,lt);
+      if(si===0){var dg=at(L*(hw-0.55),dz,-L*Hq,gl);dp(dL,0.95,0.9,0,0,0,WHT);dp(dL,0.08,0.92,0,0.3,0,[0.75,0.3,0.08]);dp(dL,0.04,0.9,0,0.95,0,SLV);dg(dL-0.1,0.4,0.55,0,0.99,0.1,[1,1,1]);dp(dL,0.5,0.95,0,2.15,0,[0.75,0.3,0.08]);dp.sol(dL,0.95);
+        for(i=0;i<Math.floor(dL/0.6);i++){dp(0.5,0.05,0.34,-dL/2+0.4+i*0.6,0.99,0.12,pk([[0.75,0.5,0.2],[0.85,0.8,0.6],[0.6,0.3,0.15],[0.4,0.6,0.3],[0.8,0.6,0.25]]));if(i%2)dp(0.44,0.07,0.3,-dL/2+0.4+i*0.6,1.05,0.12,pk([[0.6,0.35,0.12],[0.85,0.7,0.3]]));}
+        dq(dL-0.3,0.04,0.08,0,2.1,0.3,[2.4,1.9,1.3]);sign('お惣菜・お弁当',4.6,0.8,L*(hw-0.04),BY-0.75,dz,-L*Hq,'#9a3412','#ffffff',2.6);rect(L*hw,L*(hw-3.4),sg[0]-0.5,sg[1]+0.5,'bento','お惣菜・お弁当');}
+      else{dp(dL,0.12,0.8,0,0,0,WDD);dp(dL,2.0,0.06,0,0,-0.37,WD);for(k=0;k<4;k++){dp(dL,0.04,0.7-k*0.1,0,0.45+k*0.42,-0.05-k*0.05,WDL);for(i=0;i<Math.floor(dL/0.5);i++)if(r()<0.9)dp(0.38,0.13,0.26,-dL/2+0.3+i*0.5,0.49+k*0.42,0,pk([[0.78,0.55,0.25],[0.85,0.68,0.36],[0.6,0.36,0.16],[0.9,0.8,0.55]]));}dp.sol(dL,0.8);
+        dq(dL-0.3,0.04,0.08,0,2.15,0.25,[2.5,2.0,1.3]);sign('焼きたてパン',4.2,0.8,L*(hw-0.04),BY-0.75,dz,-L*Hq,'#6b3d14','#ffe9b8',2.4);rect(L*hw,L*(hw-3.2),sg[0]-0.5,sg[1]+0.5,'bread','焼きたてパン');}
+      strip(L*(hw-2.6),dz,0.22,dL-1);});
+    // ---- freezer chests with sliding glass lids, where the last food aisles would be
+    if(FB[1][1]-FB[1][0]>=4){var bL=FB[1][1]-FB[1][0],bz=(FB[1][0]+FB[1][1])/2,fxa=4.6+(ng-3)*2.9+0.6;
+      [fxa,fxa+3.6].forEach(function(fx){var fp=at(L*fx,bz,0),fg=at(L*fx,bz,0,gl);fp(1.9,0.86,bL,0,0,0,FRZ);fp(1.94,0.12,bL+0.04,0,0,0,GRY);fp(1.64,0.04,bL-0.3,0,0.56,0,[0.08,0.1,0.13]);fp(0.06,0.34,bL-0.3,0,0.56,0,WHT);
+        fp(0.1,0.05,bL+0.04,-0.92,0.86,0,[0.2,0.4,0.75]);fp(0.1,0.05,bL+0.04,0.92,0.86,0,[0.2,0.4,0.75]);fp(1.94,0.05,0.1,0,0.86,-bL/2,[0.2,0.4,0.75]);fp(1.94,0.05,0.1,0,0.86,bL/2,[0.2,0.4,0.75]);fp(1.9,0.1,bL,0,0.3,0,[0.2,0.4,0.75]);
+        for(i=0;i<Math.floor((bL-0.5)/0.85);i++)[-1,1].forEach(function(sd){fp(0.7,0.14,0.7,sd*0.42,0.6,-bL/2+0.7+i*0.85,PC[(i+(sd>0?3:0))%7]);});
+        fg(0.82,0.02,bL-0.3,-0.42,0.84,0,[1,1,1]);fg(0.82,0.02,bL-0.3,0.42,0.86,0,[1,1,1]);fp.sol(1.9,bL);});
+      hang('冷凍食品・アイス',3.2,0.6,L*(fxa+1.8),SY+0.2,FB[1][0]+0.6,'#0d5a8a','#ffffff',2.6,true);rect(L*(fxa-2.4),L*(fxa+6),FB[1][0]-0.5,FB[1][1]+0.5,'ice','冷凍食品・アイス');}
+    // ---- clothes
+    if(DB[1][1]-DB[1][0]>=4){var wz0=DB[1][0],wz1=DB[1][1],wx=4.6+(ng-3)*2.9+0.4,CC=[[0.15,0.2,0.4],[0.7,0.15,0.15],[0.85,0.85,0.82],[0.2,0.2,0.2],[0.3,0.45,0.3],[0.75,0.6,0.4],[0.5,0.55,0.7]];
+      for(k=0;k<Math.floor((wz1-wz0)/3.4);k++)[0,3.3].forEach(function(o,oi){var rx=-L*(wx+o),rz=wz0+1.6+k*3.4;
+        if((k+oi)%3===2){var tb=at(rx,rz,0);tb(1.6,0.75,1.1,0,0,0,WDL);for(q=0;q<6;q++)tb(0.42,0.1+0.04*(q%3),0.42,-0.5+(q%3)*0.5,0.75,-0.26+Math.floor(q/3)*0.52,CC[(q+k)%7]);tb.sol(1.6,1.1);return;}
+        var c0=at(rx,rz,0);c0.cyl(0.03,0.03,1.5,0,0,0,STL);c0.cyl(0.6,0.6,0.02,0,1.5,0,STL);c0.cyl(0.3,0.3,0.03,0,0,0,STL);c0(0.3,0.2,0.02,0,1.62,0,YL);c0.sol(1.3,1.3);
+        for(q=0;q<12;q++){var hg=at(rx,rz,q*PI/6);hg(0.05,0.78,0.4,0,0.68,0.42,CC[(q+k*2+oi)%7]);}});
+      hang('衣料品',2.6,0.6,-L*(wx+1.6),SY+0.2,wz0+0.6,'#7a1f5c','#ffffff',1.6,true);rect(-L*(wx-1.8),-L*(wx+5.4),wz0-0.5,wz1+0.5,null,'衣料品');strip(-L*(wx-1.6),(wz0+wz1)/2,0.22,wz1-wz0-1);strip(-L*(wx+5),(wz0+wz1)/2,0.22,wz1-wz0-1);}
+    // ---- lights over the open parts of the floor, and odds and ends
+    for(i=0;i<Math.max(2,Math.round(W/8));i++){var fxl=-hw+W*(i+0.5)/Math.max(2,Math.round(W/8));strip(fxl,T+3.4,2.4,0.26);strip(fxl,T+9.6,2.4,0.26);strip(fxl,zx,2.4,0.26);}
+    for(k=0;k<Math.round(D/8);k++){strip(-2.2,T+13+k*(D-18)/Math.round(D/8),0.22,3.2);strip(2.2,T+13+k*(D-18)/Math.round(D/8),0.22,3.2);}
+    exting(L*(hw-0.2),T+0.3);exting(-L*(hw-0.2),T+0.3);exting(L*(hw-0.2),zb-1.2);exting(0.6,zb-1.2);clock(0,BY+0.9,T+0.04,0);
+    for(k=0;k<3;k++){var ex=at(-hw+W*(k+0.5)/3,zb-0.03,PI,lt);ex(0.6,0.2,0.02,0,BY+0.85,0,[0.3,1.6,0.6]);}
+  }
+  function inSuperS(){ // the small supermarket: tills by the door, gondola aisles, chillers along the back, produce down one side
     ceilPanels(Math.max(2,Math.round(W/3.2)),Math.max(2,Math.round(D/3.4)),1.6,0.26);
     bx(W,0.5,0.03,0,H-0.9,zb-0.015,[0.6,0.1,0.1]);bx(0.03,0.5,D,-hw+0.015,H-0.9,zc,[0.6,0.1,0.1]);bx(0.03,0.5,D,hw-0.015,H-0.9,zc,[0.6,0.1,0.1]);
     var i,k,n,q;
@@ -8283,7 +8499,7 @@ function stJump(){
   if(ST.pose===2){stSet(0);return;}                              // from the ground you first get up
   ST.pose=0;ST.air=true;ST.jv=5.4;sStep(1.1);
 }
-function stSpd(){return ST.pose===2?0.3:(ST.pose===1?0.55:1);}                 // how fast you move in this stance
+function stSpd(){return PLAY.mode==='swim'?0.42:(ST.pose===2?0.3:(ST.pose===1?0.55:1));}                 // how fast you move in this stance
 function stAcc(){return ST.air?1.7:(ST.pose===2?0.5:(ST.pose===1?0.72:1));}    // spread: steadier the lower you are, wild in the air
 function stRec(){return ST.pose===2?0.6:(ST.pose===1?0.8:1);}                  // recoil
 function stHit(){return ST.pose===2?0.5:(ST.pose===1?0.75:1);}                 // how easily a gunner hits you
@@ -8327,13 +8543,13 @@ function stRemote(v,o,dt){ // other players: ease toward the stance they report
   ST.bJ=mk('bJump','ジャンプ',stJump);
   window.addEventListener('keydown',function(e){
     if(e.repeat||(e.target&&(e.target.id==='nm'||e.target.id==='rid'))||!me.inGame||paused||(typeof PK!=='undefined'&&PK&&PK.offer))return;
-    if(e.code==='KeyX')stJump();else if(e.code==='KeyC')stSet(ST.pose===1?0:1);else if(e.code==='KeyZ')stSet(ST.pose===2?0:2);
+    if(e.code==='KeyX'){if(!PLAY.bfT)stJump();}else if(e.code==='KeyC')stSet(ST.pose===1?0:1);else if(e.code==='KeyZ')stSet(ST.pose===2?0:2);
   });
 })();
 
 /* ---------- playground: ride the swings (get off, or leap off and land with arms out), climb the frames and go down the slides ---------- */
-var PLAY={rd:null,gm:null,bx:0,bz:0,tx:0,tz:0,mode:'',on:null,ex:null,t:0,ph:0,amp:0,drop:0,sit:0,y:0,vx:0,vy:0,vz:0,pose:0,cnt:0,pt:0,fk:0,fx:0,fz:0,body:null,bkey:'',tps0:null,fly:false,bF:null,u:0,snd:0,last:0,cd:0};
-function plEnd(){PLAY.mode='';PLAY.on=null;PLAY.ex=null;PLAY.drop=0;PLAY.sit=0;PLAY.fly=false;PLAY.cd=0.6;}
+var PLAY={rd:null,gm:null,bx:0,bz:0,tx:0,tz:0,mode:'',on:null,ex:null,t:0,ph:0,amp:0,drop:0,sit:0,lie:false,bfT:'',syaw:0,y:0,vx:0,vy:0,vz:0,pose:0,cnt:0,pt:0,fk:0,fx:0,fz:0,body:null,bkey:'',tps0:null,fly:false,bF:null,u:0,snd:0,last:0,cd:0};
+function plEnd(){PLAY.lie=false;PLAY.bfT='';PLAY.mode='';PLAY.on=null;PLAY.ex=null;PLAY.drop=0;PLAY.sit=0;PLAY.fly=false;PLAY.cd=0.6;}
 function plSeat(S,phi,o){var d=-S.L*Math.sin(phi);o[0]=S.x+Math.sin(S.th)*d;o[1]=S.y-S.L*Math.cos(phi);o[2]=S.z+Math.cos(S.th)*d;return o;}
 function plPath(P,u,o){ // point at distance u along a polyline of [x,y,z]; returns false past the end
   for(var i=1;i<P.length;i++){var A=P[i-1],B=P[i],l=Math.hypot(B[0]-A[0],B[1]-A[1],B[2]-A[2]);if(u<=l){var f=u/l;o[0]=A[0]+(B[0]-A[0])*f;o[1]=A[1]+(B[1]-A[1])*f;o[2]=A[2]+(B[2]-A[2])*f;return true;}u-=l;}
@@ -8354,6 +8570,17 @@ function plPoseOn(x,z,yaw){
   b.lL.th.rotation.set(0,0,0.2);b.lR.th.rotation.set(0,0,-0.2);b.lL.sh.rotation.x=0;b.lR.sh.rotation.x=0;b.hips.position.y=0.93;b.up.rotation.set(-0.12,0,0);
   PLAY.pose=1.5;
   [523,659,784,1047].forEach(function(f,i){tone({f:f,dur:0.16,v:0.05,t0:i*0.09,type:'triangle'});});
+}
+function plBody(v){ // third person: lie back on a lounger, sit still on a chair, or stretch out and kick in the pool
+  var P=PLAY;
+  if(P.mode==='seat'){
+    var dy=me.yaw-P.syaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));v.by=P.syaw;v.g.rotation.set(0,P.syaw,0);
+    if(P.lie){v.lL.th.rotation.x=v.lR.th.rotation.x=1.5;v.lL.sh.rotation.x=v.lR.sh.rotation.x=-0.1;v.up.rotation.set(0.72,clamp(dy,-0.8,0.8)*0.5,0);}
+    else v.up.rotation.set(0.04,clamp(dy,-1,1)*0.6,0);
+  }else if(P.mode==='swim'){
+    var k=Math.sin(P.ph*3)*0.42,by=v.g.rotation.y;v.hips.position.y=0.95;v.lL.th.rotation.x=k;v.lR.th.rotation.x=-k;v.lL.sh.rotation.x=v.lR.sh.rotation.x=-0.15;v.up.rotation.set(0.3,0,Math.sin(P.ph)*0.2);
+    v.g.rotation.x=-1.42;v.g.position.set(me.x+Math.sin(by)*1.0,meGy+0.2,me.z+Math.cos(by)*1.0);
+  }
 }
 function plBuild(){ // beside every set of swings: two spring-rider cars that rock, and a jungle gym to climb; the rope pyramid in the central playground can be climbed too
   var P=PLAY;P.rd=[];P.gm=[];if(!CPK.sw||!CPK.sw.length)return;
@@ -8398,7 +8625,9 @@ function playTick(dt,use){
     if(P.pose<=0){if(b)b.g.visible=false;if(P.tps0!==null){tps=P.tps0;P.tps0=null;}}
   }
   if(P.mode&&(me.down||myVeh||!me.inGame)){if(P.on&&P.on.arm)P.on.arm.rotation.x=0;plEnd();if(P.tps0!==null){tps=P.tps0;P.tps0=null;}}
-  if(P.bF){var showF=P.mode==='swing'||P.mode==='top'||P.mode==='ride'||P.mode==='gtop';P.bF.classList.toggle('off',!showF);if(showF&&P.bF._m!==P.mode){P.bF._m=P.mode;P.bF.textContent=P.mode==='ride'?'ゆらす！':(P.mode==='top'?'おりる':'飛ぶ');}}
+  var bt=P.bfT||'';P.bfT='';
+  if(P.bF){var showF=P.mode==='swing'||P.mode==='top'||P.mode==='ride'||P.mode==='gtop'||!!bt,lb=bt||(P.mode==='ride'?'ゆらす！':(P.mode==='top'?'おりる':'飛ぶ'));P.bF.classList.toggle('off',!showF);if(showF&&P.bF._m!==lb){P.bF._m=lb;P.bF.textContent=lb;}}
+  if(P.mode==='seat'||P.mode==='swim'){var f1=P.fly;P.fly=false;if(!SHIP||!SHIP.act||!SHIP.act(dt,use,f1)){if(P.mode)plEnd();}return;}   // aboard the cruise ship: sitting, or swimming in the pool
   if(P.mode==='ride'){ // rocking on a spring rider: it creaks back and forth by itself, and harder each time you push
     S=P.on;S.e=Math.max(0.3,S.e*Math.exp(-dt*0.45));if(P.fly){P.fly=false;S.e=Math.min(1.8,S.e+0.5);sStep(0.5);if(now-P.pt>0.25){P.pt=now;if(++P.cnt%10===0)plCoin(5,'ゆらした！');}}
     S.ph+=dt*(4.4+S.e*1.3);var ra=Math.sin(S.ph)*0.2*S.e;S.g.rotation.x=ra;
@@ -8472,7 +8701,10 @@ function playTick(dt,use){
     promptTxt='すべっている！';
     return;
   }
-  if(P.pose>0||P.cd>0||promptAct||carry||me.down||myVeh||ST.pose===2||INB||!CPK.sw)return;
+  var f2=P.fly;P.fly=false;
+  if(P.pose>0||P.cd>0||promptAct||carry||me.down||myVeh||ST.pose===2||INB)return;
+  if(SHIP&&SHIP.act&&SHIP.act(dt,use,f2))return;
+  if(!CPK.sw)return;
   bd=1.9;S=null;for(i=0;i<CPK.sw.length;i++){var Q=CPK.sw[i];d=Math.hypot(me.x-Q.x,me.z-Q.z);if(d<bd){bd=d;S=Q;}}
   if(S){promptTxt='ブランコに乗る';promptAct=true;
     if(use){P.mode='swing';P.on=S;P.cnt=0;P.amp=0.12;P.ph=0;P.last=0;autoRun=false;joy.x=joy.y=0;me.yaw=S.th+Math.PI;sStep(0.7);tone({f:520,f1:440,dur:0.2,v:0.03,type:'triangle'});}
@@ -8495,9 +8727,99 @@ function playTick(dt,use){
     '@media (orientation:landscape) and (max-height:540px){#bFly{bottom:128px;height:40px}}';
   document.head.appendChild(st);
   var b=document.createElement('button');b.id='bFly';b.type='button';b.className='btn off';b.textContent='飛ぶ';document.body.appendChild(b);PLAY.bF=b;
-  b.addEventListener('pointerdown',function(e){e.preventDefault();if(PLAY.mode==='swing'||PLAY.mode==='top'||PLAY.mode==='ride'||PLAY.mode==='gtop')PLAY.fly=true;});
-  window.addEventListener('keydown',function(e){if(e.repeat||!me.inGame||paused)return;if(e.code==='KeyX'&&(PLAY.mode==='swing'||PLAY.mode==='top'||PLAY.mode==='ride'||PLAY.mode==='gtop'))PLAY.fly=true;});
+  b.addEventListener('pointerdown',function(e){e.preventDefault();if(PLAY.bfT||PLAY.mode==='swing'||PLAY.mode==='top'||PLAY.mode==='ride'||PLAY.mode==='gtop')PLAY.fly=true;});
+  window.addEventListener('keydown',function(e){if(e.repeat||!me.inGame||paused)return;if(e.code==='KeyX'&&(PLAY.bfT||PLAY.mode==='swing'||PLAY.mode==='top'||PLAY.mode==='ride'||PLAY.mode==='gtop'))PLAY.fly=true;});
 })();
+
+/* ---------- mounds you can walk up; a card that says how to get what a place asks for; the supermarket basket and tills ---------- */
+var HILLS=HILLS||[],HILLON=null,HILLTOP={},HOW={el:null,t:0,key:''},CART=[],SUPH=null,
+    SUPI={banana:['バナナ',6,'体力 +10',10],bento:['からあげ弁当',16,'体力 +50',50],bread:['焼きたてメロンパン',6,'体力 +15',15],drink:['スポーツドリンク',7,'体力 +20',20],sashimi:['お刺身盛り合わせ',14,'体力 +35',35],meat:['焼肉用カルビ',18,'体力 +45',45],
+          milk:['牛乳プリン',5,'体力 +12',12],ice:['アイスクリーム',5,'体力 +12',12],snack:['チョコレート',4,'体力 +8',8],noodle:['カップ麺',8,'体力 +25',25],
+          band:['包帯',22,'×1',0],kit:['応急処置セット',90,'×1',0],ammo:['弾薬',12,'いまの銃を満タン',0],nade:['グレネード',40,'×1',0],vest:['防弾チョッキ',120,'新品',0]};
+function hillAdd(c,x,z,R,top,f,name){if(!HILLS)HILLS=[];if(c)c.walk=true;HILLS.push({c:c,x:x,z:z,R:R,top:top,f:f,n:name,id:HILLS.length});}
+function hillPoly(P,C,Y){ // height over a mound drawn as a loft from its outline to its centre: Y(t), t = 0 at the centre, 1 at the outline
+  return function(x,z){var dx=x-C[0],dz=z-C[1],d=Math.hypot(dx,dz),n=P.length,j=n-1,i,L=0;if(d<0.01)return Y(0);
+    for(i=0;i<n;j=i++){var ax=P[j][0]-C[0],az=P[j][1]-C[1],ex=P[i][0]-P[j][0],ez=P[i][1]-P[j][1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-9)continue;
+      var t=(ax*ez-az*ex)/den,w=(ax*dz-az*dx)/den;if(t>0&&w>=0&&w<=1&&(!L||t<L))L=t;}
+    return L>1?Y(1/L):0;};
+}
+function hillY(x,z){ // ground level where you stand, when that is on a mound
+  var best=0,i,h,y;HILLON=null;
+  for(i=0;i<HILLS.length;i++){h=HILLS[i];if(Math.abs(x-h.x)>h.R||Math.abs(z-h.z)>h.R)continue;y=h.f(x,z);if(y>best){best=y;HILLON=h;}}
+  return best;
+}
+function howTo(key,title,lines){ // shown while you stand at the place; goes away by itself
+  var H=HOW;if(!H.el){var st=document.createElement('style');
+    st.textContent='#howto{position:fixed;left:50%;bottom:calc(50% + 34px);transform:translateX(-50%);z-index:6;pointer-events:none;width:max-content;max-width:min(560px,92vw);padding:9px 14px 10px;background:rgba(8,18,27,.92);border:1px solid var(--signal);border-radius:8px;font:500 13px/1.55 var(--body);color:#fff;text-align:left}'+
+      '#howto b{display:block;font-size:14px;color:var(--signal);margin-bottom:3px}#howto span{display:block;padding-left:1.1em;text-indent:-1.1em}'+
+      '@media (max-height:540px){#howto{bottom:calc(50% + 6px);font-size:12px;line-height:1.45;padding:6px 11px 7px}#howto b{font-size:13px}}';
+    document.head.appendChild(st);H.el=document.createElement('div');H.el.id='howto';H.el.className='off';document.body.appendChild(H.el);}
+  H.t=performance.now()+350;
+  if(H.key!==key){H.key=key;H.el.textContent='';var b=document.createElement('b');b.textContent=title;H.el.appendChild(b);lines.forEach(function(l){var s=document.createElement('span');s.textContent=l;H.el.appendChild(s);});}
+  H.el.classList.remove('off');
+}
+function howTix(){howTo('tix','のるーと利用券の手に入れ方',['① スーパーセンター（島の西側の大きな青い建物）のサービスカウンターで買う：60コイン','② みんなで協力プレイ：WAVE 5・10・15… を突破するたびに1枚','コインは、ロボットへのダメージ・品出し・遊具でたまります']);}
+function howKey(){howTo('key','駐車場の自動キーの手に入れ方',['① クルーズ船 1階「INFORMATION」カウンターの物資ケースに入っている（全体マップに「クルーズ船」）','② スーパーセンター（島の西側の大きな青い建物）のサービスカウンターで買う：120コイン','キーを持って車で近づくと、チェーンが自動で下がります']);}
+function cartSum(){var t=0;for(var i=0;i<CART.length;i++)t+=SUPI[CART[i]][1];return t;}
+function cartN(k){var n=0;for(var i=0;i<CART.length;i++)if(CART[i]===k)n++;return n;}
+function cartFull(k){ // why this cannot go in the basket, or ''
+  if(CART.length>=10)return 'カゴがいっぱいです（レジへ）';
+  if(k==='band'&&bands+cartN(k)>=8)return '包帯はもう持てません';if(k==='kit'&&kits+cartN(k)>=3)return '応急処置セットはもう持てません';if(k==='nade'&&nades+cartN(k)>=6)return 'グレネードはもう持てません';
+  if(k==='vest'&&(armor>=100||cartN(k)))return armor>=100?'防弾チョッキは新品です':'防弾チョッキはカゴに入っています';if(k==='ammo'&&cartN(k))return '弾薬はカゴに入っています';
+  return '';
+}
+function cartPay(self){
+  var tot=cartSum(),i,hp=0,names=[];
+  if(coins<tot){banner('コインが足りません','合計 '+tot+'　所持 '+Math.floor(coins)+'（「カゴを戻す」で空にできます）',2.6);tone({f:200,dur:0.25,v:0.06,type:'square'});return;}
+  coins-=tot;
+  for(i=0;i<CART.length;i++){var k=CART[i],it=SUPI[k];hp+=it[3];if(CART.indexOf(k)===i)names.push(it[0]+(cartN(k)>1?'×'+cartN(k):''));
+    if(k==='band')bands=Math.min(8,bands+1);else if(k==='kit')kits=Math.min(3,kits+1);else if(k==='nade')nades=Math.min(6,nades+1);else if(k==='vest')armor=100;else if(k==='ammo'){me.ammo=MAG;me.reload=0;}
+    tone({f:1976,dur:0.06,v:0.05,type:'square',t0:i*0.13});}
+  if(hp)me.hp=Math.min(100,me.hp+hp);
+  tone({f:1319,dur:0.1,v:0.06,type:'triangle',t0:CART.length*0.13+0.1});tone({f:1760,dur:0.3,v:0.06,type:'triangle',t0:CART.length*0.13+0.2,rv:0.3});
+  banner(KIDS.on?'おかいもの できた！':(self===2?'スマートカートで会計しました':'お買い上げ ありがとうございます'),(names.length>3?names.slice(0,3).join('・')+' ほか':names.join('・'))+'　計 '+tot+'コイン'+(hp?'　体力 +'+hp:''),3.2);
+  CART.length=0;saveMeta();
+}
+function supTick(A,use){ // inside a supermarket: pick things off the shelves into the basket, pay at a till, the service counter
+  var S=A.shop,i,d,u,v,R=null;if(!S||me.down)return;
+  inL(A,me.x,me.z,_il);u=_il.u;v=_il.v;
+  if(CART.length){PLAY.bfT='カゴを戻す';if(PLAY.fly){PLAY.fly=false;CART.length=0;sClick(0,500,0.2);toast('カゴの商品を売り場に戻しました',2);}}
+  if(promptAct)return;
+  for(i=0;i<S.svc.length;i++){var V=S.svc[i];if(Math.hypot(u-V.u,v-V.v)>1.5)continue;
+    if(V.k==='tix'){promptTxt='のるーと利用券を買う（60コイン・いま '+tickets+'枚）';promptAct=true;
+      if(use){if(coins<60){banner('コインが足りません','利用券は 60コイン　所持 '+Math.floor(coins),2.2);tone({f:200,dur:0.25,v:0.06,type:'square'});}
+        else{coins-=60;tickets++;saveMeta();tone({f:1319,dur:0.1,v:0.06,type:'triangle'});tone({f:1760,dur:0.3,v:0.06,type:'triangle',t0:0.1,rv:0.3});banner('のるーと利用券 ×1','所持 '+tickets+'枚　スタート地点そばの「のるーと のりば」で使えます',3);}}}
+    else if(hasKey)promptTxt='駐車場の自動キーは、もう持っています';
+    else{promptTxt='駐車場の自動キーを買う（120コイン）';promptAct=true;
+      if(use){if(coins<120){banner('コインが足りません','自動キーは 120コイン　所持 '+Math.floor(coins),2.2);tone({f:200,dur:0.25,v:0.06,type:'square'});}
+        else{coins-=120;hasKey=true;saveMeta();tone({f:1320,dur:0.5,v:0.07,type:'triangle',rv:0.5});banner('駐車場の自動キー','車で近づくと、キーのいる駐車場のチェーンが下がります',3);}}}
+    return;}
+  for(i=0;i<S.tills.length;i++){var L=S.tills[i];if(Math.hypot(u-L.u,v-L.v)>1.9)continue;
+    if(L.closed){promptTxt='このレジは休止中です（セルフレジかスマートカートレーンへ）';return;}
+    if(L.pass){if(Math.hypot(u-L.u,v-L.v)>1.5)continue;if(!CART.length){promptTxt='スマートカートレーン：商品をカゴに入れて通ると、そのまま会計できます';return;}
+      if(coins<cartSum()){promptTxt='コインが足りません（合計 '+cartSum()+'・所持 '+Math.floor(coins)+'）';return;}cartPay(2);return;}
+    if(!CART.length){promptTxt=(L.self?'セルフレジ':'レジ')+'：売り場で商品をカゴに入れてからどうぞ';return;}
+    promptTxt=(L.self?'セルフレジで会計':'レジで会計')+'（'+CART.length+'点　'+cartSum()+'コイン）';promptAct=true;if(use)cartPay(L.self);return;}
+  for(i=S.rects.length-1;i>=0;i--){var q=S.rects[i];if(u>q.u0&&u<q.u1&&v>q.v0&&v<q.v1){R=q;break;}}
+  if(!R)return;
+  if(!R.it){promptTxt=R.n+' 売り場';return;}
+  var it=SUPI[R.it],why=cartFull(R.it);
+  if(why){promptTxt=why;return;}
+  promptTxt='カゴに入れる：'+it[0]+'（'+it[1]+'コイン・'+it[2]+'）';promptAct=true;
+  if(use){CART.push(R.it);sClick(0,900,0.25);tone({f:740,dur:0.08,v:0.04,type:'triangle'});if(CART.length===1)tipOnce('cart','カゴに入れた商品は、出口の手前で会計すると使えます（スマートカートレーンは通るだけ）',5);}
+}
+function xtTick(dt){ // once a frame, after the other prompts
+  if(HOW.el&&performance.now()>HOW.t&&!HOW.el.classList.contains('off'))HOW.el.classList.add('off');
+  var A=INB&&INB.shop?INB:null,i;
+  if(!A&&CART.length){CART.length=0;toast('カゴの商品は売り場に戻しました',2.4);}
+  if(!SUPH){SUPH=document.createElement('div');SUPH.id='cartHud';SUPH.className='hud off';SUPH.style.cssText='left:calc(10px + env(safe-area-inset-left,0px));top:138px;padding:4px 10px;background:rgba(8,18,27,.82);border:1px solid rgba(255,255,255,.35);border-radius:14px;font:700 12px/1.4 var(--body);color:#fff;z-index:4';document.body.appendChild(SUPH);}
+  var show=!!A&&me.inGame,txt=show?(CART.length?'カゴ '+CART.length+'点　計 '+cartSum()+'コイン（所持 '+Math.floor(coins)+'）':'カゴは空　所持 '+Math.floor(coins)+'コイン'):'';
+  SUPH.classList.toggle('off',!show);if(show&&SUPH._t!==txt){SUPH._t=txt;SUPH.textContent=txt;}
+  // mounds: say that they can be climbed, and reward the top once a game
+  if(myVeh||me.down||INB||!me.inGame)return;
+  if(HILLON){var h=HILLON;if(meGy>h.top*0.86&&!HILLTOP[h.id]){HILLTOP[h.id]=1;plCoin(10,h.n+'のてっぺん！');}}
+  else if(!promptTxt)for(i=0;i<HILLS.length;i++){var q=HILLS[i],d=Math.hypot(me.x-q.x,me.z-q.z);if(d<q.R+2.5&&d>q.R*0.3){if(Math.abs(me.x-q.x)<q.R+2.5&&Math.abs(me.z-q.z)<q.R+2.5&&(q.f(me.x+(q.x-me.x)/d*3,me.z+(q.z-me.z)/d*3)>0)){promptTxt=q.n+'：そのまま歩いて登れます';break;}}}
+}
 
 /* ---------- UI polish pass (title, HUD, casino, panels): only looks and small labels, no game rules ---------- */
 (function(){
@@ -9500,7 +9822,7 @@ function updGun(dt){
   if(boltT>0)boltT-=dt;gunBolt.position.z=-0.006+(boltT>0?0.03:0);
   if(flashT>0)flashT-=dt;muzzle.visible=muzzle2.visible=flashT>0;
   var scp=useScope()&&a>0.86;
-  gunDot.visible=a>0.75&&!!curW().dot&&!hasScope;gun.visible=!me.down&&!carry&&!myVeh&&!scp&&!tps;elScope.style.opacity=scp&&!me.down?1:0;
+  gunDot.visible=a>0.75&&!!curW().dot&&!hasScope;gun.visible=!me.down&&!carry&&!myVeh&&!scp&&!tps&&PLAY.mode!=='swim'&&PLAY.mode!=='seat';elScope.style.opacity=scp&&!me.down?1:0;
   crateV.visible=!!carry&&!me.down;var cT=tps&&!myVeh;crateV.position.set(bx*2,(cT?-0.5:-0.3)+by*2.5,cT?-0.95:-0.66);crateV.scale.setScalar(cT?0.3:0.62);crateV.rotation.set(0.12,0,Math.sin(me.bob)*0.02*me.amp);
   gunSun.intensity+=(3.1*sunVis-gunSun.intensity)*Math.min(1,dt*6);
   gunCam.quaternion.copy(camera.quaternion);
@@ -10067,7 +10389,7 @@ function frame1(tms){
     if(now-me.lastHurt>6&&me.hp<100)me.hp=Math.min(100,me.hp+5*dt);
     wantFire=firing||mouseDown;if(me.reload>0){me.reload-=dt;if(me.reload<=0)me.ammo=MAG;}   // you can shoot from the saddle, the seat or the cabin
   }else{
-    wantFire=firing||mouseDown||!!keys.Space;
+    wantFire=(firing||mouseDown||!!keys.Space)&&PLAY.mode!=='swim'&&PLAY.mode!=='seat';   // no shooting from a deck chair or the pool
     jx=joy.x+((keys.KeyD||keys.ArrowRight)?1:0)-((keys.KeyA||keys.ArrowLeft)?1:0);jy=joy.y+((keys.KeyW||keys.ArrowUp)?1:0)-((keys.KeyS||keys.ArrowDown)?1:0);
     var jl=Math.hypot(jx,jy);if(jl>1){jx/=jl;jy/=jl;jl=1;}
     var run=(keys.ShiftLeft||keys.ShiftRight||Math.hypot(joy.x,joy.y)>0.93)&&jy>0.4&&!wantFire&&!(adsHeld||adsTog)&&!carry&&!ST.pose;
@@ -10080,7 +10402,7 @@ function frame1(tms){
     var moved=Math.hypot(me.x-ox,me.z-oz),sp=moved/dt;
     me.amp+=(clamp(sp/5.2,0,1.5)-me.amp)*Math.min(1,dt*9);
     me.bob+=moved*Math.PI/(run?1.05:0.8);
-    var sN=Math.floor(me.bob/Math.PI);if(sN!==stepN){stepN=sN;if(sp>1.2)sStep(run?1.25:0.8);}
+    var sN=Math.floor(me.bob/Math.PI);if(sN!==stepN){stepN=sN;if(sp>1.2&&PLAY.mode!=='swim')sStep(run?1.25:0.8);}
     if(now-me.lastHurt>6&&me.hp<100)me.hp=Math.min(100,me.hp+5*dt);
     if(me.reload>0){me.reload-=dt;if(me.reload<=0)me.ammo=MAG;}
     for(i=0;i<others.length;i++){var o=others[i];if(!VS.on&&o.hp<=0&&Math.hypot(o.x-me.x,o.z-me.z)<4.5){banner('蘇生中',o.n+' を助けています',0.3);break;}}
@@ -10091,11 +10413,11 @@ function frame1(tms){
   if(me.down&&autoRun){autoRun=false;joy.x=joy.y=0;joyEl.classList.add('off');joyEl.classList.remove('lock');}
   var useNow=useReq;updStores(dt);var stAct=promptAct;updVehicles(dt,jx,jy,useNow&&!stAct);
   var vhAct=promptAct;if(BBQ)BBQ.update(dt,useNow&&!vhAct);if(defT>0)defT-=dt;
-  var bqAct=promptAct;var mtAct=promptAct;updMeta(dt,useNow&&!bqAct);inTick(dt,useNow&&!mtAct&&!promptAct);var inAct=promptAct;playTick(dt,useNow&&!inAct);casTick(useNow&&!inAct);
+  var bqAct=promptAct;var mtAct=promptAct;updMeta(dt,useNow&&!bqAct);inTick(dt,useNow&&!mtAct&&!promptAct);var inAct=promptAct;playTick(dt,useNow&&!inAct);casTick(useNow&&!inAct);xtTick(dt);
   me.spread=Math.max(0,me.spread-dt*2.2);
   recP*=Math.exp(-dt*6.5);recY*=Math.exp(-dt*6.5);shake=Math.max(0,shake-dt*2.6);
   var bobY=Math.cos(me.bob*2)*0.022*me.amp*(1-0.6*me.ads),sk=shake*shake;
-  var gyT=SHIP&&!myVeh?SHIP.hMe(me.x,me.z):0;meGy+=(gyT-meGy)*Math.min(1,dt*12);if(ZIP.on)meGy=ZIP.y;if(PLAY.mode)meGy=PLAY.y;if(!myVeh)meAlt=meGy;
+  var gyT=SHIP&&!myVeh?SHIP.hMe(me.x,me.z):0;if(!myVeh){var hyT=hillY(me.x,me.z);if(hyT>gyT)gyT=hyT;}else HILLON=null;meGy+=(gyT-meGy)*Math.min(1,dt*12);if(ZIP.on)meGy=ZIP.y;if(PLAY.mode)meGy=PLAY.y;if(!myVeh)meAlt=meGy;
   camera.position.set(me.x,(me.down?0.45:EYE+bobY-ST.drop-PLAY.drop+ST.jy)+meGy,me.z);   // the view rises and falls with a jump
   camera.rotation.set(clamp(me.pitch+headPitch,-1.4,1.4)+recP+Math.sin(now*47)*0.012*sk,me.yaw+headYaw+recY+Math.sin(now*39+1)*0.012*sk,(me.down?0.5:-jx*0.008*me.amp)+Math.sin(now*31)*0.01*sk+Math.sin(me.bob)*0.0035*me.amp);
   var fov=baseFov*(1-(1-zoomNow())*me.ads)+me.sprint*4+fxFov(dt);
