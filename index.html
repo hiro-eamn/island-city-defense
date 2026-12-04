@@ -3133,8 +3133,8 @@ var RIG=(function(){
     var up=F.B[(leg?'thigh_':'upperarm_')+side],lo=F.B[(leg?'calf_':'lowerarm_')+side],hd=F.B[(leg?'foot_':'hand_')+side],S=v1,E=v2,H=v3;
     var a0=q1.copy(up.quaternion).clone(),b0=lo.quaternion.clone(),c0=hd.quaternion.clone();
     up.getWorldPosition(S);lo.getWorldPosition(E);hd.getWorldPosition(H);
-    var L1=S.distanceTo(E),L2=E.distanceTo(H),dir=v4.copy(T).sub(S),d=cl(dir.length(),0.06,(L1+L2)*0.995);dir.normalize();
-    var a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a)),pp=v5.copy(pole).addScaledVector(dir,-pole.dot(dir));if(pp.lengthSq()<1e-6)pp.set(0,-1,0);pp.normalize();
+    var pl0=IKP.copy(pole),L1=S.distanceTo(E),L2=E.distanceTo(H),dir=v4.copy(T).sub(S),d=cl(dir.length(),0.06,(L1+L2)*0.995);dir.normalize();
+    var a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a)),pp=v5.copy(pl0).addScaledVector(dir,-pl0.dot(dir));if(pp.lengthSq()<1e-6){pp.set(0,-1,0).addScaledVector(dir,dir.y);if(pp.lengthSq()<1e-6)pp.set(0,0,1).addScaledVector(dir,-dir.z);}pp.normalize();
     var En=v6.copy(S).addScaledVector(dir,a).addScaledVector(pp,h);
     q1.setFromUnitVectors(E.sub(S).normalize(),En.clone().sub(S).normalize());rotW(up,q1);
     lo.getWorldPosition(E);hd.getWorldPosition(H);var tgt=v5.copy(S).addScaledVector(dir,d).sub(E).normalize();
@@ -3164,7 +3164,7 @@ var RIG=(function(){
     var tw=cl(wrap(yaw-st.by),-1.25,1.25);if(mode)tw=cl(tw,-0.9,0.9);if(mode==='swim'||mode==='ladder'||mode==='zip'||mode==='bike'||mode==='ride'||mode==='swing'||mode==='cheer'||down||S.prone>0.5)tw=0;
     st.tw=(st.tw||0)+(tw-(st.tw||0))*Math.min(1,dt*12);
     // weights
-    var cr=cl(S.crouch||0,0,1),pr=cl(S.prone||0,0,1),air=ease(st,'air',S.air?1:0,S.air?16:9,dt),M=ease(st,'mode',(mode||down)?1:0,8,dt),mv=cl(v/0.9,0,1),wk=cl((2.9-v)/1.5,0,1),sp=cl((v-5.9)/1.7,0,1)*(S.sprint===undefined?1:cl(S.sprint*1.5,0,1));
+    var cr=cl(S.crouch||0,0,1),pr=cl(S.prone||0,0,1),air=ease(st,'air',S.air?1:0,S.air?16:9,dt),M=ease(st,'mode',(mode||down)?1:0,8,dt),mv=cl(v/0.9,0,1),wk=cl((5.0-(dir<0?v*0.7:v))/3.5,0,1),sp=cl((v-5.9)/1.7,0,1)*(S.sprint===undefined?1:cl(S.sprint*1.5,0,1));
     var wIdle=(1-mv),wWalk=mv*wk,wJog=mv*(1-wk)*(1-sp),wSpr=mv*(1-wk)*sp,mvc=cl(v/0.5,0,1);
     var stand=(1-cr)*(1-pr);
     var tI=ease(st,'i',wIdle*stand,9,dt),tW=ease(st,'w',wWalk*stand,9,dt),tJ=ease(st,'j',wJog*stand,9,dt),tS=ease(st,'s',wSpr*stand,9,dt),tCI=ease(st,'ci',(1-mvc)*cr*(1-pr),9,dt),tCW=ease(st,'cw',mvc*cr*(1-pr),9,dt),tP=ease(st,'p',pr,9,dt);
@@ -3208,6 +3208,9 @@ var RIG=(function(){
     }else st.pl=0;
     if(mode&&!down)F.g.position.y+=(S.wy||0);
     F.g.updateMatrixWorld(true);
+    if(S.seat&&!down){ // sit exactly there: the hips go onto the saddle, wherever the clip holds them
+      B.pelvis.getWorldPosition(v5);F.g.position.x+=S.seat.x-v5.x;F.g.position.y+=S.seat.y-v5.y;F.g.position.z+=S.seat.z-v5.z;F.g.updateMatrixWorld(true);}
+    if(S.lean&&!down){F.root.getWorldQuaternion(q3);v5.set(-1,0,0).applyQuaternion(q3);var lnv=v5.clone();q1.setFromAxisAngle(lnv,-S.lean*0.5);rotW(B.spine_01,q1);q1.setFromAxisAngle(lnv,-S.lean*0.5);rotW(B.spine_02,q1);q1.setFromAxisAngle(lnv,S.lean*0.75);rotW(B.neck_01,q1);F.g.updateMatrixWorld(true);}
     if(mode==='slide'&&!down){F.root.getWorldQuaternion(q3);v5.set(-1,0,0).applyQuaternion(q3);q1.setFromAxisAngle(v5,0.3*M);rotW(B.pelvis,q1);q1.setFromAxisAngle(v5,-0.1*M);rotW(B.thigh_l,q1);rotW(B.thigh_r,q1);q1.setFromAxisAngle(v5,0.95*M);rotW(B.calf_l,q1);rotW(B.calf_r,q1);F.g.updateMatrixWorld(true);}
     if(mode==='lie'&&!down){ // on a lounger: the seated pose leant back, legs stretched out along it
       F.root.getWorldQuaternion(q3);v5.set(-1,0,0).applyQuaternion(q3);var Lr=(S.recline===undefined?0.72:S.recline)*M;
@@ -3242,6 +3245,7 @@ var RIG=(function(){
       if(S.fr){if(proneOn){PV.set(-1,0.12,-0.25).applyQuaternion(rq2);ik(F,'r',S.fr,PV,null,hw,true);}else{v4.set(-0.35,0.1,1).applyQuaternion(rq2);ik(F,'r',S.fr,v4,null,hw,true);}}
       if(S.hl){v4.set(0.7,-0.7,-0.2).applyQuaternion(rq2);ik(F,'l',S.hl,v4,null,hw);curl(F,'l',1.0,1.1,0.8);}
       if(S.hr){v4.set(-0.7,-0.7,-0.2).applyQuaternion(rq2);ik(F,'r',S.hr,v4,null,hw);curl(F,'r',1.0,1.1,0.8);}
+      if(proneOn){var pfix=0,pj,py2;for(pj=0;pj<PRB.length;pj+=3){if(PRB[pj+2]!==1||!B[PRB[pj]])continue;B[PRB[pj]].getWorldPosition(v5);py2=gy-(v5.y-PRB[pj+1]*F.k);if(py2>pfix)pfix=py2;}if(pfix>0.001){F.g.position.y+=pfix;F.g.updateMatrixWorld(true);}}   // the legs once more, after they were laid out: still nothing under the ground
       if(mode==='ladder'||proneOn){S.hl=S.hr=S.fl=S.fr=null;}
     }
     if(F.prop)F.prop.visible=!!S.carry&&!down;
@@ -3286,7 +3290,7 @@ var RIG=(function(){
     });
   }
   function curl(F,sd,a1,a2,a3){var L=F.M.curl[sd],i;for(i=0;i<L.length;i++){var c=L[i];q1.setFromAxisAngle(c.ax,c.k===1?a1:(c.k===2?a2:a3));F.B[c.b].quaternion.copy(c.rest).multiply(q1);}}
-  var PV=new T3.Vector3();
+  var PV=new T3.Vector3(),IKP=new T3.Vector3();
   var H3=[new T3.Vector3(),new T3.Vector3(),new T3.Vector3(),new T3.Vector3()];
   R.GRIP=GRIP;
   R.setProp=function(F,obj){ // something carried in both arms, in front of the chest
@@ -3384,7 +3388,7 @@ makePlayer=function(peer,name,face,pz){
 function rigUpd(v,S,dt){if(v&&v.rig){RIG.drive(v.rig,S,dt);return true;}return false;}
 
 /* ---------- the small motions before things happen: reach for the door, the handle, the rung — and only then the door opens, the engine starts, the climb begins. In first person the view steps back for that moment so you see yourself do it ---------- */
-var LEAD={t:0,dur:0,clip:'',fn:null,tps0:null,id:0,rate:1.4,t0:0.2,full:false,yaw:null,x:0,z:0},QA={t:0,clip:'',id:0,rate:1.3,t0:0.1,full:false},RV=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],RP=[0,0,0];
+var LEAD={t:0,dur:0,clip:'',fn:null,tps0:null,id:0,rate:1.4,t0:0.2,full:false,yaw:null,x:0,z:0},QA={t:0,clip:'',id:0,rate:1.3,t0:0.1,full:false},RV=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],RP=[0,0,0];
 function leadGo(clip,fn,o){ // returns true when the motion plays first (fn runs when it is done)
   o=o||{};if(LEAD.t>0)return true;
   if(!RIGON||!RIG.ok||me.down||myVeh||!me.inGame){fn();return false;}
@@ -3400,19 +3404,22 @@ function leadTick(dt){
   LEAD.t-=dt;me.x=LEAD.x;me.z=LEAD.z;me.vx=me.vz=0;
   if(LEAD.t<=0||me.down||myVeh){var f=LEAD.fn;LEAD.fn=null;LEAD.t=0;if(LEAD.tps0!==null){tps=LEAD.tps0;LEAD.tps0=null;}if(f&&!me.down&&!myVeh){try{f();}catch(e){}}}
 }
-function rigRide(R,V,dt){ // astride a bike, or standing on a two-wheeled board: hands on the bars, feet on the pegs
-  var g=V.g,bike=V.type==='bike',S={};g.updateMatrixWorld(true);
+function rigRide(R,V,dt){ // astride a bike, or standing on a two-wheeled board: hips on the saddle, hands on the grips (they turn with the bars), feet on the pegs; standing still, one foot goes down
+  var g=V.g,bike=V.type==='bike',S={},k=R.k||1,fk=V.steer&&V.steer[0];g.updateMatrixWorld(true);
   var o=RV[0].set(0,bike?0.34:0.215,bike?-0.3:-0.02);g.localToWorld(o);
   S.x=o.x;S.y=o.y;S.z=o.z;S.yaw=S.syaw=V.yaw+Math.PI;S.snap=true;S.vx=S.vz=0;S.mode=bike?'bike':'seg';S.tilt=-V.tilt;S.roll=-V.roll;S.armed=false;
-  if(bike){S.hl=RV[1].set(0.31,1.08,0.45);S.hr=RV[2].set(-0.31,1.08,0.45);S.fl=RV[3].set(0.2,0.36,0.04);S.fr=RV[4].set(-0.2,0.36,0.04);g.localToWorld(S.fl);g.localToWorld(S.fr);}
-  else{S.hl=RV[1].set(0.22,1.12,0.2);S.hr=RV[2].set(-0.22,1.12,0.2);}
-  g.localToWorld(S.hl);g.localToWorld(S.hr);
+  if(bike){var slow=Math.abs(V.s||0)<0.7?1:0;R.fd=(R.fd||0)+(slow-(R.fd||0))*Math.min(1,dt*6);var fd=R.fd;
+    S.seat=RV[5].set(0.07*fd,0.795+0.1*k,-0.24);g.localToWorld(S.seat);S.lean=0.58+0.08*Math.abs(V.st||0);
+    S.hl=RV[1].set(0.28,0.84,-0.24);S.hr=RV[2].set(-0.28,0.84,-0.24);if(fk){fk.localToWorld(S.hl);fk.localToWorld(S.hr);}else{S.hl.set(0.28,1.16,0.26);S.hr.set(-0.28,1.16,0.26);g.localToWorld(S.hl);g.localToWorld(S.hr);}
+    S.fl=RV[3].set(0.21+0.06*fd,0.4-0.45*fd,0.03-0.1*fd);S.fr=RV[4].set(-0.21,0.4,0.03);g.localToWorld(S.fl);g.localToWorld(S.fr);
+    if(fd>0.02){var gy0=V.y+0.085*k;S.fl.y+=(gy0-S.fl.y)*fd;}}
+  else{S.hl=RV[1].set(0.22,1.12,0.2);S.hr=RV[2].set(-0.22,1.12,0.2);g.localToWorld(S.hl);g.localToWorld(S.hr);}
   RIG.drive(R,S,dt);
 }
 function rigVeh(V,dt){ // whoever else is riding: a person, not a block
   if(!V.rider||!RIGON||!RIG.ok)return false;
   var on=(V.occ||V.remote)&&V!==myVeh;
-  if(!on){if(V.rfig)V.rfig.g.visible=false;return V===myVeh;}
+  if(!on){if(V.rfig)V.rfig.g.visible=false;if(V===myVeh&&myBody&&myBody.rig&&myBody.g.visible)rigRide(myBody.rig,V,0);return V===myVeh;}   // your own body once more, now that the machine has moved this frame: the hands stay on the grips at any speed
   if(!V.rfig){try{V.rfig=makePlayer('veh'+V.id,' ',FDEF,1);V.rfig.g.remove(V.rfig.sp);}catch(e){V.rfig=null;return false;}}
   if(!V.rfig||!V.rfig.rig)return false;
   V.rfig.g.visible=true;rigRide(V.rfig.rig,V,dt);return true;
@@ -3433,7 +3440,7 @@ function rigMe(dt){ // your own body: what you are doing right now decides how i
   else if(pm==='swim'){S.mode='swim';S.wy=0.3;}
   else if(pm==='swing'&&P.on&&P.on.arm){W=P.on;phi=W.arm.rotation.x;p=plSeat(W,phi,RP);var sx=Math.cos(W.th)*0.23,sz=-Math.sin(W.th)*0.23,ux=(W.x-p[0])/W.L,uy=(W.y-p[1])/W.L,uz=(W.z-p[2])/W.L,hh=0.52;
     S.mode='swing';S.syaw=W.th+Math.PI;S.tilt=-phi;S.pivot=0.56;S.wy=0.08;S.hl=RV[1].set(p[0]+sx+ux*hh,p[1]+uy*hh,p[2]+sz+uz*hh);S.hr=RV[2].set(p[0]-sx+ux*hh,p[1]+uy*hh,p[2]-sz+uz*hh);}
-  else if(pm==='ride'&&P.on){S.mode='ride';S.syaw=P.on.th;S.tilt=P.on.g?P.on.g.rotation.x:0;S.pivot=0.3;S.wy=RIDEY;}
+  else if(pm==='ride'&&P.on){S.mode='ride';S.syaw=P.on.th;S.tilt=P.on.g?P.on.g.rotation.x:0;S.pivot=0.3;S.wy=RIDEY;if(P.on.g){P.on.g.updateMatrixWorld(true);S.hl=RV[1].set(-0.2,0.78,-0.2);S.hr=RV[2].set(0.2,0.78,-0.2);P.on.g.localToWorld(S.hl);P.on.g.localToWorld(S.hr);}}   // both hands on the little car's bar
   else if(pm==='gup'||pm==='gdn'){S.mode='ladder';S.cph=P.y*6.5;S.syaw=me.yaw;}
   else if(pm==='climb'&&P.on){if(P.on.kind==='ladder'){S.mode='ladder';S.cph=P.y*6.5;S.syaw=me.yaw;}else{S.vx=-Math.sin(me.yaw)*1.5;S.vz=-Math.cos(me.yaw)*1.5;}}
   else if(pm==='slide'){S.mode='slide';S.syaw=me.yaw;S.wy=0.05;}
@@ -4047,15 +4054,15 @@ function makeVeh(type,x,z,yaw,ci,mdl,col){
   }else if(type==='bike'){
     var DK=[0.03,0.032,0.036],LT=[0.4,0.41,0.43],fk=new THREE.Group(),fb=new GB();
     b=new GB();
-    b.oct(0.3,0.22,0.5,0,0.88,0.14,paint);b.box(0.26,0.08,0.62,0,0.84,-0.4,[0.02,0.02,0.02]);b.oct(0.3,0.34,0.42,0,0.52,0.06,DK);
+    b.oct(0.3,0.22,0.5,0,0.88,0.14,paint);b.box(0.26,0.08,0.62,0,0.75,-0.4,[0.02,0.02,0.02]);b.oct(0.3,0.34,0.42,0,0.52,0.06,DK);
     b.cyl(0.07,0.07,0.34,8,0,0.6,0.2,LT,0.5);b.cyl(0.07,0.07,0.34,8,0,0.6,-0.06,LT,-0.5);
-    b.tube([0,0.98,0.42],[0,0.5,0.36],0.03,0.03,DK,6);b.tube([0,0.5,-0.22],[0,0.82,-0.66],0.03,0.03,DK,6);b.tube([0,0.96,0.4],[0,0.82,-0.1],0.03,0.03,DK,6);
+    b.tube([0,0.98,0.42],[0,0.5,0.36],0.03,0.03,DK,6);b.tube([0,0.5,-0.22],[0,0.73,-0.66],0.03,0.03,DK,6);b.tube([0,0.96,0.4],[0,0.73,-0.1],0.03,0.03,DK,6);
     [-1,1].forEach(function(s){b.tube([s*0.09,0.44,-0.16],[s*0.09,0.32,-0.7],0.025,0.025,DK,6);});
-    b.tube([0.15,0.4,0.1],[0.17,0.46,-0.82],0.045,0.055,LT,8);b.box(0.15,0.03,0.5,0,0.7,-0.72,paint,0.25);b.box(0.12,0.05,0.03,0,0.76,-0.96,[0.5,0.02,0.02]);
-    part(b.geo(),vehMat);
+    b.tube([0.15,0.4,0.1],[0.17,0.46,-0.82],0.045,0.055,LT,8);b.box(0.15,0.03,0.5,0,0.64,-0.72,paint,0.25);b.box(0.12,0.05,0.03,0,0.7,-0.96,[0.5,0.02,0.02]);
+    b.tube([-0.27,0.31,0.03],[0.27,0.31,0.03],0.02,0.02,DK,6);part(b.geo(),vehMat);
     [-1,1].forEach(function(s){fb.tube([s*0.09,0.66,0.02],[s*0.09,0,0.2],0.028,0.03,LT,6);});
-    fb.tube([-0.34,0.72,-0.02],[0.34,0.72,-0.02],0.016,0.016,DK,6);fb.sph(0.09,0,0.58,0.14,[1.2,1.2,1.1]);fb.box(0.14,0.03,0.42,0,0.36,0.2,paint,-0.2);
-    fb.cyl(0.03,0.03,0.12,6,-0.3,0.72,-0.02,DK,0,0,H);fb.cyl(0.03,0.03,0.12,6,0.3,0.72,-0.02,DK,0,0,H);
+    fb.tube([-0.32,0.84,-0.24],[0.32,0.84,-0.24],0.016,0.016,DK,6);[-1,1].forEach(function(s){fb.tube([s*0.09,0.66,0.02],[s*0.09,0.84,-0.24],0.016,0.016,DK,6);});fb.sph(0.09,0,0.58,0.14,[1.2,1.2,1.1]);fb.box(0.14,0.03,0.42,0,0.36,0.2,paint,-0.2);
+    fb.cyl(0.03,0.03,0.12,6,-0.28,0.84,-0.24,DK,0,0,H);fb.cyl(0.03,0.03,0.12,6,0.28,0.84,-0.24,DK,0,0,H);
     fk.position.set(0,0.32,0.5);g.add(fk);part(fb.geo(),vehMat,fk);
     var fw=part(wheelGeo,vehMat,fk);fw.position.set(0,0,0.2);fw.scale.set(0.5,0.97,0.97);
     var rw=part(wheelGeo,vehMat);rw.position.set(0,0.32,-0.7);rw.scale.set(0.6,0.97,0.97);
@@ -5417,7 +5424,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
+  [['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）／歩き方を速さに合わせた：ゆっくり動かすと歩き、速くなるにつれて早歩き・小走り・走りへ自然につながる（構えながら・荷物を持って・後ろへ下がるときも、走りのスロー再生にならない）／バイクは、サドルに腰を下ろし、両手でハンドルを握り、足をステップに置く。ハンドルを切ると手も一緒に動き、止まると片足を地面につく（ハンドルと座席の形も手足が届くように直した）／スプリングカーは両手で持ち手を握る／コイン10万プレゼントを再開：まだ受け取っていない人は、スタート地点そばの「のるーと のりば」の横でひろえる（1回限り・期限なし）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
    ['2026年11月23日','ゲームの名前が「LASTLAND アイランドシティ最後の灯火」になりました。開いたときに、新しいキービジュアルが出てからタイトル画面に切り替わります。タイトル画面の色も、夜空とオーロラ、街明かりの金色に合わせました（ゆっくり動くオーロラと星、金色に光るロゴ）。新しい版があるときは、キービジュアルの裏で読み直すようにしました'],
    ['2026年11月23日','カジノのスロットを本格的に作り直し：リールを自分のボタンで止める（おまかせも選べる）、絵のならびが決まった本物式のリール、777確定のBONUSランプ、毎日変わる設定1〜6（次の日に発表）、差枚のグラフ、777の履歴、スペック表。777が前より出やすくなりました（配当は同じ）'],
@@ -8710,8 +8717,8 @@ function casOpen(inGame){
   csShow('hall');try{tone({f:523,dur:0.12,v:0.05,type:'triangle'});tone({f:659,dur:0.12,v:0.05,type:'triangle',t0:0.1});tone({f:784,dur:0.25,v:0.05,type:'triangle',t0:0.2});}catch(e){}
 }
 function casClose(){CAS.tm.forEach(clearTimeout);CAS.tm=[];cancelAnimationFrame(CAS.rraf);cancelAnimationFrame(SL.raf);SL.on=false;CAS.busy=false;CAS.el.classList.add('off');saveMeta();if(CAS.inG){CAS.inG=false;try{if(NET.mode!=='coop')paused=false;}catch(e){}CAS.cd=performance.now()+1200;}try{gcBtnText();}catch(e){}}
-/* a limited-time gift left beside the on-demand bus stop by the start: 100,000 coins, once per device, until the end date */
-var BON={x:0,z:0,g:null,init:false,done:false,n:100000,end:new Date(2026,10,29,23,59,59).getTime(),key:'ic_bon1'};
+/* a gift left beside the on-demand bus stop by the start: 100,000 coins, once per device (the same key as the first, dated round: whoever took it then does not get it twice); no end date any more */
+var BON={x:0,z:0,g:null,init:false,done:false,n:100000,end:Infinity,key:'ic_bon1'};
 function bonTick(use){
   var B=BON;if(B.done)return;
   if(!B.init){B.init=true;var got=false;try{got=localStorage.getItem(B.key)==='1';}catch(e){}
@@ -8720,13 +8727,13 @@ function bonTick(use){
     for(i=0;i<19;i++){var a=i*2.4,r=i<1?0:(i<7?0.34:0.68),n=i<1?9:(i<7?6:3)+(i%3);for(k=0;k<n;k++)q.cyl(0.16,0.16,0.045,14,Math.cos(a)*r,0.03+k*0.05,Math.sin(a)*r,k%2?GC:GD2);}
     q.box(0.9,0.5,0.6,0,0.25,-1.0,[0.25,0.14,0.06]);q.box(0.96,0.08,0.66,0,0.52,-1.0,GC);for(i=0;i<5;i++)q.cyl(0.16,0.16,0.045,14,-0.3+i*0.15,0.6+(i%2)*0.03,-1.0,GC,0.5,i,0);
     var m=new THREE.Mesh(q.geo(),new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.25,metalness:0.9,emissive:new THREE.Color(0.25,0.16,0.02)}));m.castShadow=true;g.add(m);
-    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex('10万コイン'),depthTest:false,transparent:true}));sp.scale.set(2.4,0.6,1);sp.position.y=1.7;g.add(sp);var sp2=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex('カジノ オープン記念'),depthTest:false,transparent:true}));sp2.scale.set(3.6,0.9,1);sp2.position.y=2.35;g.add(sp2);
-    setTimeout(function(){try{if(!B.done&&me.inGame)banner('カジノ オープン記念 100,000コイン','すぐそばの「のるーと のりば」の横に落ちています（1回限り・11/29まで）',6);}catch(e){}},3500);
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex('ここでひろう'),depthTest:false,transparent:true}));sp.scale.set(2.4,0.6,1);sp.position.y=1.7;g.add(sp);var sp2=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex('コイン10万プレゼント'),depthTest:false,transparent:true}));sp2.scale.set(3.6,0.9,1);sp2.position.y=2.35;g.add(sp2);
+    setTimeout(function(){try{if(!B.done&&me.inGame)banner('コイン10万プレゼント','すぐそばの「のるーと のりば」の横に落ちています（まだの人だけ・1回限り）',6);}catch(e){}},3500);
     g.position.set(B.x,0,B.z);scene.add(g);B.g=g;}
   if(!B.g)return;B.g.rotation.y+=0.012;
   if(promptAct||myVeh||me.down||Math.hypot(me.x-B.x,me.z-B.z)>2.6)return;
   if(Date.now()>B.end){B.done=true;scene.remove(B.g);B.g=null;return;}
-  promptTxt='カジノ オープン記念：100,000コインをひろう';promptAct=true;
+  promptTxt='プレゼント：100,000コインをひろう';promptAct=true;
   if(use){quickAct('PickUp_Table');B.done=true;coins+=B.n;saveMeta();try{localStorage.setItem(B.key,'1');}catch(e){}scene.remove(B.g);B.g=null;banner('コイン +100,000','カジノは、クルーズ船の中か、タイトル画面の「カジノ」から遊べます',5);if(B.tl)B.tl.style.display='none';
     try{[784,988,1175,1568,1976,2349].forEach(function(f,k){tone({f:f,dur:k===5?0.4:0.09,v:0.06,type:'triangle',t0:k*0.08,rv:0.3});});}catch(e){}}
 }
@@ -8826,16 +8833,16 @@ function casTick(use){
   var cb=document.createElement('button');cb.type='button';cb.id='csBtn';cb.appendChild(document.createElement('i'));cb.appendChild(document.createTextNode('カジノ'));
   if(gb&&gb.parentNode){var row=document.createElement('div');row.id='gcRow';gb.parentNode.insertBefore(row,gb);row.appendChild(gb);row.appendChild(cb);}
   cb.addEventListener('click',function(){casOpen(false);});
-  try{var bgot=localStorage.getItem(BON.key)==='1';if(!bgot&&Date.now()<=BON.end&&gb&&gb.parentNode){var tl=document.createElement('div');tl.id='bonTl';tl.textContent='カジノ オープン記念（11/29まで）：出撃すると、戦場に 100,000コイン が落ちています（1回限り）';
+  try{var bgot=localStorage.getItem(BON.key)==='1';if(!bgot&&Date.now()<=BON.end&&gb&&gb.parentNode){var tl=document.createElement('div');tl.id='bonTl';tl.textContent='コイン10万プレゼント：出撃してひろおう';
     tl.style.cssText='font:700 12.5px/1.4 var(--body);color:#2a1600;background:linear-gradient(90deg,#ffd24a,#ffb000);border-radius:4px;padding:5px 10px;text-align:center';var rw=document.getElementById('gcRow');rw.parentNode.insertBefore(tl,rw);BON.tl=tl;
-      var seen=false;try{seen=localStorage.getItem('ic_bonpop1')==='1';localStorage.setItem('ic_bonpop1','1');}catch(e){}
-      if(!seen&&!document.documentElement.classList.contains('m-kids')){   // and say so the first time the app is opened during the week
+      var seen=false;try{seen=localStorage.getItem('ic_bonpop2')==='1';localStorage.setItem('ic_bonpop2','1');}catch(e){}
+      if(!seen&&!document.documentElement.classList.contains('m-kids')){   // and say so the first time the app is opened since the gift came back
         var pp=document.createElement('div');pp.id='bonPop';pp.style.cssText='position:fixed;inset:0;z-index:44;display:flex;align-items:center;justify-content:center;background:rgba(4,10,16,.6);padding:16px';
         var bx=document.createElement('div');bx.style.cssText='max-width:420px;width:100%;text-align:center;padding:18px 16px 16px;border-radius:14px;border:2px solid #fff3b0;background:linear-gradient(180deg,#ffd24a,#e89a0a);color:#2a1600;box-shadow:0 12px 40px rgba(0,0,0,.6);font-family:var(--body)';
-        var h1=document.createElement('div');h1.textContent='カジノ オープン記念！　1週間限定';h1.style.cssText='font:900 22px/1.3 var(--body)';
-        var h2=document.createElement('div');h2.textContent='100,000コイン プレゼント';h2.style.cssText='font:900 30px/1.3 var(--body);color:#7a1c00;margin:4px 0';
-        var h3=document.createElement('div');h3.textContent='戦場に出撃すると、100,000コインが落ちています。スタート地点のすぐそば、「のるーと のりば」の横です。受け取りは1回限り、11月29日（日）まで。';h3.style.cssText='font:700 13px/1.6 var(--body)';
-        var h4=document.createElement('div');h4.textContent='ひろったコインは、新しくオープンしたカジノで使えます。カジノは、ゲーム中のクルーズ船の中か、このタイトル画面の「カジノ」ボタンから遊べます。';h4.style.cssText='font:700 12.5px/1.6 var(--body);margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(42,22,0,.14)';
+        var h1=document.createElement('div');h1.textContent='まだ受け取っていない人へ';h1.style.cssText='font:900 22px/1.3 var(--body)';
+        var h2=document.createElement('div');h2.textContent='100,000コイン プレゼント';h2.style.cssText='font:900 clamp(20px,6.4vw,30px)/1.3 var(--body);color:#7a1c00;margin:4px 0;white-space:nowrap';
+        var h3=document.createElement('div');h3.textContent='戦場に出撃すると、100,000コインが落ちています。スタート地点のすぐそば、「のるーと のりば」の横です。受け取りは1回限り。期限はありません。';h3.style.cssText='font:700 13px/1.6 var(--body)';
+        var h4=document.createElement('div');h4.textContent='ひろったコインは、カジノやお店で使えます。カジノは、ゲーム中のクルーズ船の中か、このタイトル画面の「カジノ」ボタンから遊べます。';h4.style.cssText='font:700 12.5px/1.6 var(--body);margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(42,22,0,.14)';
         var ok=document.createElement('button');ok.type='button';ok.textContent='出撃してひろう！';ok.style.cssText='margin-top:12px;height:44px;min-width:140px;border-radius:22px;border:2px solid #2a1600;background:#2a1600;color:#ffe9a8;font:900 16px var(--body);cursor:pointer';
         bx.appendChild(h1);bx.appendChild(h2);bx.appendChild(h3);bx.appendChild(h4);bx.appendChild(ok);pp.appendChild(bx);document.body.appendChild(pp);
         var cls=function(){if(pp.parentNode)pp.parentNode.removeChild(pp);};ok.addEventListener('click',cls);pp.addEventListener('click',function(e){if(e.target===pp)cls();});
