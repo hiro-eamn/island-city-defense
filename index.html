@@ -3126,6 +3126,7 @@ var RIG=(function(){
   }
   R.pose=pose;
   /* ----- helpers that turn bones in world space ----- */
+  var PRB=['pelvis',0.115,'spine_01',0.115,'spine_02',0.125,'spine_03',0.125,'neck_01',0.06,'head',0.1,'upperarm_l',0.055,'upperarm_r',0.055,'thigh_l',0.085,'thigh_r',0.085]; // bones of the trunk and how thick the body is round them (m, for a 1.0 figure scale)
   function rotW(b,q){b.parent.getWorldQuaternion(q2);q3.copy(q2).invert();b.quaternion.premultiply(q3.multiply(q).multiply(q2)).normalize();}   // local' = P^-1 * q * P * local
   function setW(b,q){b.parent.getWorldQuaternion(q2);b.quaternion.copy(q2.invert().multiply(q)).normalize();}
   function ik(F,side,T,pole,hq,wgt,leg){ // two bones: shoulder, elbow; then the hand takes the rotation hq (leg: hip, knee, foot)
@@ -3196,7 +3197,13 @@ var RIG=(function(){
     // place the body
     var gy=S.y||0;F.g.position.set(S.x||0,gy,S.z||0);F.g.rotation.set(S.tilt||0,st.by,S.roll||0);
     if(S.tilt&&S.pivot){var ph2=S.pivot,sn=Math.sin(S.tilt);F.g.position.x+=-Math.sin(st.by)*ph2*sn;F.g.position.z+=-Math.cos(st.by)*ph2*sn;F.g.position.y+=ph2*(1-Math.cos(S.tilt));}
-    if(tP>0.002&&!mode&&!down)F.g.position.y+=(S.plift===undefined?0.21:S.plift)*tP*F.k;
+    var proneOn=tP>0.002&&!mode&&!down;
+    if(proneOn){ // lying flat: the trunk rests on the ground whatever the clip does, so measure it and lift by what is missing
+      F.g.updateMatrixWorld(true);var plow=1e9,PB=PRB,pi2;
+      for(pi2=0;pi2<PB.length;pi2+=2){var pb=B[PB[pi2]];if(!pb)continue;pb.getWorldPosition(v5);plow=Math.min(plow,v5.y-PB[pi2+1]*F.k);}
+      var pneed=gy-plow;st.pl=st.pl===undefined||S.snap?pneed:st.pl+(pneed-st.pl)*Math.min(1,dt*10);
+      F.g.position.y+=(S.plift===undefined?st.pl:S.plift*F.k)*tP;
+    }
     if(mode&&!down)F.g.position.y+=(S.wy||0);
     F.g.updateMatrixWorld(true);
     if(mode==='slide'&&!down){F.root.getWorldQuaternion(q3);v5.set(-1,0,0).applyQuaternion(q3);q1.setFromAxisAngle(v5,0.3*M);rotW(B.pelvis,q1);q1.setFromAxisAngle(v5,-0.1*M);rotW(B.thigh_l,q1);rotW(B.thigh_r,q1);q1.setFromAxisAngle(v5,0.95*M);rotW(B.calf_l,q1);rotW(B.calf_r,q1);F.g.updateMatrixWorld(true);}
@@ -3219,12 +3226,21 @@ var RIG=(function(){
     if(mode==='ladder'&&!down){var cp=S.cph||0,al=Math.sin(cp),hy=1.42*F.k,fy=0.34*F.k;
       S.hl=H3[0].set(0.17,hy+0.17*al,0.31);S.hr=H3[1].set(-0.17,hy-0.17*al,0.31);S.fl=H3[2].set(0.11,fy-0.16*al,0.2);S.fr=H3[3].set(-0.11,fy+0.16*al,0.2);
       F.root.localToWorld(S.hl);F.root.localToWorld(S.hr);F.root.localToWorld(S.fl);F.root.localToWorld(S.fr);}
-    if(!down&&(S.hl||S.hr||S.fl||S.fr)){var hw=mode?M:1;F.root.getWorldQuaternion(q3);var rq2=q3.clone();
-      if(S.fl){v4.set(0.35,0.1,1).applyQuaternion(rq2);ik(F,'l',S.fl,v4,null,hw,true);}
-      if(S.fr){v4.set(-0.35,0.1,1).applyQuaternion(rq2);ik(F,'r',S.fr,v4,null,hw,true);}
+    if(proneOn&&tP>0.3){ // legs stretched out behind along the ground, knees out to the side when crawling; without a gun the hands are on the ground too
+      F.g.updateMatrixWorld(true);F.root.getWorldQuaternion(q3);var pq=q3.clone(),pc=Math.sin((st.pt||0)*6.2832)*cl(v/0.6,0,1),psd,pk;
+      for(pk=0;pk<2;pk++){psd=pk?-1:1;var pth=B[pk?'thigh_r':'thigh_l'],pcf=B[pk?'calf_r':'calf_l'],pft=B[pk?'foot_r':'foot_l'],T=H3[2+pk],bend=Math.max(0,pc*psd);
+        pth.getWorldPosition(v4);pcf.getWorldPosition(v5);var pL=v4.distanceTo(v5);pft.getWorldPosition(T);pL+=v5.distanceTo(T);
+        T.set(psd*(0.07+0.2*bend),0,-(0.97-0.3*bend)*pL).applyQuaternion(pq);T.x+=v4.x;T.z+=v4.z;T.y=gy+0.075*F.k;
+        if(pk)S.fr=T;else S.fl=T;}
+      if(S.armed===false||S.carry){for(pk=0;pk<2;pk++){psd=pk?-1:1;var pua=B[pk?'upperarm_r':'upperarm_l'],T2=H3[pk],rch=Math.max(0,-pc*psd);pua.getWorldPosition(v4);
+        T2.set(psd*0.1,0,(0.2+0.22*rch)*F.k).applyQuaternion(pq);T2.x+=v4.x;T2.z+=v4.z;T2.y=gy+0.045*F.k;if(pk)S.hr=T2;else S.hl=T2;}}
+    }
+    if(!down&&(S.hl||S.hr||S.fl||S.fr)){var hw=mode?M:(proneOn?cl((tP-0.3)/0.5,0,1):1);F.root.getWorldQuaternion(q3);var rq2=q3.clone();
+      if(S.fl){if(proneOn){PV.set(1,0.12,-0.25).applyQuaternion(rq2);ik(F,'l',S.fl,PV,null,hw,true);}else{v4.set(0.35,0.1,1).applyQuaternion(rq2);ik(F,'l',S.fl,v4,null,hw,true);}}
+      if(S.fr){if(proneOn){PV.set(-1,0.12,-0.25).applyQuaternion(rq2);ik(F,'r',S.fr,PV,null,hw,true);}else{v4.set(-0.35,0.1,1).applyQuaternion(rq2);ik(F,'r',S.fr,v4,null,hw,true);}}
       if(S.hl){v4.set(0.7,-0.7,-0.2).applyQuaternion(rq2);ik(F,'l',S.hl,v4,null,hw);curl(F,'l',1.0,1.1,0.8);}
       if(S.hr){v4.set(-0.7,-0.7,-0.2).applyQuaternion(rq2);ik(F,'r',S.hr,v4,null,hw);curl(F,'r',1.0,1.1,0.8);}
-      if(mode==='ladder'){S.hl=S.hr=S.fl=S.fr=null;}
+      if(mode==='ladder'||proneOn){S.hl=S.hr=S.fl=S.fr=null;}
     }
     if(F.prop)F.prop.visible=!!S.carry&&!down;
     // the weapon, and both hands on it
@@ -3235,7 +3251,7 @@ var RIG=(function(){
         B.spine_03.getWorldPosition(v1);F.root.worldToLocal(v1);                                    // chest, in the frame of the body
         var gx=(-0.135*aim-0.10*low-0.03*spr)*K,gy2=(0.085*aim-0.115*low-0.07*spr)*K,gz=(0.30*aim+0.27*low+0.2*spr)*K-kick*0.02;
         var gp=aim*(-pitch)+low*0.55+spr*(-0.75)+rs*0.25,gyw=twv+low*0.42+spr*1.05,grl=low*0.12+spr*0.5+rs*0.5;
-        if(tP>0.5){gx=-0.1;gy2=0.02;gz=0.36;gp=-pitch*0.6;gyw=0;grl=0;}
+        if(tP>0.5){gx=-0.1;gy2=0.06;gz=0.36;gp=-pitch*0.6;gyw=0;grl=0;}
         var H=F.gun;H.rotation.order='YXZ';H.rotation.set(gp,gyw,grl);
         v2.set(gx,gy2,gz).applyAxisAngle(XAX,aim*(-pitch)*0.8).applyAxisAngle(YAX,twv);H.position.copy(v1).add(v2);H.updateMatrixWorld(true);
         H.getWorldQuaternion(q1);var gq=q1.clone();
@@ -3244,8 +3260,8 @@ var RIG=(function(){
         v3.set(gr.r[0],gr.r[1],gr.r[2]);H.localToWorld(v3);var tR=v3.clone();
         v3.set(gr.l[0]+(-0.0)*rs,gr.l[1]-0.1*rs,gr.l[2]-(gr.l[2]-gr.m)*rs);H.localToWorld(v3);var tL=v3.clone();
         F.root.getWorldQuaternion(q3);var rq=q3.clone();
-        v4.set(-0.55,-0.8,-0.2).applyQuaternion(rq);ik(F,'r',tR,v4,q2.copy(gq).multiply(HANDQ.r).multiply(F.M.handBind.r).clone(),aW);
-        if(!gr.one||aim>0.5){v4.set(0.6,-0.75,0.1).applyQuaternion(rq);ik(F,'l',tL,v4,q2.copy(gq).multiply(HANDQ.l).multiply(F.M.handBind.l).clone(),aW*(gr.one?aim:1));}
+        if(tP>0.5)PV.set(-1,-0.05,-0.15).applyQuaternion(rq);else PV.set(0,-1,0);ik(F,'r',tR,PV,q2.copy(gq).multiply(HANDQ.r).multiply(F.M.handBind.r).clone(),aW);
+        if(!gr.one||aim>0.5){if(tP>0.5)PV.set(1,-0.05,-0.05).applyQuaternion(rq);else PV.set(0,-1,0);ik(F,'l',tL,PV,q2.copy(gq).multiply(HANDQ.l).multiply(F.M.handBind.l).clone(),aW*(gr.one?aim:1));}
         if(aW>0.5){curl(F,'r',0.95,1.15,0.75);if(!gr.one||aim>0.5)curl(F,'l',0.55,0.8,0.5);}
         if(F.flash){F.flash.visible=!!S.fire;if(S.fire)F.flash.rotation.z=Math.random()*6.28;}
       }else if(F.flash)F.flash.visible=false;
@@ -3268,6 +3284,7 @@ var RIG=(function(){
     });
   }
   function curl(F,sd,a1,a2,a3){var L=F.M.curl[sd],i;for(i=0;i<L.length;i++){var c=L[i];q1.setFromAxisAngle(c.ax,c.k===1?a1:(c.k===2?a2:a3));F.B[c.b].quaternion.copy(c.rest).multiply(q1);}}
+  var PV=new T3.Vector3();
   var H3=[new T3.Vector3(),new T3.Vector3(),new T3.Vector3(),new T3.Vector3()];
   R.GRIP=GRIP;
   R.setProp=function(F,obj){ // something carried in both arms, in front of the chest
@@ -5398,7 +5415,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
+  [['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
    ['2026年11月23日','ゲームの名前が「LASTLAND アイランドシティ最後の灯火」になりました。開いたときに、新しいキービジュアルが出てからタイトル画面に切り替わります。タイトル画面の色も、夜空とオーロラ、街明かりの金色に合わせました（ゆっくり動くオーロラと星、金色に光るロゴ）。新しい版があるときは、キービジュアルの裏で読み直すようにしました'],
    ['2026年11月23日','カジノのスロットを本格的に作り直し：リールを自分のボタンで止める（おまかせも選べる）、絵のならびが決まった本物式のリール、777確定のBONUSランプ、毎日変わる設定1〜6（次の日に発表）、差枚のグラフ、777の履歴、スペック表。777が前より出やすくなりました（配当は同じ）'],
