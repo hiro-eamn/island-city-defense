@@ -110,10 +110,15 @@ html,body{height:100%;margin:0;background:var(--sea);color:var(--ink);font-famil
 @keyframes kvY{0%{transform:scale(1.07);opacity:1}100%{transform:scale(1.5);opacity:0}}
 @keyframes kvF{0%{opacity:0;transform:scale(.3,.6)}30%{opacity:1;transform:scale(1.2,1)}100%{opacity:0;transform:scale(2.6,2.4)}}
 @media (orientation:portrait){#kv i{background-size:cover;background-position:center 40%}#kv::before{display:none}}
-@media (orientation:landscape) and (max-height:540px){#kv::before{inset:0;filter:none;background-position:center 62%}#kv i{display:none}#kv u{transform-origin:28% 14%;background:radial-gradient(ellipse 50% 60% at 28% 14%,rgba(255,236,200,.95),rgba(255,180,90,.45) 45%,rgba(255,180,90,0) 75%)}
+@media (orientation:landscape){#kv::before{inset:0;filter:none;background-position:center 62%}
+#kv i{background:linear-gradient(180deg,rgba(5,7,24,.78),rgba(5,7,24,.42) 30%,rgba(5,7,24,0) 58%);animation:none}
+#kv u{transform-origin:50% 20%;background:radial-gradient(ellipse 50% 60% at 50% 20%,rgba(255,236,200,.95),rgba(255,180,90,.45) 45%,rgba(255,180,90,0) 75%)}
 #kv.out::before{animation:kvX .9s cubic-bezier(.55,0,.85,.35) forwards}
-#kv b{display:block;position:absolute;left:0;width:56%;top:calc(12px + env(safe-area-inset-top,0px));text-align:center;font:400 38px/1 "Cinzel","Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.06em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 26px rgba(255,170,60,.35)}
-#kv b small{display:block;margin-top:7px;font-size:15px;letter-spacing:.24em;text-shadow:0 1px 6px #000}}
+#kv.out i{animation:none;opacity:0;transition:opacity .4s}
+#kv b{display:block;position:absolute;left:0;width:100%;top:calc(max(16px,9vh) + env(safe-area-inset-top,0px));text-align:center;font:700 clamp(38px,13vh,96px)/1 "Cinzel","Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.07em;color:#fff6e2;text-shadow:0 2px 12px rgba(0,0,0,.9),0 0 30px rgba(255,170,60,.4);animation:kvT 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
+#kv b small{display:block;margin-top:.32em;font-size:.36em;font-weight:600;letter-spacing:.3em;text-indent:.3em;color:#f3e3c2;text-shadow:0 1px 6px #000}
+#kv b small::before{content:"";display:block;height:2px;width:min(60vw,17em);margin:0 auto .5em;border-radius:2px;background:linear-gradient(90deg,rgba(255,170,80,0),#ffb866 22%,#fff8e4 50%,#ffb866 78%,rgba(255,170,80,0));box-shadow:0 0 12px rgba(255,180,90,.7)}}
+@keyframes kvT{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#kv i,#kv::before{animation:none}#kv.out i,#kv.out::before{animation:none;opacity:0;transition:opacity .5s}#kv.out u{animation:none}}
 </style>
 <div id="kv"><i></i><b>LASTLAND<small>アイランドシティ最後の灯火</small></b><u></u></div>
@@ -5393,7 +5398,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
+  [['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
    ['2026年11月23日','ゲームの名前が「LASTLAND アイランドシティ最後の灯火」になりました。開いたときに、新しいキービジュアルが出てからタイトル画面に切り替わります。タイトル画面の色も、夜空とオーロラ、街明かりの金色に合わせました（ゆっくり動くオーロラと星、金色に光るロゴ）。新しい版があるときは、キービジュアルの裏で読み直すようにしました'],
    ['2026年11月23日','カジノのスロットを本格的に作り直し：リールを自分のボタンで止める（おまかせも選べる）、絵のならびが決まった本物式のリール、777確定のBONUSランプ、毎日変わる設定1〜6（次の日に発表）、差枚のグラフ、777の履歴、スペック表。777が前より出やすくなりました（配当は同じ）'],
@@ -10990,6 +10995,41 @@ requestAnimationFrame(frame);
   ];
   var st=document.createElement('style');st.textContent=css.join('\n');document.head.appendChild(st);
   try{var s0=document.getElementById('start'),bg=document.createElement('div');bg.id='tbg';bg.setAttribute('aria-hidden','true');['k','h','a','b'].forEach(function(n){var e=document.createElement('i');e.className=n;bg.appendChild(e);});s0.insertBefore(bg,s0.firstChild);}catch(e){}
+})();
+
+/* ---------- start screen: fits both ways up, also on small phones ---------- */
+(function(){
+  var css=[
+    '#card::before{max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}',
+    '#coopBtn,#vsBtn,#go{white-space:nowrap}',
+    '@media (min-width:561px){#card::before{grid-column:1/-1}}',
+    '@media (orientation:landscape) and (max-width:620px){#card .q .sbtn{font-size:9.5px!important}#card .q .sbtn::before{display:none!important}#gcBtn,#csBtn,#cmpBtn{font-size:11.5px!important;padding:0 7px!important}}',
+    /* upright, short screen: the lead text goes first, then everything tightens a little */
+    '@media (orientation:portrait) and (max-height:720px){#card p{display:none!important}#card{gap:8px!important}}',
+    '@media (orientation:portrait) and (max-height:600px){#card{gap:6px!important}#card h1{font-size:34px!important}#card .g2.t3 .sbtn.sbtn{height:54px!important;padding:6px 2px 6px!important}#go,#coopBtn,#vsBtn{height:50px!important}#gcBtn,#csBtn{height:42px!important}#credit{font-size:9.5px!important;line-height:1.3!important}}',
+    /* narrow screen: nothing may be cut off */
+    '@media (max-width:400px){#card .q .sbtn{font-size:10.5px!important;letter-spacing:0!important;padding:0 3px!important}#card .q .sbtn::before{margin-right:4px!important}#gcBtn,#csBtn{font-size:11.5px!important;padding:0 7px!important;gap:5px!important;letter-spacing:0!important}#csBtn small{font-size:9.5px!important}#card .g2.t3 .sbtn.sbtn{font-size:11px!important;letter-spacing:0!important}#card::before{font-size:10px!important;letter-spacing:0!important}#coopBtn,#vsBtn{font-size:16px!important;padding-left:48px!important}#coopBtn::before,#vsBtn::before{left:9px!important}#coopBtn::after,#vsBtn::after{font-size:10px!important}}',
+    '@media (max-width:345px){#card .g2.t3 .sbtn.sbtn{font-size:9.5px!important;white-space:nowrap!important}#card .q .sbtn{font-size:9.5px!important}#card .q .sbtn::before{display:none!important}#gcBtn,#csBtn{font-size:10.5px!important;padding:0 5px!important;gap:4px!important}#csBtn small{font-size:8.5px!important}}',
+    /* sideways on a phone: three across at the bottom, and a tighter stack when the screen is very short */
+    '@media (orientation:landscape) and (max-height:540px){#gcRow.c3{grid-template-columns:1fr 1fr 1fr!important}#gcRow.c3 #cmpBtn{grid-column:auto!important;height:46px!important}#card{max-width:720px!important}}',
+    '@media (orientation:landscape) and (max-height:540px) and (max-width:800px){#coopBtn,#vsBtn{font-size:15px!important;padding:0 6px 0 46px!important}#coopBtn::before,#vsBtn::before{left:9px!important;width:28px!important;height:28px!important;margin-top:-14px!important}#coopBtn::after,#vsBtn::after{font-size:10px!important;letter-spacing:0!important}#gcBtn,#csBtn,#cmpBtn{font-size:12.5px!important;padding:0 9px!important;gap:6px!important}#csBtn small,#cmpBtn small{font-size:10px!important}#card .q .sbtn{font-size:10.5px!important;letter-spacing:0!important;padding:0 3px!important}}',
+    '@media (orientation:landscape) and (max-height:400px){#card{gap:6px!important}#go,#coopBtn,#vsBtn{height:48px!important}#card .g2.t3 .sbtn.sbtn{height:44px!important}#gcBtn,#csBtn,#gcRow.c3 #cmpBtn{height:40px!important}#card h1{font-size:24px!important}#credit{font-size:9.5px!important;line-height:1.2!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}',
+    '@media (orientation:landscape) and (max-height:340px){#card{gap:5px!important}#go,#coopBtn,#vsBtn{height:42px!important}#go::after,#coopBtn::after,#vsBtn::after{display:none!important}#card .g2.t3 .sbtn.sbtn{height:38px!important}#card .q .sbtn{height:30px!important}#gcBtn,#csBtn,#gcRow.c3 #cmpBtn{height:36px!important}#card h1 span{display:none!important}}'
+  ];
+  var st=document.createElement('style');st.textContent=css.join('\n');document.head.appendChild(st);
+  /* on the start screen the full-screen button sits beside the player button, clear of the title */
+  try{
+    var s0=document.getElementById('start'),bf=document.getElementById('bFull'),mb=document.getElementById('meBtn');
+    var place=function(){
+      if(!bf||!mb||!s0)return;var on=!s0.classList.contains('off')&&mb.offsetParent;
+      if(!on){bf.style.removeProperty('left');bf.style.removeProperty('top');return;}
+      var r=mb.getBoundingClientRect(),w=bf.offsetWidth||40,h=bf.offsetHeight||40;
+      bf.style.setProperty('left',Math.round(r.left-8-w)+'px','important');bf.style.setProperty('top',Math.round(r.top+(r.height-h)/2)+'px','important');
+    };
+    place();window.addEventListener('resize',place);window.addEventListener('orientationchange',function(){setTimeout(place,300);});
+    if(window.MutationObserver){new MutationObserver(place).observe(s0,{attributes:true,attributeFilter:['class','style']});if(mb)new MutationObserver(place).observe(mb,{childList:true,subtree:true,characterData:true});}
+    setTimeout(place,400);setTimeout(place,1500);
+  }catch(e){}
 })();
 
 ;try{kvDone();}catch(e){}
