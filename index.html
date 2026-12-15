@@ -121,6 +121,61 @@ html,body{height:100%;margin:0;background:var(--sea);color:var(--ink);font-famil
 @keyframes kvT{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#kv i,#kv::before{animation:none}#kv.out i,#kv.out::before{animation:none;opacity:0;transition:opacity .5s}#kv.out u{animation:none}}
 </style>
+<style id="menu2">
+/* タイトルのメニュー (2026-12-12): 見本に合わせた「暗いガラスの板」。文字は明朝ではなくゴシック。見た目だけで、並びやルールは変えていない */
+html body #card,html body #card button,html body #card input{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+html body #tbg .h{background:linear-gradient(180deg,rgba(6,8,28,.12) 0%,rgba(6,8,28,.34) 26%,rgba(6,8,28,.7) 56%,rgba(5,7,24,.86) 100%)!important}
+@media (orientation:landscape){html body #tbg .h{background:linear-gradient(180deg,rgba(6,8,28,.1) 0%,rgba(6,8,28,.3) 30%,rgba(6,8,28,.66) 62%,rgba(5,7,24,.84) 100%)!important}}
+/* お知らせの帯: 金のリボン */
+html body #card::before{border-radius:0!important;padding-left:16px!important;padding-right:18px!important;background:linear-gradient(90deg,#fff0c0,#e9b95e 55%,#f6d58e)!important;color:#1d1203!important;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);box-shadow:none!important}
+/* 上の3つ: ななめの板 */
+html body #go,html body #coopBtn,html body #vsBtn{transform:skewX(-7deg);border-radius:9px!important;animation:none!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+html body #go:active,html body #coopBtn:active,html body #vsBtn:active{transform:skewX(-7deg) translateY(1px) scale(.985)!important}
+html body #go{background:linear-gradient(rgba(60,35,0,.38),rgba(60,35,0,.38)) 48px 50%/1.5px 56% no-repeat,linear-gradient(120deg,#fff6d8 0%,#f6d48c 30%,#e2ac4c 68%,#c88f2c 100%)!important;border:1.5px solid #fff4d2!important;color:#1d1203!important;box-shadow:0 0 0 1px rgba(160,100,10,.5),0 8px 22px rgba(0,0,0,.5),0 0 26px rgba(255,190,90,.42),inset 0 1px 0 rgba(255,255,255,.8)!important}
+html body #coopBtn{background:linear-gradient(rgba(190,255,250,.4),rgba(190,255,250,.4)) 48px 50%/1.5px 56% no-repeat,linear-gradient(120deg,rgba(60,150,160,.62),rgba(12,52,74,.66))!important;border:1.5px solid rgba(130,235,232,.85)!important;color:#f1ffff!important;box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(70,220,220,.22),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body #coopBtn *{color:#f1ffff!important}html body #coopBtn::before{--c:#9af3ea}html body #coopBtn::after{color:#cdeff0!important}
+html body #vsBtn{background:linear-gradient(rgba(225,210,255,.4),rgba(225,210,255,.4)) 48px 50%/1.5px 56% no-repeat,linear-gradient(120deg,rgba(98,70,190,.62),rgba(30,20,84,.68))!important;border:1.5px solid rgba(186,160,255,.9)!important;color:#fff!important;box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(150,110,255,.26),inset 0 1px 0 rgba(255,255,255,.22)!important}
+html body #vsBtn::before{color:#cdbcff!important;--c:#cdbcff}html body #vsBtn::after{color:#ddd3ff!important}
+/* 2段目・3段目: 暗いガラス */
+html body #card .g2.t3 .sbtn.sbtn{background:linear-gradient(180deg,rgba(14,22,48,.7),rgba(6,10,28,.78))!important;border:1px solid rgba(205,218,255,.34)!important;border-radius:9px!important;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+html body #card .q .sbtn{background:linear-gradient(180deg,rgba(12,18,42,.62),rgba(6,10,26,.72))!important;border:1px solid rgba(205,218,255,.26)!important;border-radius:9px!important;color:#e6ebff!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+html body #card .q .sbtn::before{--c:#e6ebff}
+html body #gcBtn,html body #csBtn,html body #cmpBtn,html body #bonTl{border-radius:9px!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+html body #meBtn{background:linear-gradient(180deg,rgba(14,22,48,.7),rgba(6,10,28,.78))!important;border-color:rgba(205,218,255,.4)!important}
+html body #nm{background:rgba(6,10,28,.66)!important;border:1px solid rgba(205,218,255,.34)!important;border-radius:9px!important;color:#fff!important}
+@media (hover:none){html body #card .sbtn,html body #go,html body #coopBtn,html body #vsBtn,html body #gcBtn,html body #csBtn,html body #cmpBtn,html body #bonTl{-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* 横長の画面: 3段目は横一列 */
+@media (orientation:landscape) and (min-width:700px){html body #card .g2.q{grid-template-columns:repeat(4,1fr)!important}}
+/* 大きい画面: 全体をひとまわり大きく */
+@media (min-width:1000px) and (min-height:620px){html body #card{zoom:1.25}}
+@media (min-width:1300px) and (min-height:760px){html body #card{zoom:1.5}}
+@media (min-width:1650px) and (min-height:920px){html body #card{zoom:1.9}}
+@media (min-width:2200px) and (min-height:1200px){html body #card{zoom:2.5}}
+</style>
+<style id="menu3">
+/* タイトルのメニュー その2 (2026-12-16): 新しい見本に合わせる。上の3つは ななめをやめて まっすぐな光るガラス板。横長の画面では右下に英字の札。見た目だけ */
+html body #go,html body #coopBtn,html body #vsBtn{transform:none;border-radius:10px!important}
+html body #go:active,html body #coopBtn:active,html body #vsBtn:active{transform:translateY(1px) scale(.985)!important}
+html body #go{background:radial-gradient(120% 150% at 0% 0%,rgba(255,214,120,.4),rgba(0,0,0,0) 62%),linear-gradient(120deg,rgba(128,90,24,.8),rgba(56,37,8,.82))!important;border:1.5px solid #f6d588!important;color:#ffeab2!important;text-shadow:0 1px 2px rgba(0,0,0,.65);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 15px rgba(255,196,90,.5),inset 0 0 20px rgba(255,196,90,.2),inset 0 1px 0 rgba(255,255,255,.28)!important}
+@media (orientation:landscape) and (min-width:700px){html body #go{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 16'%3E%3Cpath d='M9 0H52V16H0z' fill='%23ffdf95' fill-opacity='.22'/%3E%3Cpath d='M0 16L9 0H52' fill='none' stroke='%23ffdf95' stroke-opacity='.6'/%3E%3Ctext x='46' y='11.6' text-anchor='end' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='8.6' letter-spacing='.5' fill='%23ffdf95'%3ESOLO%3C/text%3E%3C/svg%3E") 100% 100%/52px 16px no-repeat,radial-gradient(120% 150% at 0% 0%,rgba(255,214,120,.4),rgba(0,0,0,0) 62%),linear-gradient(120deg,rgba(128,90,24,.8),rgba(56,37,8,.82))!important}}
+html body #go::before{background:linear-gradient(180deg,#fff3c4,#e3a93c)!important}html body #go::after{color:#f3d28a!important}
+html body #coopBtn{background:radial-gradient(120% 150% at 0% 0%,rgba(90,220,255,.3),rgba(0,0,0,0) 62%),linear-gradient(120deg,rgba(20,98,132,.74),rgba(8,40,68,.8))!important;border:1.5px solid #6fdcff!important;color:#f4feff!important;text-shadow:0 1px 2px rgba(0,0,0,.65);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 15px rgba(70,200,255,.5),inset 0 0 20px rgba(70,200,255,.2),inset 0 1px 0 rgba(255,255,255,.28)!important}
+@media (orientation:landscape) and (min-width:700px){html body #coopBtn{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 78 16'%3E%3Cpath d='M9 0H78V16H0z' fill='%239fe9ff' fill-opacity='.22'/%3E%3Cpath d='M0 16L9 0H78' fill='none' stroke='%239fe9ff' stroke-opacity='.6'/%3E%3Ctext x='72' y='11.6' text-anchor='end' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='8.6' letter-spacing='.5' fill='%239fe9ff'%3ECO-OP / 4P%3C/text%3E%3C/svg%3E") 100% 100%/78px 16px no-repeat,radial-gradient(120% 150% at 0% 0%,rgba(90,220,255,.3),rgba(0,0,0,0) 62%),linear-gradient(120deg,rgba(20,98,132,.74),rgba(8,40,68,.8))!important}}
+html body #coopBtn::before{background:#7fe2ff!important}html body #coopBtn::after{color:#a9e6f6!important}
+html body #vsBtn{background:radial-gradient(120% 150% at 0% 0%,rgba(170,130,255,.32),rgba(0,0,0,0) 62%),linear-gradient(120deg,rgba(86,54,174,.76),rgba(34,20,92,.82))!important;border:1.5px solid #a98bff!important;color:#ffffff!important;text-shadow:0 1px 2px rgba(0,0,0,.65);box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 15px rgba(150,110,255,.5),inset 0 0 20px rgba(150,110,255,.2),inset 0 1px 0 rgba(255,255,255,.28)!important}
+@media (orientation:landscape) and (min-width:700px){html body #vsBtn{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 16'%3E%3Cpath d='M9 0H62V16H0z' fill='%23cdbcff' fill-opacity='.22'/%3E%3Cpath d='M0 16L9 0H62' fill='none' stroke='%23cdbcff' stroke-opacity='.6'/%3E%3Ctext x='56' y='11.6' text-anchor='end' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='8.6' letter-spacing='.5' fill='%23cdbcff'%3EVERSUS%3C/text%3E%3C/svg%3E") 100% 100%/62px 16px no-repeat,radial-gradient(120% 150% at 0% 0%,rgba(170,130,255,.32),rgba(0,0,0,0) 62%),linear-gradient(120deg,rgba(86,54,174,.76),rgba(34,20,92,.82))!important}}
+html body #vsBtn::before{color:#b9a2ff!important;font-style:italic;text-shadow:0 0 10px rgba(150,110,255,.8)}html body #vsBtn::after{color:#cfc2ff!important}
+/* 2段目: ふちは同じ色にそろえ、絵だけ色を付ける */
+html body #card .g2.t3 .sbtn.sbtn,html body #card .g2.t3 #kidsBtn.sbtn.sbtn,html body #card .g2.t3 #shiftBtn.sbtn.sbtn{border-color:rgba(205,218,255,.34)!important}
+html body #pracBtn::before{background:#5fd6ff!important}html body #shiftBtn::before{background:#9d8bff!important}
+/* 下の段: ガチャと図鑑は金のふちの暗いガラス、カジノは赤いガラス */
+html body #gcBtn,html body #cmpBtn{background:linear-gradient(180deg,rgba(44,33,12,.74),rgba(12,12,24,.82))!important;border:1px solid rgba(246,213,136,.85)!important;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 0 14px rgba(255,200,100,.12)!important}
+html body #csBtn{background:linear-gradient(180deg,rgba(156,26,44,.8),rgba(86,10,26,.84))!important;border:1px solid rgba(255,128,146,.9)!important;box-shadow:0 6px 16px rgba(0,0,0,.4),0 0 12px rgba(255,70,100,.25),inset 0 1px 0 rgba(255,255,255,.16)!important}
+html body #csBtn small{color:#ffd98a!important}
+/* 背景の街がもう少し見えるように */
+html body #tbg .h{background:linear-gradient(180deg,rgba(6,8,28,.08) 0%,rgba(6,8,28,.26) 26%,rgba(6,8,28,.58) 56%,rgba(5,7,24,.8) 100%)!important}
+@media (orientation:landscape){html body #tbg .h{background:linear-gradient(180deg,rgba(6,8,28,.06) 0%,rgba(6,8,28,.22) 30%,rgba(6,8,28,.52) 62%,rgba(5,7,24,.76) 100%)!important}}
+</style>
 <div id="kv"><i></i><b>LASTLAND<small>アイランドシティ最後の灯火</small></b><u></u></div>
 <script>(function(){var k=document.getElementById('kv'),t0=Date.now(),rdy=0,hold=0,out=0,skip=0,iv;
 function go(){if(out||!rdy||hold||(!skip&&Date.now()-t0<2800))return;out=1;clearInterval(iv);k.classList.add('out');setTimeout(function(){document.documentElement.classList.add('kvout');},180);setTimeout(function(){k.remove();},1050);}
@@ -5425,7 +5480,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月16日','車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ'],
+  [['2026年12月16日','車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）'],
    ['2026年12月11日','地図にピン（目印）を立てられるようにした：右上の地図を開いて行きたい場所をタップするとピンが立ち、その場所に光の柱、画面に方向と距離の目印（画面の外なら端に矢印）、ミニマップと全体マップにピンと自分からの点線が出る。別の場所をタップで移動、ピンをタップするか「ピンを消す」で消える。着くと自動で消える'],
    ['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）／歩き方を速さに合わせた：ゆっくり動かすと歩き、速くなるにつれて早歩き・小走り・走りへ自然につながる（構えながら・荷物を持って・後ろへ下がるときも、走りのスロー再生にならない）／バイクは、サドルに腰を下ろし、両手でハンドルを握り、足をステップに置く。ハンドルを切ると手も一緒に動き、止まると片足を地面につく（ハンドルと座席の形も手足が届くように直した）／スプリングカーは両手で持ち手を握る／コイン10万プレゼントを再開：まだ受け取っていない人は、スタート地点そばの「のるーと のりば」の横でひろえる（1回限り・期限なし）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
