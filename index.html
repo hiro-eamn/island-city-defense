@@ -4300,7 +4300,8 @@ function updVehicles(dt,jx,jy,use){
     else if(V.type==='seg'){eng.o.frequency.setTargetAtTime(150+sp*45,t,0.05);eng.o2.frequency.setTargetAtTime(300+sp*90,t,0.05);eng.f.frequency.setTargetAtTime(900+sp*120,t,0.08);eng.g.gain.setTargetAtTime(sp>0.3?0.006+sp*0.0012:0,t,0.08);eng.ng.gain.setTargetAtTime(0,t,0.1);eng.lg.gain.setTargetAtTime(0,t,0.1);}
     else{var bk=V.type==='bike',rpm=(bk?70:48)+(sp%(bk?13:11))*(bk?9:6)+sp*(bk?1.6:1.1);
       eng.o.frequency.setTargetAtTime(rpm,t,0.05);eng.o2.frequency.setTargetAtTime(rpm*0.5,t,0.05);eng.f.frequency.setTargetAtTime(300+sp*30+Math.abs(jy)*500,t,0.08);
-      eng.g.gain.setTargetAtTime((bk?0.06:0.045)+Math.abs(jy)*0.05,t,0.08);eng.ng.gain.setTargetAtTime(Math.min(0.08,sp*0.003),t,0.1);eng.lg.gain.setTargetAtTime(0,t,0.1);}
+      var rdk=typeof RAD!=='undefined'&&RAD.on?0.5:1;   // the engine sits back a little while the car radio plays
+      eng.g.gain.setTargetAtTime(((bk?0.06:0.045)+Math.abs(jy)*0.05)*rdk,t,0.08);eng.ng.gain.setTargetAtTime(Math.min(0.08,sp*0.003)*rdk,t,0.1);eng.lg.gain.setTargetAtTime(0,t,0.1);}
   }
 }
 var VAO={x:0,y:0,z:0,t:null},vLookYaw=0,vLookPitch=0,vSetYaw=0,vLookT=-9;
@@ -5424,7 +5425,8 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月11日','地図にピン（目印）を立てられるようにした：右上の地図を開いて行きたい場所をタップするとピンが立ち、その場所に光の柱、画面に方向と距離の目印（画面の外なら端に矢印）、ミニマップと全体マップにピンと自分からの点線が出る。別の場所をタップで移動、ピンをタップするか「ピンを消す」で消える。着くと自動で消える'],
+  [['2026年12月16日','車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ'],
+   ['2026年12月11日','地図にピン（目印）を立てられるようにした：右上の地図を開いて行きたい場所をタップするとピンが立ち、その場所に光の柱、画面に方向と距離の目印（画面の外なら端に矢印）、ミニマップと全体マップにピンと自分からの点線が出る。別の場所をタップで移動、ピンをタップするか「ピンを消す」で消える。着くと自動で消える'],
    ['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）／歩き方を速さに合わせた：ゆっくり動かすと歩き、速くなるにつれて早歩き・小走り・走りへ自然につながる（構えながら・荷物を持って・後ろへ下がるときも、走りのスロー再生にならない）／バイクは、サドルに腰を下ろし、両手でハンドルを握り、足をステップに置く。ハンドルを切ると手も一緒に動き、止まると片足を地面につく（ハンドルと座席の形も手足が届くように直した）／スプリングカーは両手で持ち手を握る／コイン10万プレゼントを再開：まだ受け取っていない人は、スタート地点そばの「のるーと のりば」の横でひろえる（1回限り・期限なし）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
    ['2026年11月23日','ゲームの名前が「LASTLAND アイランドシティ最後の灯火」になりました。開いたときに、新しいキービジュアルが出てからタイトル画面に切り替わります。タイトル画面の色も、夜空とオーロラ、街明かりの金色に合わせました（ゆっくり動くオーロラと星、金色に光るロゴ）。新しい版があるときは、キービジュアルの裏で読み直すようにしました'],
@@ -6723,6 +6725,7 @@ function aimFric(dt){ // on a touch screen the view turns a little slower while 
 }
 function musTick(dt){
   var H=hs,fight=!!H&&H.st==='fight'&&views.size>0&&!practice&&!me.down,fin=typeof finOn!=='undefined'&&finOn;
+  radTick(dt);if(RAD.on)fight=false;                                    // the car radio plays instead of the battle pulse
   musI+=((fight?(fin?1.25:1):0)-musI)*Math.min(1,dt*(fight?0.9:0.5));
   if(me.hp<30&&!me.down&&me.inGame&&!KIDS.on){hbT-=dt;if(hbT<=0){hbT=0.85;tone({f:74,f1:46,dur:0.11,v:0.09,type:'sine'});tone({f:66,f1:42,dur:0.13,v:0.07,type:'sine',t0:0.2});}}
   if(!musOn||musI<0.04){musT=0;return;}
@@ -6753,6 +6756,63 @@ function musTick(dt){
   mb.addEventListener('click',function(){musOn=!musOn;try{localStorage.setItem('ic_mus',musOn?'1':'0');}catch(e){}mshow();});mshow();
   var snd=document.getElementById('pzSnd'),ref=snd?snd.nextSibling:box.lastChild;
   box.insertBefore(row,ref);box.insertBefore(mb,ref);
+})();
+/* ---------- car radio (2026-12-16): music of the game's own plays while you sit in a car; a button by the status lines (or L) steps through three tunes and "off", and the choice is kept on this device.
+   Each tune is a 16-step pattern over a short chord loop, scheduled a fifth of a second ahead on the audio clock so the beat does not wobble with the frame rate ---------- */
+var RAD={i:0,on:false,next:0,n:0,el:null,steps:0,names:['サンセット・ドライブ','ハイウェイ・ロック','ミッドナイト・チル']};
+try{var svR=parseInt(localStorage.getItem('ic_radio'),10);if(svR>=0&&svR<=3)RAD.i=svR;}catch(e){}
+function radHz(m){return 440*Math.pow(2,(m-69)/12);}
+function radKick(t,v){tone({f:128,f1:44,dur:0.17,v:0.2*v,t0:t});burst({dur:0.02,type:'lowpass',f:900,v:0.06*v,t0:t});}
+function radSnare(t,v,soft){burst({dur:soft?0.16:0.13,type:'bandpass',f:soft?1300:1900,q:0.7,v:(soft?0.1:0.16)*v,t0:t,rv:0.2});tone({f:210,f1:150,dur:0.07,v:0.06*v,type:'triangle',t0:t});}
+function radHat(t,v,open){burst({dur:open?0.14:0.035,type:'highpass',f:7200,v:(open?0.035:0.03)*v,t0:t});}
+function radStep(k,n,t,sd){ // one sixteenth of tune k
+  var st=n%16,bar=Math.floor(n/16),V=2.2,c,r,i,m;
+  if(k===0){ // bright, bouncy, major sevenths
+    c=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[55,59,62,65]][bar%4];r=c[0]-12;
+    if(st===0||st===8||st===10&&bar%2)radKick(t,V);if(st===4||st===12)radSnare(t,V);if(st%2===0)radHat(t,V,st===14);else if(st%4===3)radHat(t,V*0.6);
+    m=[0,-1,-1,0,-1,-1,12,-1,0,-1,-1,7,-1,-1,12,10][st];if(m>=0)tone({f:radHz(r+m),dur:sd*1.7,v:0.11*V,type:'triangle',t0:t});
+    if(st===0||st===3||st===6||st===10||st===13)for(i=0;i<4;i++)tone({f:radHz(c[i]+12),dur:st===0?sd*3.2:sd*1.5,v:0.021*V,type:'sawtooth',t0:t,pan:(i-1.5)*0.3,rv:0.25});
+    m=[[76,-1,-1,79,-1,76,-1,74,-1,-1,72,-1,74,-1,-1,-1],[71,-1,-1,-1,74,-1,76,-1,-1,74,-1,-1,71,-1,67,-1],[69,-1,-1,72,-1,69,-1,65,-1,-1,69,-1,72,-1,74,-1],[74,-1,-1,-1,-1,-1,71,-1,74,-1,77,-1,79,-1,-1,-1],
+       [-1,-1,81,-1,79,-1,76,-1,-1,-1,72,-1,76,-1,-1,-1],[-1,-1,79,-1,76,-1,74,-1,71,-1,-1,-1,-1,-1,-1,-1],[-1,-1,77,-1,76,-1,74,-1,72,-1,69,-1,72,-1,-1,-1],[74,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,67,-1,71,-1]][bar%8][st];
+    if(m>=0){tone({f:radHz(m),dur:sd*2.6,v:0.05*V,type:'square',t0:t,rv:0.35});tone({f:radHz(m)*2.005,dur:sd*1.6,v:0.012*V,type:'sine',t0:t});}
+  }else if(k===1){ // driving, minor, fifths
+    r=[40,40,36,38,43,43,38,35][bar%8];
+    if(st===0||st===6||st===8||(st===14&&bar%4===3))radKick(t,V);if(st===4||st===12)radSnare(t,V*1.1);if(st%2===0)radHat(t,V*0.9,false);if(bar%4===3&&st>=12)radSnare(t,V*0.6);
+    if(st%2===0)tone({f:radHz(r),dur:sd*1.6,v:0.12*V,type:'sawtooth',t0:t});
+    if([1,0,1,1,0,0,1,0,1,0,1,1,0,0,1,0][st]){tone({f:radHz(r+12),dur:sd*1.5,v:0.03*V,type:'square',t0:t,pan:-0.35});tone({f:radHz(r+19),dur:sd*1.5,v:0.026*V,type:'square',t0:t,pan:0.35});tone({f:radHz(r+24),dur:sd*1.5,v:0.016*V,type:'sawtooth',t0:t});}
+    if(bar%8>=4){m=[[79,-1,79,-1,78,-1,76,-1,-1,-1,74,-1,76,-1,-1,-1],[79,-1,-1,-1,83,-1,-1,81,-1,-1,79,-1,78,-1,76,-1],[78,-1,-1,-1,74,-1,-1,-1,78,-1,81,-1,-1,-1,78,-1],[83,-1,-1,-1,-1,-1,-1,-1,81,-1,78,-1,75,-1,71,-1]][bar%4][st];
+      if(m>=0){tone({f:radHz(m),dur:sd*2.4,v:0.04*V,type:'sawtooth',t0:t,rv:0.4});tone({f:radHz(m)*1.006,dur:sd*2.4,v:0.03*V,type:'sawtooth',t0:t});}}
+  }else{ // slow and soft, swung
+    c=[[57,60,64,71],[53,57,60,64],[48,55,59,64],[55,59,62,64]][bar%4];r=c[0]-12;if(r>41)r-=12;
+    if(st===0||st===7||st===10)radKick(t,V*0.85);if(st===4||st===12)radSnare(t,V*0.8,true);if(st%2===0||st===15)radHat(t,V*0.55,false);
+    if(st===0||st===6||st===11)tone({f:radHz(r+(st===11?7:0)),dur:sd*3.5,v:0.13*V,type:'sine',t0:t});
+    if(st===0||st===7)for(i=0;i<4;i++){tone({f:radHz(c[i]),dur:st===0?sd*6.5:sd*5,v:0.034*V,type:'triangle',t0:t+i*0.012,pan:(i-1.5)*0.25,rv:0.5});tone({f:radHz(c[i])*2,dur:sd*2,v:0.007*V,type:'sine',t0:t+i*0.012});}
+    m=[[-1,-1,-1,-1,76,-1,-1,74,-1,-1,72,-1,-1,-1,69,-1],[-1,-1,-1,-1,-1,-1,72,-1,-1,76,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,79,-1,-1,76,-1,-1,74,-1,-1,-1,76,-1],[-1,-1,74,-1,-1,-1,-1,-1,71,-1,-1,-1,-1,-1,-1,-1]][bar%4][st];
+    if(m>=0)tone({f:radHz(m),dur:sd*5,v:0.045*V,type:'sine',t0:t,rv:0.6});
+  }
+}
+function radShow(){
+  if(!RAD.el)return;var car=!!myVeh&&myVeh.type==='car'&&me.inGame;RAD.el.style.display=car?'block':'none';if(!car)return;
+  var t=RAD.i<3?'♪ '+(RAD.i+1)+'　'+RAD.names[RAD.i]:'♪ ラジオ OFF';if(RAD.el.firstChild.textContent!==t)RAD.el.firstChild.textContent=t;RAD.el.classList.toggle('mute',RAD.i>=3);
+  var tl=$('tl'),r=tl&&tl.getBoundingClientRect();if(r&&r.height){RAD.el.style.left=Math.round(Math.max(8,r.left))+'px';RAD.el.style.top=Math.round(r.bottom+6)+'px';}
+}
+function radSet(i){RAD.i=((i%4)+4)%4;try{localStorage.setItem('ic_radio',String(RAD.i));}catch(e){}RAD.n=0;RAD.next=0;radShow();}
+function radTick(dt){
+  var car=!!myVeh&&myVeh.type==='car'&&me.inGame&&!me.down,play=car&&RAD.i<3&&!!ac&&!(typeof paused!=='undefined'&&paused&&NET.mode!=='coop');
+  if(car!==RAD.car){RAD.car=car;RAD.n=0;RAD.next=0;radShow();}else if(car&&(RAD.q=(RAD.q||0)+1)%30===0)radShow();
+  RAD.on=play;if(!play)return;
+  var bpm=[104,146,80][RAD.i],sd=15/bpm,now2=ac.currentTime,g=0;
+  if(RAD.next<now2-0.3||RAD.next===0)RAD.next=now2+0.08;                 // just started, or the page was asleep: pick the beat up from here
+  while(RAD.next<now2+0.2&&g++<8){var st=RAD.n%16,sw=RAD.i===2&&(st%2)?sd*0.3:0;radStep(RAD.i,RAD.n,Math.max(0,RAD.next+sw-now2),sd);RAD.n++;RAD.steps++;RAD.next+=sd;}
+}
+(function(){
+  var st=document.createElement('style');
+  st.textContent='#bRadio{position:fixed;z-index:4;display:none;left:10px;top:150px;height:34px;max-width:86vw;padding:0 12px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 13px/32px var(--body);color:#fff;background:rgba(10,24,36,.82);border:1px solid rgba(120,220,255,.7);border-radius:17px;touch-action:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}'+
+    '#bRadio small{margin-left:8px;font:700 11px var(--body);color:#9fe3ff}#bRadio.mute{border-color:rgba(255,255,255,.4);color:#c7d2d9}';
+  document.head.appendChild(st);
+  var b=RAD.el=document.createElement('button');b.type='button';b.id='bRadio';b.appendChild(document.createTextNode(''));var s=document.createElement('small');s.textContent='曲を変える ▸';b.appendChild(s);
+  b.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();radSet(RAD.i+1);if(typeof audioKick==='function')audioKick();});document.body.appendChild(b);
+  window.addEventListener('keydown',function(e){if(e.code==='KeyL'&&!e.repeat&&myVeh&&myVeh.type==='car'&&!(e.target&&(e.target.id==='nm'||e.target.id==='rid')))radSet(RAD.i+1);});
 })();
 
 /* ---------- for someone playing the first time: one short hint at the moment it is useful, each shown once per device; and what this game came to (accuracy, head shots, time) for the result card ---------- */
@@ -10244,7 +10304,7 @@ function resetSelf(){INLOOT={};
 function hurt(d,sx,sz){
   if(me.down||me.inv>0)return;
   if(sx!==undefined)dmgDir(sx,sz);
-  if(myVeh)d*=0.6;
+  if(myVeh)d*=myVeh.type==='car'?0.4:0.6;                               // the body of a car takes more of each hit than a bike or a helicopter does (2026-12-16: was 0.6 for all)
   if(defT>0)d*=0.5;
   if(KIDS.on)d*=0.4;d*=pkv('def');
   if(armor>0){var ab=Math.min(armor,d*0.65);armor-=ab;d-=ab;}          // the vest takes most of each hit until it is used up
@@ -10779,7 +10839,7 @@ var FOGD=0.00021;
   sec('ライフ',[['♥ 3つ','ダウンすると1つ減って、その場ですぐ復活'],['最後の1つ','ダウンするとソロは最初から。協力は仲間が近づくと蘇生']]);
   sec('毒ガス',[['約3分ごと','安全エリアが狭まる。緑の外にいると体力が減り続ける'],['次の安全エリア','地図の白い点線の円。ガスが来る前に入っておく']]);
   sec('強くなる',[['補給箱','地図の緑の四角。銃・スコープ・グレネード・防弾チョッキ・包帯'],['Cマート','世界のコーラが集まるコンビニ。品出し：納品ケース（3つまで持てる）を同じ色に光る棚へ。続けて並べるとコンボ、白く光る「急ぎの棚」はボーナス。武器強化とコイン。早いほど高ランク'],['品出しの段位','並べるほど 見習い → 10級 … 1級 → 初段 … 十段 → 名人。Sランクやチャレンジの高得点で早く上がる'],['レジ','コインでコーラ・イカフライ・弾・装備を買う'],['回復','包帯、応急処置セット、コーラ、イカフライ、バーベキュー']]);
-  sec('移動と行ける場所',[['乗り物','車・バイク・ヘリは歩いて触れると乗れる。停まっている車もほぼ全部。乗ったまま、見ている方向へ撃てる（視点を回せば横や後ろも）'],['ワープ','スタートそばのゲート → ドーム → ピースワープ → 長崎スタジアムシティ'],['スタジアムシティ','青い「SEGWAY のりば」のセグウェイに歩いて触れると乗れる（その場で向きを変えられる）。ホテルの北側の足元からジップラインで、ピッチの上を渡ってサウス棟のテラスへ'],['クルーズ船','岸壁からタラップで乗船。3階吹き抜けのプロムナードに店が並ぶ。入ってすぐのクリスタルの螺旋階段を回って上の階へ'],['のるーと','利用券1枚でショッピングモールへ。限定の服が買える'],['公園の遊具','ブランコは近づいて「乗る」。こいでいる間に「飛ぶ」でとびおりる（PCは X）。すべり台は、はしごや階段のそばで「登る」→ 上で「すべる」']]);
+  sec('移動と行ける場所',[['乗り物','車・バイク・ヘリは歩いて触れると乗れる。車の中では受けるダメージが6割減り、カーラジオが流れる（左上の♪ボタンかLキーで3曲とOFFを切り替え）。停まっている車もほぼ全部。乗ったまま、見ている方向へ撃てる（視点を回せば横や後ろも）'],['ワープ','スタートそばのゲート → ドーム → ピースワープ → 長崎スタジアムシティ'],['スタジアムシティ','青い「SEGWAY のりば」のセグウェイに歩いて触れると乗れる（その場で向きを変えられる）。ホテルの北側の足元からジップラインで、ピッチの上を渡ってサウス棟のテラスへ'],['クルーズ船','岸壁からタラップで乗船。3階吹き抜けのプロムナードに店が並ぶ。入ってすぐのクリスタルの螺旋階段を回って上の階へ'],['のるーと','利用券1枚でショッピングモールへ。限定の服が買える'],['公園の遊具','ブランコは近づいて「乗る」。こいでいる間に「飛ぶ」でとびおりる（PCは X）。すべり台は、はしごや階段のそばで「登る」→ 上で「すべる」']]);
   sec('そのほか',[['キッズモード','あそぶ時間を決めて始める。時間になると「おしまい」と出て止まる。みずでっぽう（ロボットを故障させるだけ）か、じゅうを選べる。まなびモードにすると、乗り物に乗る前に かず・てんき・いろ・かたち のクイズが出る。ひとり用'],['キャラモード','相棒のガーディアンがついてきて一緒に戦う。トップかポーズで切り替え'],['視点','一人称と三人称を切り替えられる']]);
   grid=grids[1];
   if(isTouch){
