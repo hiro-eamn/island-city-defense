@@ -5554,7 +5554,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月16日','車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）／ART機を「パチスロ アイランドシティ」に：黒い筐体と光るLED、大きな液晶（川沿い・中央公園・花火大会のステージ、アイランドラッシュ、極アイランドラッシュの専用画面）、図柄を赤7・青7・BAR・ベル・スイカ・チェリー・リプレイの絵に、文字を金属風に。AT機も同じ筐体と図柄に／「パチスロ アイランドシティ」を新しいAT機に作り直し（カジノのホールから入る別画面）：20スロ・40スロ・100スロ（1回転 60・120・300コイン）をえらべる、天井300G、川沿いと中央公園のステージ、花火大会のチャンスゾーン（期待度をためて最後にPUSH）、ナビつきのアイランドラッシュ（COMBOと上乗せ、1000枚でLIMIT BREAK）、90%で続く極アイランドラッシュ、オート・高速・目押しアシスト、データカウンター（ゲーム数・初当たりの履歴・差枚グラフ）／パチスロの入口を「パーラー アイランドシティ」に（カジノのホールから入る。入るときに年齢確認）'],
+  [['2026年12月16日','車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）／ART機を「パチスロ アイランドシティ」に：黒い筐体と光るLED、大きな液晶（川沿い・中央公園・花火大会のステージ、アイランドラッシュ、極アイランドラッシュの専用画面）、図柄を赤7・青7・BAR・ベル・スイカ・チェリー・リプレイの絵に、文字を金属風に。AT機も同じ筐体と図柄に／「パチスロ アイランドシティ」を新しいART機に作り直し（カジノのホールから入る別画面）：20スロ・40スロ・100スロ（1回転 60・120・300コイン）をえらべる、天井300G、川沿いと中央公園のステージ、花火大会のチャンスゾーン（期待度をためて最後にPUSH）、ナビつきのアイランドラッシュ（COMBOと上乗せ、1000枚でLIMIT BREAK）、90%で続く極アイランドラッシュ、オート・高速・目押しアシスト、データカウンター（ゲーム数・初当たりの履歴・差枚グラフ）／パチスロの入口を「パーラー アイランドシティ」に（カジノのホールから入る。入るときに年齢確認）／パチスロ アイランドシティをART機に（ラッシュ中はリプレイが増える）。レア役で「上乗せチャンス」の演出（PUSHで結果）。極ミッション（ベル6連・上乗せ3回・1000枚のどれかで極アイランドラッシュ）'],
    ['2026年12月11日','地図にピン（目印）を立てられるようにした：右上の地図を開いて行きたい場所をタップするとピンが立ち、その場所に光の柱、画面に方向と距離の目印（画面の外なら端に矢印）、ミニマップと全体マップにピンと自分からの点線が出る。別の場所をタップで移動、ピンをタップするか「ピンを消す」で消える。着くと自動で消える'],
    ['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）／歩き方を速さに合わせた：ゆっくり動かすと歩き、速くなるにつれて早歩き・小走り・走りへ自然につながる（構えながら・荷物を持って・後ろへ下がるときも、走りのスロー再生にならない）／バイクは、サドルに腰を下ろし、両手でハンドルを握り、足をステップに置く。ハンドルを切ると手も一緒に動き、止まると片足を地面につく（ハンドルと座席の形も手足が届くように直した）／スプリングカーは両手で持ち手を握る／コイン10万プレゼントを再開：まだ受け取っていない人は、スタート地点そばの「のるーと のりば」の横でひろえる（1回限り・期限なし）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
@@ -9640,14 +9640,17 @@ var SLT_CZ={WEAK_CHERRY:[0.12,0.28],WATERMELON:[0.15,0.32],CHANCE_EYE:[0.40,0.70
 var SLT_HIGH={WATERMELON:[0.35,0.55],WEAK_CHERRY:[0.15,0.25]},SLT_DIRECT={CHANCE_EYE:[0.02,0.08],STRONG_CHERRY:[0.05,0.15]};
 var SLT_CZ_ADD={MISS:0,REPLAY:5,BELL_NG:5,BELL_OK:10,WEAK_CHERRY:25,WATERMELON:25,STRONG_CHERRY:50,CHANCE_EYE:50};
 var SLT_AT_ADD={WEAK_CHERRY:[0.25,10,30],WATERMELON:[0.25,10,30],CHANCE_EYE:[0.6,20,50],STRONG_CHERRY:[1,30,100]};
+/* ART: while a rush runs, this much of the blank weight turns into replays (replay time). Missions: any one of them sends the rush to Kiwami */
+var SLT_RT=12000,SLT_RTB=2,SLT_MIS={combo:6,adds:3,got:1000};
 var SLT_KADD=[[50,45],[100,35],[150,12],[200,8]],SLT_KLOOP=0.9,SLT_LIMIT=1000;
 /* fine tuning found with the simulator (slot/sim): scales the chances of the CZ by setting so the pay-back lands on the target */
 var SLT_TARGET=[98,100,103,107,111.5,116.5];
 /* cz: scale of the CZ chances of rare flags and zones, h2: chance that two rare flags in five games give the CZ, g0: gauge the CZ starts with,
    add: scale of the add-on chances, am: scale of the add-on games (steps of 5, never under +5), kam: the same for the Kiwami add-on. Written as the spec has it
    (all 1, g0 25) the machine pays back 220-267%; these values bring each setting onto its target (see slot/simtest.js). */
-var SLT_TUNE=[{cz:0.1,h2:0.45,g0:25,add:1,am:0.2,kam:0.1},{cz:0.1,h2:0.4,g0:25,add:1,am:0.2,kam:0.1},{cz:0.13,h2:0.45,g0:25,add:1,am:0.2,kam:0.1},
-  {cz:0.2,h2:0.55,g0:25,add:1,am:0.2,kam:0.1},{cz:0.22,h2:0.65,g0:25,add:1,am:0.2,kam:0.1},{cz:0.27,h2:0.75,g0:25,add:1,am:0.2,kam:0.1}];
+/* retuned for the ART version (replay time in the rush, Kiwami missions): long run 97.9 / 100.4 / 103.6 / 107.4 / 112.2 / 117.5 % */
+var SLT_TUNE=[{cz:0.1,h2:0.45,g0:25,add:1,am:0.2,kam:0.1},{cz:0.1,h2:0.4,g0:25,add:1,am:0.2,kam:0.1},{cz:0.105,h2:0.45,g0:25,add:1,am:0.2,kam:0.1},
+  {cz:0.12,h2:0.4,g0:25,add:1,am:0.2,kam:0.1},{cz:0.12,h2:0.4,g0:25,add:1,am:0.2,kam:0.1},{cz:0.12,h2:0.4,g0:25,add:1,am:0.2,kam:0.1}];
 /* reels: 21 symbols each, index 0 first. R=red 7, K=kiwami, B=bar, L=bell, P=replay, W=watermelon, C=cherry, T=tower (blank) */
 var SLT_SYM={R:'RED7',K:'KIWAMI',B:'BAR',L:'BELL',P:'REPLAY',W:'WATERMELON',C:'CHERRY',T:'TOWER'};
 var SLT_STRIPS=['RLPWCBLPTTLPKWCLPBTLP','RPLWBPLTCPLKWPLBTPLWT','RLPTWLPBTLPKWLPCTLPWB'];
@@ -9672,16 +9675,17 @@ function sltNew(set,rnd){var E={set:set,st:'NORMAL',stage:'RIVER',mode:'A',zi:0,
 function sltFlag(E,rnd){var r=Math.floor(rnd()*65536),i,w,f,s=E.set-1;
   for(i=0;i<SLT_ORDER.length;i++){f=SLT_ORDER[i];w=SLT_W[f][s];if(r<w)break;r-=w;}
   var o={flag:f,order:0};
-  if(f==='OSHI_BELL')o.order=1+Math.floor(r/3960);
+  if(f==='OSHI_BELL'){o.order=1+Math.floor(r/3960);if(E.st==='AT'&&o.order>6-SLT_RTB){o.flag='REPLAY';o.order=0;}}
   else if(f==='MISS'&&E.st==='KIWAMI'&&r<SLT_KIWAMI_BELL){o.flag='KIWAMI_BELL';o.order=1+Math.floor(r/950);}
+  else if(f==='MISS'&&(E.st==='AT'||E.st==='KIWAMI')&&r<SLT_RT+(E.st==='KIWAMI'?SLT_KIWAMI_BELL:0))o.flag='REPLAY';
   else if((f==='CUTIN_RED7'||f==='CUTIN_KIWAMI')&&E.st!=='AT'&&E.st!=='KIWAMI')o.flag='REPLAY';
   return o;}
 function sltLever(E,rnd){var o=sltFlag(E,rnd),inAT=E.st==='AT'||E.st==='KIWAMI';o.bet=E.replay?0:SLT_BET;o.nav=inAT&&(o.flag==='OSHI_BELL'||o.flag==='KIWAMI_BELL');o.st=E.st;E.replay=false;E.cur=o;E.res=null;return o;}
-function sltStartAT(E,init,kiw,rnd,ev,why){E.st='AT';E.stage='RUSH';E.pend=null;E.cz=null;E.hi=false;E.stars=0;E.hist=[];E.at={left:init,got:0,len:0,combo:0,add:0,kiw:false,loops:0,at:E.g,h456:false,h666:false,why:why||''};E.nAT++;
+function sltStartAT(E,init,kiw,rnd,ev,why){E.st='AT';E.stage='RUSH';E.pend=null;E.cz=null;E.hi=false;E.stars=0;E.hist=[];E.at={left:init,got:0,len:0,combo:0,add:0,nadd:0,kiw:false,loops:0,at:E.g,h456:false,h666:false,why:why||''};E.nAT++;
   ev.push(['at',init,why||'']);if(kiw)sltKiwami(E,rnd,ev,true);}
 function sltKiwami(E,rnd,ev,first){var r=rnd()*100,i,a=50;for(i=0;i<SLT_KADD.length;i++){if(r<SLT_KADD[i][1]){a=SLT_KADD[i][0];break;}r-=SLT_KADD[i][1];}
   a=Math.max(5,Math.round(a*SLT_TUNE[E.set-1].kam/5)*5);if(!E.at.kiw){E.at.kiw=true;E.nKW++;}E.st='KIWAMI';E.at.left+=a;E.at.add+=a;ev.push(['kadd',a,first?1:0]);}
-function sltAdd(E,a,ev,why){a=Math.max(5,Math.round(a*SLT_TUNE[E.set-1].am/5)*5);E.at.left+=a;E.at.add+=a;ev.push(['add',a,why]);}
+function sltAdd(E,a,ev,why){a=Math.max(5,Math.round(a*SLT_TUNE[E.set-1].am/5)*5);E.at.left+=a;E.at.add+=a;E.at.nadd=(E.at.nadd||0)+1;ev.push(['add',a,why]);}
 function sltCard(E,rnd){var s=E.set,r=rnd();if(s>=5&&r<0.08)return 'all';r=rnd();if(r<(s>=4?0.15:0.03))return 'rival';r=rnd();if(r<(s%2===0?0.35:0.15))return 'heroine';return 'hero';}
 function sltEndAT(E,rnd,ev){var A=E.at;E.res={got:A.got,len:A.len,kiw:A.kiw,loops:A.loops,card:sltCard(E,rnd),at:A.at,why:A.why};E.hits.unshift([A.at,A.kiw?2:1,A.got,A.len]);if(E.hits.length>10)E.hits.length=10;
   ev.push(['end',A.got,A.len,A.kiw?1:0,E.res.card]);E.at=null;E.st='NORMAL';E.stage='RIVER';E.g=0;E.hi=false;E.stars=0;E.hist=[];E.pend=null;sltModePick(E,rnd);}
@@ -9710,12 +9714,13 @@ function sltAT(E,f,hit,net,rnd,ev){var A=E.at,K=E.st==='KIWAMI',q,a,T=SLT_TUNE[E
   A.left--;A.len++;A.got+=net;
   if(bell){A.combo++;ev.push(['combo',A.combo]);
     if(A.combo===5){if(rnd()<0.3*T.add)sltAdd(E,sltStep(rnd,10,30),ev,'combo');}else if(A.combo===10){if(rnd()<T.add)sltAdd(E,sltStep(rnd,20,50),ev,'combo');}
-    else if(A.combo>10&&A.combo%5===0){if(rnd()<T.add)sltAdd(E,sltStep(rnd,30,100),ev,'combo');if(!A.kiw&&rnd()<0.2*T.add){ev.push(['kcut']);sltKiwami(E,rnd,ev,true);}}}
+    else if(A.combo>10&&A.combo%5===0){if(rnd()<T.add)sltAdd(E,sltStep(rnd,30,100),ev,'combo');}}
   else if(!SLT_RARE[f]&&f!=='CUTIN_RED7'&&f!=='CUTIN_KIWAMI'&&f!=='GOD_FREEZE'){if(A.combo>=3)ev.push(['comboend',A.combo]);A.combo=0;}
-  q=SLT_AT_ADD[f];if(q&&rnd()<Math.min(1,q[0]*(K?1.5:1)*T.add)){a=sltStep(rnd,q[1],q[2]);if(K&&a<20)a=20;sltAdd(E,a,ev,f);}
+  q=SLT_AT_ADD[f];if(q){ev.push(['try',f]);if(rnd()<Math.min(1,q[0]*(K?1.5:1)*T.add)){a=sltStep(rnd,q[1],q[2]);if(K&&a<20)a=20;sltAdd(E,a,ev,f);}else ev.push(['tryng',f]);}
   if(f==='CUTIN_RED7'){ev.push(['red7']);sltAdd(E,50,ev,'red7');}
   if(f==='CUTIN_KIWAMI'||f==='GOD_FREEZE'){ev.push([f==='GOD_FREEZE'?'freeze':'kcut']);sltKiwami(E,rnd,ev,!A.kiw);}
-  if(!A.kiw&&A.got>=SLT_LIMIT){ev.push(['limit']);sltKiwami(E,rnd,ev,true);}
+  /* the Kiwami missions: 7 bells in a row, 3 add-ons in one rush, 1000 medals. Any one of them is enough */
+  if(!A.kiw){q=A.combo>=SLT_MIS.combo?0:((A.nadd||0)>=SLT_MIS.adds?1:(A.got>=SLT_MIS.got?2:-1));if(q>=0){ev.push(['mission',q]);sltKiwami(E,rnd,ev,true);}}
   if(!A.h456&&A.got>=456){A.h456=true;if(E.set>=4&&rnd()<0.15)ev.push(['hint',456]);}
   if(!A.h666&&A.got>=666){A.h666=true;if(E.set>=6&&rnd()<0.15)ev.push(['hint',666]);}
   if(A.left<=0){if(A.kiw&&rnd()<SLT_KLOOP){A.loops++;ev.push(['kloop',A.loops]);sltKiwami(E,rnd,ev,false);}else sltEndAT(E,rnd,ev);}}
@@ -9852,10 +9857,15 @@ function sltLcd(now){var U=SLTU,c=U.lc;if(!c)return;var g=c.getContext('2d'),W=8
     sltTx(g,'GET',546,66,20,gold?'#ffdf8a':'#9fdcff',null,'left');sltTx(g,sltN(Math.max(0,A.got))+'枚',790,66,A.got>9999?32:38,'#fff','#04102a','right');
     sltTx(g,'LAST',546,116,20,gold?'#ffdf8a':'#9fdcff',null,'left');sltTx(g,(LS!=null?LS:A.left)+' G',790,116,46,'#ffe24a','#3a1400','right');
     sltTx(g,'COMBO',546,164,20,gold?'#ffdf8a':'#9fdcff',null,'left');sltTx(g,String(A.combo),790,164,36,A.combo>=5?'#ff7a4a':'#fff','#04102a','right');}
+  if(sc==='rush'&&E.at){g.fillStyle='rgba(3,8,26,.9)';g.fillRect(0,252,W,48);g.fillStyle='#ffcf4a';g.fillRect(0,252,W,2);sltTx(g,'極',24,277,34,'#ffe24a','#3a1400');
+    [['ベル'+SLT_MIS.combo+'連',Math.min(A.combo,SLT_MIS.combo),SLT_MIS.combo],['上乗せ',Math.min(A.nadd||0,SLT_MIS.adds),SLT_MIS.adds],[SLT_MIS.got+'枚',Math.max(0,Math.min(A.got,SLT_MIS.got)),SLT_MIS.got]].forEach(function(q,j){x=50+j*250;
+      g.fillStyle='#0a1838';sltRR(g,x,258,242,38,7);g.fill();g.fillStyle='rgba(255,207,74,.38)';sltRR(g,x,258,Math.max(10,242*q[1]/q[2]),38,7);g.fill();g.lineWidth=2;g.strokeStyle='#c9a23a';sltRR(g,x,258,242,38,7);g.stroke();
+      sltTx(g,q[0],x+8,278,27,'#fff','rgba(0,0,0,.8)','left');sltTx(g,j===2?String(q[1]):q[1]+'/'+q[2],x+234,278,27,'#ffe98a','rgba(0,0,0,.8)','right');});}
   /* bottom band: navigation or the line of talk */
   g.fillStyle=gold?'rgba(20,8,0,.9)':'rgba(3,8,26,.9)';g.fillRect(0,300,W,100);g.fillStyle=gold?'#ffcf4a':'#5ad8ff';g.fillRect(0,300,W,3);
   if(U.nav&&U.phase==='spin'){for(i=0;i<3;i++){k=U.nav.indexOf(i);a=U.ctl&&U.ctl.seq.indexOf(i)>=0;x=150+i*250;g.globalAlpha=a?0.25:1;g.fillStyle=k===0?'#ff3a4a':(k===1?'#ffb01a':'#2a8aff');g.beginPath();g.arc(x-60,352,34,0,7);g.fill();g.lineWidth=4;g.strokeStyle='#fff';g.stroke();
       sltTx(g,String(k+1),x-60,354,44,'#fff','#000');sltTx(g,['左','中','右'][i],x+10,354,50,'#fff','#04102a');g.globalAlpha=1;}}
+  else if(U.roll)sltTx(g,'上乗せ  +'+(sltStill()?'??':[10,30,5,50,20,100][Math.floor(now/75)%6])+'G ？',W/2,374,38,'#ffe24a','#5a1400');
   else sltTx(g,U.msg||((sc==='rush'||sc==='kiwami')?'ナビの番号どおりに 止めよう':''),W/2,352,U.msg&&U.msg.length>22?25:(U.msg&&U.msg.length>16?30:36),U.mcol||'#fff','rgba(0,0,0,.9)');
   if(U.frz&&now<U.frz){g.fillStyle='rgba(0,0,0,.9)';g.fillRect(0,0,W,H);a=Math.min(1,(now-(U.frz-2400))/1200);g.globalAlpha=a;sltTx(g,'極',W/2,H/2,200+a*40,'#ffd24a','#7a2a00');g.globalAlpha=1;}
   sltPopDraw(g,now);}
@@ -9874,6 +9884,8 @@ function sltQRun(){var U=SLTU,f=U.q.shift();if(!SLTU.el)return;if(!f){sltIdle();
 function sltPopStep(t,sub,col,ms,snd,pre){return function(done){var U=SLTU,d=(ms||1100)*(sltFast()?0.5:1);if(pre)pre();U.pop={t:t,sub:sub||'',col:col,t0:performance.now(),dur:d+120};if(snd)sltJingle(snd);sltT(done,d);};}
 function sltWaitStep(label,cls,autoMs,then){return function(done){var U=SLTU,b=U.push,fired=false,go=function(){if(fired)return;fired=true;U.wait=null;b.classList.add('off');sltSnd(880,0.12,'square',0,0.07);if(then)then();done();};
   b.textContent=label;b.className='sltPush '+(cls||'');U.wait=go;if(U.auto&&!U.S.opt.pause)sltT(go,sltFast()?450:1000);else if(autoMs)sltT(go,autoMs);};}
+/* the add-on suspense: the numbers spin until PUSH (or a moment later by themselves), then the answer */
+function sltRollStep(){return function(done){var U=SLTU;U.pop=null;U.roll=true;sltWaitStep('上乗せ PUSH!','red',sltFast()?900:3500,function(){U.roll=false;})(done);};}
 function sltLsAdd(a){return function(){if(SLTU.ls!=null)SLTU.ls+=a;};}
 function sltFx(r){var U=SLTU,E=U.E,ev=r.ev,i,e,n,L={WEAK_CHERRY:'弱チェリー',WATERMELON:'スイカ',CHANCE_EYE:'チャンス目',STRONG_CHERRY:'強チェリー',combo:'COMBO ボーナス',red7:'赤7 揃い'};
   for(i=0;i<ev.length;i++){e=ev[i];n=e[0];
@@ -9888,7 +9900,10 @@ function sltFx(r){var U=SLTU,E=U.E,ev=r.ev,i,e,n,L={WEAK_CHERRY:'弱チェリー
     else if(n==='czlose'){sltQ(sltWaitStep('PUSH!','red',9000));sltQ(sltPopStep('残念…','あいたか川沿いへ','grey',1000,[330,262]));sltQ(function(done){U.hold=null;U.msg='花火は上がらなかった…';U.mcol='#cfd6e6';done();});}
     else if(n==='ceil')sltQ(sltPopStep('天井到達！','ISLAND RUSH 確定','gold',1300,[784,988,1175,1568]));
     else if(n==='freeze')sltQ(sltPopStep('極 FREEZE','極アイランドラッシュ 確定！','gold',1800,[523,659,784,1047,1319,1568]));
-    else if(n==='at'){sltQ(sltPopStep('ISLAND RUSH','スタート！　'+e[1]+'G','blue',1700,[784,988,1175,1568,1976,2349],function(){U.hold=null;U.msg='ナビに従って ベルをそろえよう';U.mcol='#dff3ff';}));}
+    else if(n==='at'){sltQ(sltPopStep('ISLAND RUSH','ART スタート！　'+e[1]+'G','blue',1700,[784,988,1175,1568,1976,2349],function(){U.hold=null;U.msg='ナビに従って ベルをそろえよう';U.mcol='#dff3ff';}));}
+    else if(n==='try'){sltQ(sltPopStep('上乗せチャンス！',L[e[1]]||'','red',750,[988,1175,1319]));sltQ(sltRollStep());}
+    else if(n==='tryng')sltQ(sltPopStep('残念…','上乗せ ならず','grey',750,[392,330]));
+    else if(n==='mission')sltQ(sltPopStep('極ミッション 達成！',['ベル '+SLT_MIS.combo+'連','上乗せ '+SLT_MIS.adds+'回',sltN(SLT_MIS.got)+'枚 突破'][e[1]]+'　極アイランドラッシュへ','gold',1700,[1047,1319,1568,2093,2637]));
     else if(n==='kcut')sltQ(sltPopStep('極図柄 揃い！','極アイランドラッシュへ昇格','gold',1500,[1047,1319,1568,2093]));
     else if(n==='limit')sltQ(sltPopStep('LIMIT BREAK','1000枚 突破！','gold',1600,[1047,1319,1568,2093,2637]));
     else if(n==='kloop')sltQ(sltPopStep('継続！','極アイランドラッシュ '+(e[1]+1)+' セット目','gold',1300,[988,1319,1568,1976]));
@@ -9925,11 +9940,11 @@ function sltFinish(){var U=SLTU,E=U.E,R=sltCtlResult(U.ctl),o=U.cur,nav=o.nav,cz
   else if(SLT_RARE[r.flag]&&!R.caught){U.msg='とりこぼし…（目押しアシストONで自動）';U.mcol='#ffb0a0';}
   else if(r.flag==='REPLAY'){U.msg='REPLAY　次の1回は 無料';U.mcol='#8ad8ff';}
   U.q=[];sltFx(r);sltHud();sltBtns();sltSave();sltQRun();}
-function sltIdle(){var U=SLTU;if(!U.el)return;U.phase='idle';U.hold=null;U.ls=null;U.na=performance.now()+(sltFast()?90:420);sltHud();sltBtns();sltSave();}
+function sltIdle(){var U=SLTU;if(!U.el)return;U.roll=false;U.phase='idle';U.hold=null;U.ls=null;U.na=performance.now()+(sltFast()?90:420);sltHud();sltBtns();sltSave();}
 function sltForce(){var U=SLTU,r,g=0;if(U.phase==='spin'){for(r=0;r<3;r++){var R=U.reel[r];if(R.run&&!R.stop){var p=Math.floor(R.pos),s=sltCtlStop(U.ctl,r,((p%21)+21)%21);R.tg=p-s.slip;R.stop=true;}}
     for(r=0;r<3;r++){R=U.reel[r];if(R.run){R.pos=((R.tg%21)+21)%21;R.run=false;R.stop=false;}}sltFinish();}
   while(U.phase==='fx'&&g++<60){if(U.wait)U.wait();else{var f=U.q.shift();if(!f){sltIdle();break;}f(function(){});}}
-  U.tm.forEach(clearTimeout);U.tm=[];U.pop=null;U.resv=null;U.wait=null;U.hold=null;U.ls=null;if(U.push)U.push.classList.add('off');U.q=[];U.phase='idle';}
+  U.tm.forEach(clearTimeout);U.tm=[];U.pop=null;U.roll=false;U.resv=null;U.wait=null;U.hold=null;U.ls=null;if(U.push)U.push.classList.add('off');U.q=[];U.phase='idle';}
 /* ---------- buttons, sheets ---------- */
 function sltHud(){var U=SLTU;if(!U.el)return;U.coin.textContent=sltN(U.B.getCoins())+' 枚';if(U.rateB)U.rateB.textContent=U.rate.name+'（1回転 '+U.rate.spin+'）';
   if(U.winL)U.winL.textContent=U.win>0?('WIN '+U.win+'枚 = +'+sltN(sltCoins(U.rate,U.win))+' コイン'):(U.E&&U.E.replay?'REPLAY（次は無料）':'1枚 = '+U.rate.medal+' コイン');}
@@ -9960,11 +9975,11 @@ function sltDataSheet(){var U=SLTU,E=U.E,p=sltSheet('データカウンター'),
   sltEl('h4','','初当たりの履歴',p);w=sltEl('div','sltHits','',p);if(!E.hits.length)sltEl('small','','まだありません',w);
   E.hits.forEach(function(h){var d=sltEl('div','sltHit'+(h[1]===2?' kw':''),'',w);sltEl('span','',h[0]+'G',d);sltEl('b','',h[1]===2?'極アイランドラッシュ':'ISLAND RUSH',d);sltEl('i','',h[3]+'G / '+sltN(Math.max(0,h[2]))+'枚',d);});}
 function sltHelpSheet(){var U=SLTU,p=sltSheet('あそびかた・設定'),w,S=sltSyms(),O=U.S.opt;
-  [['fast','高速（ウェイトカット）','リールをすぐ止められて、演出も短くなります'],['assist','目押しアシスト','スイカ・チェリー・赤7・極図柄を、自動で引きこみます'],['pause','オート中も PUSH で止まる','最終ジャッジと極乗せは、自分で PUSH を押します']].forEach(function(q){var b=sltEl('button','sltOpt'+(O[q[0]]?' on':''),'',p);sltEl('b','',q[1],b);sltEl('small','',q[2],b);sltEl('i','',O[q[0]]?'ON':'OFF',b);
+  [['fast','高速（ウェイトカット）','リールをすぐ止められて、演出も短くなります'],['assist','目押しアシスト','スイカ・チェリー・赤7・極図柄を、自動で引きこみます'],['pause','オート中も PUSH で止まる','最終ジャッジ・上乗せ・極乗せは、自分で PUSH を押します']].forEach(function(q){var b=sltEl('button','sltOpt'+(O[q[0]]?' on':''),'',p);sltEl('b','',q[1],b);sltEl('small','',q[2],b);sltEl('i','',O[q[0]]?'ON':'OFF',b);
     b.addEventListener('click',function(){O[q[0]]=!O[q[0]];b.classList.toggle('on',O[q[0]]);b.lastChild.textContent=O[q[0]]?'ON':'OFF';sltSave();sltBtns();sltSnd(900,0.05);});});
   sltEl('h4','','配当（3枚がけ・5ライン）',p);w=sltEl('div','sltPays','',p);
   [['L','ベル','15枚（押し順ベル）／9枚（共通ベル）'],['W','スイカ','5枚'],['C','チェリー','2枚（左リール）'],['P','リプレイ','次の1回が無料'],['R','赤7','ラッシュ中のカットインでそろうと 上乗せ'],['K','極図柄','ラッシュ中にそろうと 極アイランドラッシュ']].forEach(function(q){var d=sltEl('div','sltPay','',w),c=sltEl('canvas','',null,d);c.width=94;c.height=50;c.getContext('2d').drawImage(S[q[0]],0,0,94,50);sltEl('b','',q[1],d);sltEl('span','',q[2],d);});
-  sltEl('h4','','ながれ',p);['通常時：押し順ベルは、左・中・右の止める順番が合えば15枚。レア役（チェリー・スイカ・チャンス目）で 花火大会 のチャンス。チャンス目は「ベル・ベル・リプレイ」で1枚。','天井：300Gで かならず ISLAND RUSH（60Gスタート、ときどき極）。花火大会で失敗しても、ゲーム数は消えません。','花火大会：10Gのあいだに期待度をためて、最後の1ゲームで PUSH。期待度がそのまま成功率です。','ISLAND RUSH：ナビの番号どおりに止めると毎回ベル。ベルを続けると COMBO、レア役で上乗せ。1000枚で LIMIT BREAK。','極アイランドラッシュ：ベルがさらに増えて、0Gになっても 90% で継続します。','設定：台の調子（6段階）は毎日、レートごとに変わります。どれかは見えませんが、ラッシュ中の表示や終了画面の絵がヒントになります。','キーボード：スペースでレバーと停止、1・2・3（または ← ↓ →）で好きなリール、Esc でもどる。'].forEach(function(t){sltEl('p','',t,p);});}
+  sltEl('h4','','ながれ',p);['通常時：押し順ベルは、左・中・右の止める順番が合えば15枚。レア役（チェリー・スイカ・チャンス目）で 花火大会 のチャンス。チャンス目は「ベル・ベル・リプレイ」で1枚。','天井：300Gで かならず ISLAND RUSH（60Gスタート、ときどき極）。花火大会で失敗しても、ゲーム数は消えません。','花火大会：10Gのあいだに期待度をためて、最後の1ゲームで PUSH。期待度がそのまま成功率です。','ISLAND RUSH（ART）：ラッシュ中はリプレイが増えて、ナビの番号どおりに止めるとベル。レア役が出たら「上乗せチャンス」、PUSH で結果が出ます。','極ミッション：ラッシュ中に「ベル'+SLT_MIS.combo+'連」「上乗せ'+SLT_MIS.adds+'回」「'+sltN(SLT_MIS.got)+'枚」のどれか1つを達成すると、極アイランドラッシュへ。進みぐあいは液晶の下に出ます。','極アイランドラッシュ：ベルがさらに増えて、0Gになっても 90% で継続します。','設定：台の調子（6段階）は毎日、レートごとに変わります。どれかは見えませんが、ラッシュ中の表示や終了画面の絵がヒントになります。','キーボード：スペースでレバーと停止、1・2・3（または ← ↓ →）で好きなリール、Esc でもどる。'].forEach(function(t){sltEl('p','',t,p);});}
 /* ---------- SlotModal ---------- */
 function sltCss(){if(document.getElementById('sltCss'))return;var s=document.createElement('style');s.id='sltCss';s.textContent=
 '.slt{position:fixed;inset:0;z-index:99990;background:radial-gradient(120% 90% at 50% 0,#16224a 0,#070a16 60%,#020308 100%);color:#fff;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}'+
@@ -9998,7 +10013,7 @@ function sltCss(){if(document.getElementById('sltCss'))return;var s=document.cre
   document.head.appendChild(s);}
 function sltTitleShow(){var U=SLTU,p,b;U.scr='TITLE';U.auto=false;U.playW.textContent='';U.playW.className='sltTitle';U.reelW.style.display='none';U.winL.style.display='none';
   sltRateSel(U.playW,function(k){sltSetRate(k);sltTitleShow();});b=sltEl('button','sltBig','PUSH START',U.playW);b.addEventListener('click',sltGameShow);
-  sltEl('p','','レートをえらんで PUSH START。1回転は3枚がけ。当たったメダルは、その場でコインにもどります。',U.playW);sltEl('p','','300Gの天井つき。ゲーム内のコインだけを使います（お金はかかりません）。',U.playW);U.back.textContent='← カジノへ';sltHud();}
+  sltEl('p','','レートをえらんで PUSH START。1回転は3枚がけ。当たったメダルは、その場でコインにもどります。',U.playW);sltEl('p','','ART機（ラッシュ中はリプレイが増える）。300Gの天井つき。ゲーム内のコインだけを使います（お金はかかりません）。',U.playW);U.back.textContent='← カジノへ';sltHud();}
 function sltGameShow(){var U=SLTU,w,i,b,mk=function(cls,a,sub,par,fn){var x=sltEl('button',cls,'',par);x.appendChild(document.createTextNode(a));if(sub)sltEl('small','',sub,x);x.addEventListener('click',fn);return x;};
   if(U.B.getCoins()<U.rate.spin&&!U.E.replay){sltShort();return;}
   U.scr='GAME';U.playW.textContent='';U.playW.className='sltPlay';U.reelW.style.display='';U.winL.style.display='';U.back.textContent='← タイトル';U.msg='レバーをたたいて スタート';U.mcol='#fff';U.phase='idle';
@@ -10021,7 +10036,7 @@ function sltFrame(now){var U=SLTU,dt,r;if(!U.el)return;U.raf=requestAnimationFra
   sltLcd(now);}
 function sltOpen(bridge){var U=SLTU,top,m,cab,w,r;if(U.el||!bridge)return;sltCss();U.B=bridge;U.S=sltLoad();
   if(U.S.pb>0){try{bridge.changeCoins(U.S.pb);}catch(e){}U.S.pb=0;}
-  U.rate=SLT_RATES[U.S.rate];U.E=U.S.E[U.S.rate];U.q=[];U.tm=[];U.pop=null;U.resv=null;U.wait=null;U.sheet=null;U.auto=false;U.phase='idle';U.win=0;U.lines=null;U.nav=null;U.frz=0;U.omen=0;U.bet=false;U.lt=0;U.hold=null;U.ls=null;
+  U.rate=SLT_RATES[U.S.rate];U.E=U.S.E[U.S.rate];U.q=[];U.tm=[];U.pop=null;U.roll=false;U.resv=null;U.wait=null;U.sheet=null;U.auto=false;U.phase='idle';U.win=0;U.lines=null;U.nav=null;U.frz=0;U.omen=0;U.bet=false;U.lt=0;U.hold=null;U.ls=null;
   U.reel=[];for(r=0;r<3;r++)U.reel.push({pos:[0,7,3][r],run:false,stop:false,tg:0});
   U.el=sltEl('div','slt','',document.body);U.el.setAttribute('role','dialog');U.el.setAttribute('aria-label','パチスロ アイランドシティ');
   top=sltEl('div','sltTop','',U.el);U.back=sltEl('button','sltBack','← カジノへ',top);U.back.addEventListener('click',sltBackGo);sltEl('b','','SLOT ISLAND CITY',top);U.coin=sltEl('span','sltCoin','',top);
@@ -10041,7 +10056,7 @@ function sltHostBridge(){return {
   changeCoins:function(d){coins=Math.max(0,coins+d);csHud();if(d>0){saveMeta();try{if(typeof worldMaybe==='function')worldMaybe();}catch(e){}}},
   onExit:function(){saveMeta();csHud();if(CAS.view==='hall')csShow('hall');}};}
 /* the hall card and the tab that used to open the old ART machine now open SLOT ISLAND CITY */
-CXM.art.t='パーラー アイランドシティ';CXM.art.tag='パチスロ店';CXM.art.d='18歳以上のお店。「パチスロ アイランドシティ」が打てます。天井300G・20／40／100スロ';if(CSM==='art')CSM='n';
+CXM.art.t='パーラー アイランドシティ';CXM.art.tag='パチスロ店';CXM.art.d='18歳以上のお店。ART機「パチスロ アイランドシティ」が打てます。天井300G・20／40／100スロ';if(CSM==='art')CSM='n';
 var sltPick0=cxPick,sltStat0=cxStat;
 cxPick=function(m){if(m==='art'){if(CAS.busy)return;sltAgeAsk(function(){sltOpen(sltHostBridge());});return;}sltPick0(m);};
 cxStat=function(m){if(m!=='art')return sltStat0(m);try{var S=sltLoad(),E=S.E[S.rate];return SLT_RATES[S.rate].name+'　'+(E.st==='NORMAL'?E.g+'G':(E.st==='CZ'?'花火大会中':'ラッシュ中'));}catch(e){return '';}};
