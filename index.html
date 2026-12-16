@@ -5554,7 +5554,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月16日','車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）／ART機を「パチスロ アイランドシティ」に：黒い筐体と光るLED、大きな液晶（川沿い・中央公園・花火大会のステージ、アイランドラッシュ、極アイランドラッシュの専用画面）、図柄を赤7・青7・BAR・ベル・スイカ・チェリー・リプレイの絵に、文字を金属風に。AT機も同じ筐体と図柄に／「パチスロ アイランドシティ」を新しいART機に作り直し（カジノのホールから入る別画面）：20スロ・40スロ・100スロ（1回転 60・120・300コイン）をえらべる、天井300G、川沿いと中央公園のステージ、花火大会のチャンスゾーン（期待度をためて最後にPUSH）、ナビつきのアイランドラッシュ（COMBOと上乗せ、1000枚でLIMIT BREAK）、90%で続く極アイランドラッシュ、オート・高速・目押しアシスト、データカウンター（ゲーム数・初当たりの履歴・差枚グラフ）／パチスロの入口を「パーラー アイランドシティ」に（カジノのホールから入る。入るときに年齢確認）／パチスロ アイランドシティをART機に（ラッシュ中はリプレイが増える）。レア役で「上乗せチャンス」の演出（PUSHで結果）。極ミッション（ベル6連・上乗せ3回・1000枚のどれかで極アイランドラッシュ）'],
+  [['2026年12月16日','動きをなめらかに：画面の細かさを最初は軽めにして、余裕のある端末だけ自動でくっきりに上げる。数秒に1回カクッと止まるのを見つけたら、1〜2秒で細かさを下げる（今までは平均の速さしか見ておらず、止まりを見落としていた）／車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）／ART機を「パチスロ アイランドシティ」に：黒い筐体と光るLED、大きな液晶（川沿い・中央公園・花火大会のステージ、アイランドラッシュ、極アイランドラッシュの専用画面）、図柄を赤7・青7・BAR・ベル・スイカ・チェリー・リプレイの絵に、文字を金属風に。AT機も同じ筐体と図柄に／「パチスロ アイランドシティ」を新しいART機に作り直し（カジノのホールから入る別画面）：20スロ・40スロ・100スロ（1回転 60・120・300コイン）をえらべる、天井300G、川沿いと中央公園のステージ、花火大会のチャンスゾーン（期待度をためて最後にPUSH）、ナビつきのアイランドラッシュ（COMBOと上乗せ、1000枚でLIMIT BREAK）、90%で続く極アイランドラッシュ、オート・高速・目押しアシスト、データカウンター（ゲーム数・初当たりの履歴・差枚グラフ）／パチスロの入口を「パーラー アイランドシティ」に（カジノのホールから入る。入るときに年齢確認）／パチスロ アイランドシティをART機に（ラッシュ中はリプレイが増える）。レア役で「上乗せチャンス」の演出（PUSHで結果）。極ミッション（ベル6連・上乗せ3回・1000枚のどれかで極アイランドラッシュ）'],
    ['2026年12月11日','地図にピン（目印）を立てられるようにした：右上の地図を開いて行きたい場所をタップするとピンが立ち、その場所に光の柱、画面に方向と距離の目印（画面の外なら端に矢印）、ミニマップと全体マップにピンと自分からの点線が出る。別の場所をタップで移動、ピンをタップするか「ピンを消す」で消える。着くと自動で消える'],
    ['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）／歩き方を速さに合わせた：ゆっくり動かすと歩き、速くなるにつれて早歩き・小走り・走りへ自然につながる（構えながら・荷物を持って・後ろへ下がるときも、走りのスロー再生にならない）／バイクは、サドルに腰を下ろし、両手でハンドルを握り、足をステップに置く。ハンドルを切ると手も一緒に動き、止まると片足を地面につく（ハンドルと座席の形も手足が届くように直した）／スプリングカーは両手で持ち手を握る／コイン10万プレゼントを再開：まだ受け取っていない人は、スタート地点そばの「のるーと のりば」の横でひろえる（1回限り・期限なし）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
@@ -6281,20 +6281,62 @@ var POST=null;
   }};
 })();
 
-/* ---------- sharpness that looks after itself: every device starts at up to twice its screen grid, and steps the resolution down only if the frame rate cannot hold ---------- */
-var QUAL={pr:1,n:0,t:0,l:0,bad:0,warm:0};
-(function(){ // start at the screen's own grid, up to three times the layout grid and about six million pixels; a device that had to step down remembers where it settled
-  var d=window.devicePixelRatio||1,w=window.innerWidth||320,h=window.innerHeight||480,pr=Math.min(d,3,Math.max(1,Math.sqrt(6e6/(w*h)))),sv=0;
-  try{sv=parseFloat(localStorage.getItem('ic_pr2'))||0;}catch(e){}
-  if(sv>=1&&sv<pr)pr=sv;QUAL.pr=pr;renderer.setPixelRatio(pr);
+/* ---------- smoothness first: every device starts light (about a million pixels), climbs to a sharper picture only while it runs cleanly, and comes down within a second or two when it does not. An overloaded graphics chip often shows up not as a lower frame rate but as a freeze of a third of a second every few seconds, so freezes are counted too ---------- */
+var QUAL={pr:1,n:0,t:0,l:0,bad:0,ok:0,need:24,warm:0,max:1,cap:9,cap0:9,probe:0,dn:0,ref:0,from:0,pOff:false,pWas:false,lock:false,hit:false,hitT:-1e9,f0:0,js:0};
+(function(){ // max = the sharpest this screen may ever get (its own grid, up to three times the layout grid and about six million pixels); the start is well below it. What a device settled on is remembered, and the level it could not hold is remembered for three days
+  var d=window.devicePixelRatio||1,w=window.innerWidth||320,h=window.innerHeight||480,mx=Math.min(d,3,Math.max(1,Math.sqrt(6e6/(w*h)))),pr=Math.min(mx,1.5,Math.max(1,Math.sqrt(1.0e6/(w*h)))),sv=0,s3=null;
+  try{sv=parseFloat(localStorage.getItem('ic_pr2'))||0;s3=String(localStorage.getItem('ic_pr3')||'').split(',');}catch(e){}
+  if(sv>=1&&sv<mx)QUAL.cap=sv;                                     // an older version already found this device could not go higher
+  if(s3&&s3.length>=3){var a=parseFloat(s3[0])||0,c=parseFloat(s3[1])||0,dy=parseInt(s3[2],10)||0,fresh=Math.abs(Math.floor(Date.now()/864e5)-dy)<=3;if(c>=0.75&&fresh)QUAL.cap=Math.min(QUAL.cap,c);if(a>=0.75&&a<=mx)pr=a;if(s3[3]==='1'&&fresh&&POST&&POST.on){POST.on=false;QUAL.pOff=true;}}
+  pr=Math.max(0.75,Math.min(pr,QUAL.cap,mx));QUAL.max=mx;QUAL.pr=pr;renderer.setPixelRatio(pr);
+  function calm(){QUAL.n=0;QUAL.t=0;QUAL.hit=false;if(QUAL.warm>90)QUAL.warm=90;}   // coming back from another tab or window, or a resize, is not the game being slow
+  document.addEventListener('visibilitychange',calm);window.addEventListener('focus',calm);window.addEventListener('blur',calm);window.addEventListener('resize',calm);
 })();
-function qualTick(){
-  var tn=performance.now(),d=tn-QUAL.l;QUAL.l=tn;if(!me.inGame||!(d>0&&d<200))return;
-  if(QUAL.warm<150){QUAL.warm++;return;}
-  QUAL.t+=d;QUAL.n++;if(QUAL.n<90)return;
-  var avg=QUAL.t/QUAL.n;QUAL.n=0;QUAL.t=0;
-  if(avg>29){if((++QUAL.bad>=2||avg>42)&&QUAL.pr>1.26){QUAL.bad=0;QUAL.pr=Math.max(1.25,QUAL.pr-(QUAL.pr>2?0.5:0.25));renderer.setPixelRatio(QUAL.pr);try{localStorage.setItem('ic_pr2',String(QUAL.pr));}catch(e){}}}else QUAL.bad=0;
+function qualSave(){try{localStorage.setItem('ic_pr3',QUAL.pr+','+QUAL.cap+','+Math.floor(Date.now()/864e5)+','+(QUAL.pOff?1:0));}catch(e){}}
+function qualSet(p){
+  p=Math.round(clamp(p,0.75,QUAL.max)*100)/100;if(p===QUAL.pr)return false;
+  QUAL.pr=p;renderer.setPixelRatio(p);QUAL.warm=120;QUAL.n=0;QUAL.t=0;QUAL.hit=false;   // the first frames at a new size are not measured
+  qualSave();
+  return true;
 }
+function qualStep(avg,hit,tn){ // avg = average frame time in ms over the last 45 frames; hit = one of them froze for more than a tenth of a second
+  var Q=QUAL;if(Q.lock)return;
+  if(Q.probe>0){                                                    // just stepped up: it has to hold cleanly, or it goes straight back and is not tried again
+    if(avg>18.5||hit){var back=Q.probe;Q.cap=Math.min(Q.cap,back);Q.probe=0;Q.ok=0;Q.bad=0;Q.dn=0;Q.hitT=-1e9;qualSet(back);return;}
+    if(++Q.ok>=8){Q.probe=0;Q.ok=0;}
+    return;
+  }
+  var trig=false;
+  if(avg>20){Q.ok=0;if(++Q.bad>=2||avg>=30)trig=true;}else Q.bad=0;   // below 50 frames a second for a second and a half, or far below at once
+  if(hit){Q.ok=0;if(tn-Q.hitT<12000)trig=true;Q.hitT=tn;}           // or two freezes within twelve seconds (one alone can be anything)
+  if(trig){
+    Q.bad=0;Q.hitT=-1e9;
+    if(!Q.dn){Q.ref=avg;Q.from=Q.pr;Q.cap0=Q.cap;Q.pWas=!!(POST&&POST.on);Q.need=Math.min(160,Q.need*2);}   // each time it has to come down, it waits twice as long before trying to climb again
+    var flat=Q.dn>0&&avg>Q.ref*0.9;                                 // the steps so far changed nothing
+    Q.dn++;
+    if(Q.pr<=1.25&&POST&&POST.on){POST.on=false;Q.pOff=true;qualSave();return;}   // from here down the glow pass goes first (it is about a third of the drawing work), before the picture gets any coarser; remembered for three days like the rest
+    var np=Math.max(0.75,Q.pr-(Q.pr>2?0.5:Q.pr>1.25?0.25:0.125)*(flat?2:1));
+    Q.cap=Math.min(Q.cap,np);                                       // the level it comes down from did not hold: nothing above the new one is tried again for three days
+    if(!qualSet(np)){                                               // already at the floor
+      Q.lock=true;
+      if(flat){Q.cap=Q.cap0;if(Q.pWas&&POST){POST.on=true;Q.pOff=false;}if(!qualSet(Q.from))qualSave();}   // even the coarsest picture is no better: something else holds the frame rate back (a 30-frame power-saving limit, the processor), so the picture goes back to where it was and stays
+    }
+    return;
+  }
+  if(avg>20||hit)return;
+  if(avg<17.6){++Q.ok;if(Q.ok>=8)Q.dn=0;if(Q.ok>=Q.need){Q.ok=0;var nx=Math.min(Q.max,Q.cap,Q.pr+0.25);if(nx>Q.pr+0.04){var was=Q.pr;if(qualSet(nx))Q.probe=was;}}}
+  else Q.ok=0;
+}
+function qualTick(){
+  var tn=performance.now(),d=tn-QUAL.l,js=Math.max(QUAL.js,tn-QUAL.f0);QUAL.l=tn;QUAL.js=0;
+  if(!me.inGame||document.hidden||!(d>0&&d<950)){QUAL.n=0;QUAL.t=0;QUAL.hit=false;return;}
+  if(QUAL.warm<150){QUAL.warm++;return;}
+  if(js>40)d=Math.min(d,17);                                        // the game's own work made this frame long (loading a place, opening a screen): not something a coarser picture would help
+  if(d>100)QUAL.hit=true;
+  QUAL.t+=d;QUAL.n++;if(QUAL.n<45)return;
+  var avg=QUAL.t/QUAL.n,hit=QUAL.hit;QUAL.n=0;QUAL.t=0;QUAL.hit=false;qualStep(avg,hit,tn);
+}
+
 /* ---------- playing together: preset chat, voice chat (where the page allows it), a scoreboard for the room, and your own records kept on this device ---------- */
 var PHR=['こっち来て！','助けて！','ありがとう！','ナイス！','敵がいる！','了解','待って','Cマート行こう','乗り物に乗って','ごめん！','毒ガス来るよ','おつかれ！'];
 var myKills=0,runClears=0,myChat=[0,0],seenC={},chatSeq=0,elChat,elChatP,bChat,bMic,socT=0,socPop=null,socTab=0;
@@ -12097,7 +12139,9 @@ function drawScene(withGun){
 }
 function frame(tms,manual){
   if(manual!==true)requestAnimationFrame(frame);
+  QUAL.f0=performance.now();
   try{frame1(tms);}catch(e){frameErr(e);}
+  QUAL.js=performance.now()-QUAL.f0;   // how long the game's own work took this frame, so the sharpness governor can tell a loading hitch from an overloaded graphics chip
 }
 function frame1(tms){
   var dt=Math.min(0.05,(tms-last)/1000),i;last=tms;if(!(dt>0))dt=0.016;dt=fxTime(dt);now+=dt;
