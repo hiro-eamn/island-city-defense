@@ -5554,7 +5554,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月16日','車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）'],
+  [['2026年12月16日','車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）'],
    ['2026年12月11日','地図にピン（目印）を立てられるようにした：右上の地図を開いて行きたい場所をタップするとピンが立ち、その場所に光の柱、画面に方向と距離の目印（画面の外なら端に矢印）、ミニマップと全体マップにピンと自分からの点線が出る。別の場所をタップで移動、ピンをタップするか「ピンを消す」で消える。着くと自動で消える'],
    ['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）／歩き方を速さに合わせた：ゆっくり動かすと歩き、速くなるにつれて早歩き・小走り・走りへ自然につながる（構えながら・荷物を持って・後ろへ下がるときも、走りのスロー再生にならない）／バイクは、サドルに腰を下ろし、両手でハンドルを握り、足をステップに置く。ハンドルを切ると手も一緒に動き、止まると片足を地面につく（ハンドルと座席の形も手足が届くように直した）／スプリングカーは両手で持ち手を握る／コイン10万プレゼントを再開：まだ受け取っていない人は、スタート地点そばの「のるーと のりば」の横でひろえる（1回限り・期限なし）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
@@ -8830,9 +8830,9 @@ function gmPlay(r,done){
 }
 
 /* ---------- the ship's casino: slots, roulette and blackjack, played with the coins you earn. Opened from the title screen or at the casino front on the promenade ---------- */
-var CAS={el:null,bg:null,top:null,coin:null,body:null,view:'',chip:10,busy:false,inG:false,msg:null,reels:[],cur:[],rb:{},rw:null,ra:0,rball:0,rres:-1,rraf:0,bj:null,tm:[],fx:true,mach:null,rh:[],rhEl:null};
+var CAS={el:null,bg:null,top:null,coin:null,body:null,view:'',chip:10,busy:false,inG:false,msg:null,reels:[],cur:[],rb:{},curs:{n:[],at:[],art:[]},xs:{},rw:null,ra:0,rball:0,rres:-1,rraf:0,bj:null,tm:[],fx:true,mach:null,rh:[],rhEl:null};
 try{CAS.fx=localStorage.getItem('ic_csfx')!=='0';var csRh0=JSON.parse(localStorage.getItem('ic_rh')||'[]');if(csRh0&&csRh0.length)CAS.rh=csRh0.filter(function(n){return n===(n|0)&&n>=0&&n<=36;}).slice(0,20);}catch(e){}
-var CSY=['🍒','🍋','🔔','⭐','💎','7'],CSW=[5,5,4,3,2,1],CSP=[6,10,20,40,60,300];
+var CSY=['🍒','🍋','🔔','⭐','💎','7','REP'],CSW=[5,5,4,3,2,1],CSP=[6,10,20,40,60,300];
 var CRO=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26],CRED={1:1,3:1,5:1,7:1,9:1,12:1,14:1,16:1,18:1,19:1,21:1,23:1,25:1,27:1,30:1,32:1,34:1,36:1};
 function csEl(tag,cls,txt,par){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined&&txt!==null)e.textContent=txt;if(par)par.appendChild(e);if(tag==='button')e.type='button';return e;}
 function csN(){return Math.floor(coins);}
@@ -8878,28 +8878,27 @@ function csWheel(g,cx,cy,R,wa,ba,res){var n=37,i,a0,st=6.2832/n;
   g.restore();}
 /* the hall, and each game */
 function csShow(v){
-  CAS.tm.forEach(clearTimeout);CAS.tm=[];cancelAnimationFrame(CAS.rraf);cancelAnimationFrame(SL.raf);SL.on=false;CAS.busy=false;CAS.view=v;CAS.body.textContent='';CAS.msg=null;CAS.back.textContent=v==='hall'?(CAS.inG?'プロムナードへ戻る':'とじる'):'← ホールへ';csHud();
+  CAS.tm.forEach(clearTimeout);CAS.tm=[];cancelAnimationFrame(CAS.rraf);cancelAnimationFrame(SL.raf);SL.on=false;CAS.busy=false;CAS.view=v;cxStop();CAS.body.textContent='';CAS.msg=null;CAS.back.textContent=v==='hall'?(CAS.inG?'プロムナードへ戻る':'とじる'):'← ホールへ';csHud();
   if(v==='hall')csHall();else if(v==='slot')csSlot();else if(v==='rou')csRou();else csBj();
 }
 function csHall(){
-  var h=csEl('div','csHead','',CAS.body);csEl('b','','CASINO',h);csEl('span','','コインを賭けてあそぶ場所。ゲーム内のコインだけを使います（お金はかかりません）',h);
-  var w=csEl('div','csHall','',CAS.body);
-  [['slot','スロット','リールを自分で止める本格派。BONUSランプが光れば777'],['rou','ルーレット','玉がどこに止まるかを当てる。赤か黒かなら2倍'],['bj','ブラックジャック','カードの合計を21に近づける。相手より近ければ勝ち']].forEach(function(q){
-    var b=csEl('button','csCard','',w),c=document.createElement('canvas');c.width=360;c.height=240;b.appendChild(c);csArt(c,q[0]);csEl('strong','',q[1],b);csEl('small','',q[2],b);
-    b.addEventListener('click',function(){sClick(0,900,0.2);csShow(q[0]);});});
+  var h=csEl('div','csHead','',CAS.body);var nb=csEl('b','',null,h);'CASINO'.split('').forEach(function(ch,k){var x=csEl('i','',ch,nb);x.style.animationDelay=(k*0.13)+'s';});csEl('span','','コインを賭けてあそぶ場所。ゲーム内のコインだけを使います（お金はかかりません）',h);
+  cxHall();
   CAS.msg=csEl('div','csMsg','やりたいゲームをタップ。コインは、ロボットを倒す・ミッション・品出し・ガチャのかぶりで増えます。',CAS.body);
   csHelp(CAS.body,['まるいチップ（10・50・100・500）で、1回に賭けるコインの枚数をえらびます。','勝つと、賭けた枚数の何倍かがもどってきます。負けると、賭けた分がなくなります。','右上が、いま持っているコインです。足りなくなったら遊べません。']);
 }
-function csCell(par,s){var c=csEl('div','csCell'+(s==='7'?' s7':''),s,par);return c;}
-function csBig(t,s){if(!CAS.el)return;var o=csEl('div','csBig','',CAS.el);csEl('b','',t,o);csEl('span','',s,o);setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o);},2100);}
+function csCell(par,s){var c=csEl('div','csCell'+(s==='7'?' s7':(s==='REP'?' srp':'')),s,par);return c;}
+function csBig(t,s,cls,ms){if(!CAS.el)return;var o=csEl('div','csBig'+(cls?' '+cls:''),'',CAS.el);csEl('b','',t,o);csEl('span','',s,o);if(ms)o.style.animationDuration=ms+'ms';setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o);},ms||2100);}
 /* ---- the slot machine, built the way a pachislot works: the result is drawn when the lever is pulled, the three reels have fixed symbol orders,
    the player stops each reel, and the reel slips a little so the drawn result (and nothing else) lands on the line.
    A hidden setting 1-6, new every midnight, changes only how often 777 comes; yesterday's is shown the next day. ---- */
-var CSR=[[5,0,1,2,0,3,1,4,0,2,1,3,0,1,2,4,0,1,3,2],[5,1,0,3,2,1,0,4,2,0,1,3,2,0,1,4,3,0,1,2],[5,2,1,0,4,1,2,0,3,1,0,2,3,0,1,4,2,0,3,1]];
+var CSRX=[[5,2,6,0,2,1,6,2,3,6,2,0,4,2,6,1,2,6,3,2],[5,6,2,1,6,2,0,4,2,6,3,2,6,1,2,0,6,2,3,2],[5,2,0,6,2,3,6,1,2,6,4,2,0,6,2,1,6,3,2,6]],CSM='n';
+var CSR0=[[5,0,1,2,0,3,1,4,0,2,1,3,0,1,2,4,0,1,3,2],[5,1,0,3,2,1,0,4,2,0,1,3,2,0,1,4,3,0,1,2],[5,2,1,0,4,1,2,0,3,1,0,2,3,0,1,4,2,0,3,1]];
 var CS7=[700,660,620,580,550,520],CSD=[[4,2400],[3,1000],[2,400],[1,160],[0,100],[6,9]],CSV=26.7;
 var SL={r:[],flag:-1,odd:0,bet:0,on:false,n:0,raf:0,lamp:null,go:null,stops:[],tenpai:false,tpS:false,lit:false,pre:2,tk:0,cnt:0,fx:false};
 try{CAS.ss=JSON.parse(localStorage.getItem('ic_slst')||'null');}catch(e){CAS.ss=null;}
 try{CAS.auto=localStorage.getItem('ic_csauto')==='1';}catch(e){CAS.auto=false;}
+var CSR=CSR0;
 function csRtp(set){var t=CSP[5]/CS7[set-1];CSD.forEach(function(d){t+=(d[0]===6?2:CSP[d[0]])/d[1];});return t;}
 function csDay(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function csSetPick(){var r=Math.random()*100,w=[30,25,20,13,8,4],i;for(i=0;i<6;i++){r-=w[i];if(r<0)return i+1;}return 1;}
@@ -8937,31 +8936,33 @@ function csSpec(par){var d=csEl('details','csSpec','',par),i,k;csEl('summary',''
   csEl('small','','設定は毎日0時に変わります。1がいちばん多く、6はめったにありません。「もどる割合」は、賭けた枚数のうち、長く回したときにもどってくる割合です。',d);
   csEl('small','','777以外の確率（どの設定でも同じ）：🍒🍒 1/9　🍒🍒🍒 1/100　🍋🍋🍋 1/160　🔔🔔🔔 1/400　⭐⭐⭐ 1/1000　💎💎💎 1/2400',d);
   csEl('small','','リールの絵のならび（左・中・右。上から下へ流れます）',d);
-  var sv=csEl('div','csSV','',d);for(i=0;i<3;i++){var col=csEl('div','',null,sv);for(k=19;k>=0;k--)csEl('span',CSR[i][k]===5?'s7':'',CSY[CSR[i][k]],col);}}
-function csLed(win){if(!SL.led||!SL.led.parentNode)return;var s=csSt(),x=SL.led.querySelectorAll('b');x[0].textContent=String(s.sp);x[1].textContent=String(SL.on?SL.bet:CAS.chip);if(win!==undefined){SL.win=win;}x[2].textContent=String(SL.win||0);x[2].parentNode.classList.toggle('w',(SL.win||0)>0);}
+  var sv=csEl('div','csSV','',d);for(i=0;i<3;i++){var col=csEl('div','',null,sv);for(k=19;k>=0;k--)csEl('span',CSR[i][k]===5?'s7':(CSR[i][k]===6?'srp':''),CSY[CSR[i][k]],col);}}
+function csLed(win){if(!SL.led||!SL.led.parentNode)return;var s=csSt(),x=SL.led.querySelectorAll('b');x[0].textContent=String(s.sp);if(CSM!=='n'){var X0=cxS();SL.led.querySelector('small').textContent=X0.left>0?'のこり':'回転数';x[0].textContent=String(X0.left>0?X0.left:X0.g);cxUi();}x[1].textContent=String(SL.on?SL.bet:CAS.chip);if(win!==undefined){SL.win=win;}x[2].textContent=String(SL.win||0);x[2].parentNode.classList.toggle('w',(SL.win||0)>0);}
 function csRPos(i){var R=SL.r[i],p=((R.p%20)+20)%20;CAS.reels[i].style.transform='translateY(-'+((20-p)*1.3).toFixed(3)+'em)';}
 function csHot(i){try{var p=((Math.round(SL.r[i].p)%20)+20)%20,e=CAS.reels[i].children[21-p];if(e)e.classList.add('hot');}catch(e){}}
 function csGoTxt(){if(SL.go){SL.go.textContent=SL.on?'とめる':'まわす';SL.go.classList.toggle('alt',SL.on);}SL.stops.forEach(function(b,i){b.classList.toggle('on',SL.on&&SL.r[i]&&SL.r[i].m===1);});}
 function csLampOn(){if(SL.lit||!SL.lamp||!SL.lamp.parentNode)return;SL.lit=true;try{if(navigator.vibrate)navigator.vibrate([70,50,160]);}catch(e){}SL.lamp.classList.add('on');if(SL.fx&&CAS.mach)CAS.mach.classList.add('prem');
   try{[1568,2093,2637,3136].forEach(function(f,k){tone({f:f,dur:k===3?0.5:0.07,v:0.07,type:'triangle',t0:k*0.06,rv:0.5});});tone({f:1047,dur:0.6,v:0.03,type:'sine',t0:0.2,rv:0.5});}catch(e){}}
 function csSlot(){
-  var m=CAS.mach=csEl('div','csMach','',CAS.body),lamp=csEl('div','csLamp','',m),i,k;for(i=0;i<11;i++)csEl('i','',null,lamp);
-  csEl('div','csTitle','LUCKY SEVEN',m);
+  CSR=CSM==='n'?CSR0:CSRX;CAS.cur=CAS.curs[CSM];cxTabs(CAS.body);
+  var m=CAS.mach=csEl('div',cxCls(),'',CAS.body),lamp=csEl('div','csLamp','',m),i,k;for(i=0;i<11;i++)csEl('i','',null,lamp);
+  if(CSM==='n')csEl('div','csTitle','LUCKY SEVEN',m);else cxLcdMake(m);
   var rwp=csEl('div','csRW','',m),rw=csEl('div','csReels','',rwp);CAS.reels=[];SL.r=[];SL.on=false;SL.lit=false;
   for(i=0;i<3;i++){var r=csEl('div','csReel','',rw),st=csEl('div','csStrip','',r);for(k=0;k<23;k++)csCell(st,CSY[CSR[i][(41-k)%20]]);
     if(typeof CAS.cur[i]!=='number')CAS.cur[i]=1+Math.floor(Math.random()*19);CAS.reels.push(st);SL.r.push({p:CAS.cur[i],m:0,sym:CSR[i][CAS.cur[i]],stopd:true,v:CSV});csRPos(i);}
   csEl('div','csLine','',rw);
   var sr=csEl('div','csStops','',rwp);SL.stops=[];for(i=0;i<3;i++)(function(i){var b=csEl('button','csStop','',sr);b.setAttribute('aria-label',['左','中','右'][i]+'のリールを止める');b.addEventListener('pointerdown',function(e){e.preventDefault();csStop(i);});SL.stops.push(b);})(i);
-  SL.lamp=csEl('div','csGogo','',rwp);csEl('i','','★',SL.lamp);csEl('span','','BONUS',SL.lamp);csEl('i','','★',SL.lamp);
+  SL.lamp=csEl('div','csGogo','',rwp);csEl('i','','★',SL.lamp);csEl('span','',CSM==='n'?'BONUS':(CSM==='at'?'GUARDIAN':'RUSH'),SL.lamp);csEl('i','','★',SL.lamp);
   SL.led=csEl('div','csLed','',rwp);[['回転数','0'],['BET','0'],['WIN','0']].forEach(function(q){var x=csEl('div','',null,SL.led);csEl('small','',q[0],x);csEl('b','',q[1],x);});SL.win=0;csLed();
   CAS.msg=csEl('div','csMsg','賭ける枚数をえらんで「まわす」を押す',m);
-  var ctl=csEl('div','csCtl','',m);csChips(ctl,function(){csLed();});
+  var ctl=csEl('div','csCtl','',m);csChips(ctl,function(){csLed();if(CSM!=='n'&&CAS.mach){CAS.mach.className=cxCls();cxData();}});
   var go=SL.go=csEl('button','csGo','まわす',ctl);go.addEventListener('pointerdown',function(e){e.preventDefault();csLever();});
   var op=csEl('div','csOpt','',ctl),fb=csEl('button','csSub csFx','',op),ab=csEl('button','csSub csFx','',op);
   function fxT(){fb.textContent='演出：'+(CAS.fx?'あり':'なし');fb.classList.toggle('on',CAS.fx);ab.textContent='止め方：'+(CAS.auto?'おまかせ':'自分で');ab.classList.toggle('on',!CAS.auto);}fxT();
   fb.addEventListener('click',function(){if(CAS.busy)return;CAS.fx=!CAS.fx;try{localStorage.setItem('ic_csfx',CAS.fx?'1':'0');}catch(e){}fxT();sClick(0,CAS.fx?1400:700,0.2);csSay(CAS.fx?'演出あり：チャンス予告やリーチで、光と音が出ます':'演出なし：ランプとリールだけで勝負');});
   ab.addEventListener('click',function(){if(CAS.busy)return;CAS.auto=!CAS.auto;try{localStorage.setItem('ic_csauto',CAS.auto?'1':'0');}catch(e){}fxT();sClick(0,CAS.auto?700:1400,0.2);csSay(CAS.auto?'おまかせ：「まわす」だけで、リールは勝手に止まります':'自分で：リールの下のボタン（または「とめる」）で止めます');});
-  var pt=csEl('div','csPay','',CAS.body);CSY.slice().reverse().forEach(function(s,k){var d=csEl('span','',null,pt),t=csEl('b',s==='7'?'s7':'',s+s+s,d);d.appendChild(document.createTextNode(' ×'+CSP[5-k]));});var d2=csEl('span','',null,pt);csEl('b','','🍒🍒',d2);d2.appendChild(document.createTextNode(' ×2'));
+  if(CSM!=='n'){cxFoot();csGoTxt();cxUi();return;}
+  var pt=csEl('div','csPay','',CAS.body);CSY.slice(0,6).reverse().forEach(function(s,k){var d=csEl('span','',null,pt),t=csEl('b',s==='7'?'s7':'',s+s+s,d);d.appendChild(document.createTextNode(' ×'+CSP[5-k]));});var d2=csEl('span','',null,pt);csEl('b','','🍒🍒',d2);d2.appendChild(document.createTextNode(' ×2'));
   CAS.sd=csEl('div','csData','',CAS.body);csData();csSpec(CAS.body);
   csHelp(CAS.body,['チップで、1回に賭ける枚数をえらびます。','「まわす」を押すと、3つのリールが回ります。リールの下の丸いボタンで、好きな順番に止められます（「とめる」を3回押しても、左から順に止まります）。',
     'まん中の赤い線の上に、同じ絵が3つならんだら当たり。上の表の「×」の数だけ、賭けた枚数が何倍にもなってもどります。さくらんぼは、2つだけでも2倍です。',
@@ -8978,29 +8979,32 @@ function csCtlStop(i,p){var base=Math.ceil(p+0.2),s,sym,f=SL.flag,o=[],c=0,k;
   for(s=0;s<20;s++){sym=CSR[i][(base+s)%20];
     if(f>=0&&f<=5){if(sym===f)break;}
     else if(f===6){if(i===SL.odd?sym!==0:sym===0)break;}
+    else if(f===8){if(sym===6)break;}
     else{if(c+(sym===0?1:0)>1)continue;if(o.length===2&&o[0]===o[1]&&sym===o[0])continue;break;}}
   return base+s;}
 function csLever(){
-  if(CAS.view!=='slot'||!CAS.mach)return;if(SL.on){for(var q=0;q<3;q++)if(SL.r[q].m===1&&performance.now()>=SL.r[q].t0+250){csStop(q);return;}return;}
-  if(CAS.busy)return;var bet=CAS.chip;if(!csTake(bet))return;CAS.busy=true;SL.on=true;SL.bet=bet;SL.n=0;SL.flag=csLot();SL.odd=Math.floor(Math.random()*3);SL.tenpai=false;SL.tpS=false;SL.lit=false;SL.cnt++;
+  if(CAS.view!=='slot'||!CAS.mach)return;if(SL.on){var od=SL.navOn&&SL.n===0?[SL.nav]:[0,1,2];for(var q=0;q<od.length;q++)if(SL.r[od[q]].m===1&&performance.now()>=SL.r[od[q]].t0+250){csStop(od[q]);return;}return;}
+  if(CAS.busy)return;var bet=CAS.chip;if(!csTake(bet))return;CAS.busy=true;SL.on=true;SL.bet=bet;SL.n=0;SL.flag=CSM==='n'?csLot():cxLot(CSM,cxS(),Math.random);SL.nav=Math.floor(Math.random()*3);SL.navOn=CSM!=='n'&&SL.flag===7&&cxS().left>0;SL.pb=0;SL.tpSym=-1;SL.odd=Math.floor(Math.random()*3);SL.tenpai=false;SL.tpS=false;SL.lit=false;SL.cnt++;
   var fx=SL.fx=CAS.fx&&!reduceMotion,m=CAS.mach,f=SL.flag,i,h=m.querySelectorAll('.csCell.hot');for(i=0;i<h.length;i++)h[i].classList.remove('hot');
-  m.className='csMach';SL.lamp.className='csGogo';SL.r.forEach(function(R){R.stopd=false;});csLed(0);
+  m.className=cxCls();SL.lamp.className='csGogo';if(CSM!=='n')cxLever();SL.r.forEach(function(R){R.stopd=false;});csLed(0);
   try{burst({dur:0.07,type:'lowpass',f:500,v:0.3});tone({f:180,dur:0.09,v:0.05,type:'square'});}catch(e){}
-  if(reduceMotion){for(i=0;i<3;i++){var R0=SL.r[i],T0=csCtlStop(i,R0.p);R0.p=T0%20;R0.sym=CSR[i][R0.p];R0.stopd=true;R0.m=0;csRPos(i);}SL.n=3;csLater(csDone,150);return;}
-  var frz=fx&&f===5&&Math.random()<0.17,d0=frz?1900:0,pr=Math.random();SL.pre=f===5?(frz||pr<0.45?0:(pr<0.65?1:2)):2;
-  if(frz){m.classList.add('frz');csSay('………');try{tone({f:55,dur:1.7,v:0.08,type:'sawtooth'});}catch(e){}csLater(function(){m.classList.remove('frz');csLampOn();csSay('プレミアム！　777確定','jack');},1750);}
+  if(reduceMotion){if(SL.flag===7){SL.flag=(SL.navOn||SL.nav===0)?2:-1;SL.pb=SL.flag===2?1:2;}for(i=0;i<3;i++){var R0=SL.r[i],T0=csCtlStop(i,R0.p);R0.p=T0%20;R0.sym=CSR[i][R0.p];R0.stopd=true;R0.m=0;csRPos(i);}SL.n=3;csLater(csDone,150);return;}
+  var frz=fx&&f===5&&Math.random()<(CSM==='n'?0.17:(cxS().pk===2?1:0.3)),d0=frz?1900:0,pr=Math.random();SL.pre=f===5?(frz||pr<0.45?0:(pr<0.65?1:2)):2;
+  if(frz){m.classList.add('frz');csSay('………');try{tone({f:55,dur:1.7,v:0.08,type:'sawtooth'});}catch(e){}csLater(function(){m.classList.remove('frz');csLampOn();csSay(CSM==='n'?'プレミアム！　777確定':cxFrzTxt(),'jack');},1750);}
   else{if(SL.pre===0)csLater(csLampOn,300+Math.random()*500);
-    if(fx&&Math.random()<(f===5?0.5:(f>=2&&f<=4?0.4:(f>=0?0.1:0.03)))){void m.offsetWidth;m.classList.add('tease');csSay('チャンス！？','win');try{[660,880,1320].forEach(function(v,k){tone({f:v,dur:0.07,v:0.05,type:'square',t0:k*0.06});});}catch(e){}}
+    if(fx&&Math.random()<(CSM!=='n'?cxTease(f):(f===5?0.5:(f>=2&&f<=4?0.4:(f>=0?0.1:0.03))))){void m.offsetWidth;m.classList.add('tease');csSay('チャンス！？','win');try{[660,880,1320].forEach(function(v,k){tone({f:v,dur:0.07,v:0.05,type:'square',t0:k*0.06});});}catch(e){}}
     else csSay(CAS.auto?'…':'ボタンでリールを止める');}
+  if(SL.navOn)cxNav();
   csLater(function(){var now=performance.now();SL.r.forEach(function(R,k){R.m=1;R.v=CSV;R.t0=now+k*60;R.lt=now;});csGoTxt();cancelAnimationFrame(SL.raf);SL.raf=requestAnimationFrame(csLoop);
-    if(CAS.auto||frz){csLater(function(){csStop(0);},frz?700:900);csLater(function(){csStop(1);},frz?1400:1400);csLater(function(){if(SL.tenpai&&fx&&!frz)csLater(function(){csStop(2);},1500);else csStop(2);},frz?2300:1900);}
+    if(CAS.auto||frz){var o3=SL.navOn?[SL.nav,(SL.nav+1)%3,(SL.nav+2)%3]:[0,1,2],qk=CSM!=='n'&&cxS().left>0&&!frz?0.72:1;csLater(function(){csStop(o3[0]);},(frz?700:900)*qk);csLater(function(){csStop(o3[1]);},1400*qk);csLater(function(){if(SL.tenpai&&fx&&!frz&&cxReach())csLater(function(){csStop(o3[2]);},1500);else csStop(o3[2]);},(frz?2300:1900)*qk);}
   },d0);
   csGoTxt();
 }
 function csStop(i){var R=SL.r[i],now=performance.now();if(!SL.on||!R||R.m!==1||now<R.t0+250)return;
+  if(SL.flag===7){SL.flag=i===SL.nav?2:-1;SL.pb=SL.flag===2?1:2;}if(SL.n===0)cxNavOff();
   var T=csCtlStop(i,R.p),dist=T-R.p;R.m=2;R.from=R.p;R.to=T;R.cru=dist>3?dist-3:0;R.dd=Math.max(0.09,2*(dist-R.cru)/R.v);R.s0=now;R.sym=CSR[i][T%20];R.stopd=true;SL.n++;
   try{sClick(0,900,0.25);if(navigator.vibrate)navigator.vibrate(12);}catch(e){}if(SL.stops[i])SL.stops[i].classList.remove('on');
-  var o=[];SL.r.forEach(function(X){if(X.stopd)o.push(X.sym);});if(o.length===2&&o[0]===o[1])SL.tenpai=true;}
+  var o=[];SL.r.forEach(function(X){if(X.stopd)o.push(X.sym);});if(o.length===2&&o[0]===o[1]){SL.tenpai=true;SL.tpSym=o[0];}}
 function csLoop(){var now=performance.now(),any=false;
   SL.r.forEach(function(R,i){
     if(R.m===1){var dt=Math.min(0.05,(now-R.lt)/1000);R.lt=now;if(now>=R.t0)R.p+=R.v*dt;if(R.p>=4000)R.p-=4000;any=true;}
@@ -9014,15 +9018,16 @@ function csLanded(i){
   try{burst({dur:0.07,type:'lowpass',f:320,v:0.3});}catch(e){}
   var st=0,ld=0;SL.r.forEach(function(R){if(R.stopd)st++;if(R.stopd&&R.m===0)ld++;});
   if(SL.pre===1&&ld>=1)csLampOn();
-  if(SL.tenpai&&!SL.tpS&&ld===2&&st===2){SL.tpS=true;
+  if(SL.tenpai&&!SL.tpS&&ld===2&&st===2&&cxReach()){SL.tpS=true;
     if(SL.fx){var m=CAS.mach;m.classList.add('reach');SL.r.forEach(function(R,k){if(R.stopd)csHot(k);else R.v=9;});csSay('リーチ！　あと1つ…','win');
       var c0=SL.cnt;for(var k=0;k<40;k++)(function(k){csLater(function(){if(SL.cnt!==c0||!SL.on||SL.n>=3)return;try{tone({f:392*Math.pow(1.06,k%16),dur:0.12,v:0.045,type:'sawtooth'});}catch(e){}},k*210);})(k);}}
   if(ld===3&&SL.on)csLater(csDone,SL.flag===5&&!SL.lit?420:140);}
 function csCount(a,b){SL.cnt2=(SL.cnt2||0)+1;var c0=SL.cnt2,n=Math.max(1,Math.min(22,Math.round((b-a)/Math.max(1,SL.bet)*2))),k;if(reduceMotion||!CAS.coin){csHud();return;}
   CAS.coin.textContent=a.toLocaleString()+' 枚';for(k=1;k<=n;k++)(function(k){setTimeout(function(){if(SL.cnt2!==c0||!CAS.coin)return;if(csN()!==b){csHud();SL.cnt2++;return;}CAS.coin.textContent=Math.round(a+(b-a)*k/n).toLocaleString()+' 枚';try{sClick(0,2400,0.07);}catch(e){}},k*55);})(k);}
 function csDone(){
-  if(!SL.on)return;SL.on=false;var f=SL.flag,bet=SL.bet,mul=f<0?0:(f===6?2:CSP[f]),win=bet*mul,fx=SL.fx,m=CAS.mach,i;
-  if(m)m.classList.remove('reach','tease');CAS.cur=SL.r.map(function(R){return ((Math.round(R.p)%20)+20)%20;});
+  if(!SL.on)return;SL.on=false;var f=SL.flag,bet=SL.bet,XS=CSM==='n'?null:cxS(),mul=XS?cxMul(CSM,XS,f):(f<0?0:(f===6?2:CSP[f])),win=bet*mul,fx=SL.fx,m=CAS.mach,i;
+  if(m)m.classList.remove('reach','tease');CAS.cur=CAS.curs[CSM]=SL.r.map(function(R){return ((Math.round(R.p)%20)+20)%20;});
+  if(XS){cxDone(XS,f,bet,mul,win);return;}
   try{var S=csSt();S.sp++;S.tot++;S.diff+=win-bet;if(f>=0)S.h[f]++;if(f===5){S.bh.unshift(S.sp);if(S.bh.length>8)S.bh.length=8;if(S.sp>S.mx)S.mx=S.sp;S.sp=0;}
     if(S.tot%S.gs===0){S.gr.push(S.diff);if(S.gr.length>240){S.gr=S.gr.filter(function(v,k){return k%2===0;});S.gs*=2;}}localStorage.setItem('ic_slst',JSON.stringify(S));}catch(e){}
   if(f===5)csLampOn();
@@ -9240,6 +9245,230 @@ function casTick(use){
         var cls=function(){if(pp.parentNode)pp.parentNode.removeChild(pp);};ok.addEventListener('click',cls);pp.addEventListener('click',function(e){if(e.target===pp)cls();});
       }}}catch(e){}
 })();
+
+/* ---------- the AT machine and the ART machine: the rules only (no drawing here, so the numbers can be checked by a simulation).
+   Both use the reel engine of the normal slot. A "push-order bell" (flag 7) only lines up when the right reel is stopped first:
+   one chance in three in normal play, every time while the machine shows the order (AT / ART).
+   AT  = Guardian Time: sets of 30 games, each set may continue (a hidden rate of 50 / 66 / 80%), rare symbols give a spare set.
+   ART = Island Rush (50 games) and Kiwami Island Rush (100 games, bells pay more): replays come much more often, rare symbols add games.
+   The ART machine always starts a rush by game 999 (the ceiling). ---------- */
+var CXP={at:{di:0.001,st:0.005,le:0.016,ch:0.05,bell:0.33,rep:0.15,repR:0.15},art:{di:0.001,st:0.005,le:0.016,ch:0.05,bell:0.30,rep:0.12,repR:0.34}};
+var CXPAY=[0,5,3,10,20,20],CXDIR={at:[20000,6000,3000,1500,850,480],art:[20000,7000,3500,1800,1000,600]},CXTRG={6:0.008,1:0.04,3:0.2,4:1},CXUP={10:20,20:30,30:50,50:80},CXCEIL=999,CXSET=30;
+function cxNew(){return {g:0,left:0,kind:0,got:0,len:0,pend:-1,pk:0,round:0,stock:0,rate:0,add:0,n:0,nk:0,best:0,tot:0,diff:0,gr:[0],gs:1,hist:[]};}
+function cxLot(m,X,rnd){
+  if(!X.left&&X.pend===0)return 5;
+  var P=CXP[m],r=rnd(),inR=X.left>0;
+  if(inR){if(r<0.001)return 5;r-=0.001;}
+  if(r<P.di)return 4;r-=P.di;if(r<P.st)return 3;r-=P.st;if(r<P.le)return 1;r-=P.le;if(r<P.ch)return 6;r-=P.ch;if(r<P.bell)return 7;r-=P.bell;
+  if(r<(inR?P.repR:P.rep))return 8;return -1;}
+function cxMul(m,X,f){if(f<0||f===7)return 0;if(f===8)return 1;if(f===6)return 2;if(f===2)return X.kind===2?4:3;return CXPAY[f];}
+function cxAfter(m,X,f,net,set,rnd){
+  var ev=[],a=0,s=0,r;X.tot++;X.diff+=net;
+  if(X.left>0){
+    X.left--;X.len++;X.got+=net;
+    if(m==='art'){
+      if(f===6){if(rnd()<0.1)a=10;}else if(f===1){if(rnd()<0.33)a=rnd()<0.7?10:20;}else if(f===3){r=rnd();a=r<0.5?20:(r<0.85?30:50);}else if(f===4)a=50;else if(f===5)a=30;
+      if(X.kind===2&&a)a=CXUP[a]||a;
+      if(X.kind===1&&f===5){X.kind=2;ev.push(['up']);}
+      if(a){X.left+=a;X.add+=a;ev.push(['add',a]);}
+    }else{
+      if(f===1){if(rnd()<0.1)s=1;}else if(f===3)s=1;else if(f===4||f===5)s=2;
+      if(s){X.stock+=s;ev.push(['stock',s]);}
+      if(X.left===0){var c=false;if(X.stock>0){X.stock--;c=true;}else c=rnd()<X.rate;
+        if(c){X.round++;X.left=CXSET;ev.push(['cont',X.round]);}}
+    }
+    if(X.left===0){ev.push(['end',X.len,X.got,X.kind,X.round,X.rate]);X.n++;if(X.kind===2)X.nk++;if(X.got>X.best)X.best=X.got;
+      X.hist.unshift([X.kind,X.len,X.got]);if(X.hist.length>6)X.hist.length=6;X.kind=0;X.g=0;X.stock=0;X.round=0;}
+  }else if(f===5){
+    X.kind=X.pk||1;X.pend=-1;X.pk=0;X.got=net;X.len=0;X.add=0;X.round=1;X.stock=0;
+    if(m==='at'){X.kind=1;X.left=CXSET;r=rnd();X.rate=r<0.7?0.5:(r<0.95?0.66:0.8);}else X.left=X.kind===2?100:50;
+    ev.push(['start',X.kind,X.g]);
+  }else{
+    X.g++;
+    if(X.pend>0)X.pend--;
+    else if(X.pend<0){
+      var p=1/CXDIR[m][set-1]+(CXTRG[f]||0);
+      if(rnd()<p){X.pend=1+Math.floor(rnd()*6);X.pk=(m==='art'&&rnd()<(f===4?0.33:0.06))?2:1;ev.push(['pre',f]);}
+      else if(m==='art'&&X.g>=CXCEIL-1){X.pend=0;X.pk=rnd()<0.2?2:1;ev.push(['ceil']);}
+    }
+    if(m==='art'&&X.pend>0&&X.g+X.pend>CXCEIL-1)X.pend=Math.max(0,CXCEIL-1-X.g);
+  }
+  if(X.tot%X.gs===0){X.gr.push(X.diff);if(X.gr.length>240){X.gr=X.gr.filter(function(v,k){return k%2===0;});X.gs*=2;}}
+  return ev;}
+
+/* ---------- the AT machine and the ART machine: what the player sees and hears. The rules are in casx.js. Each chip size is its own machine
+   (its own game count, ceiling and rush), so a rush earned with small bets cannot be cashed in with big ones. ---------- */
+var CX={cv:null,raf:0,lt:0,storm:0,pop:null,rf:0,font:''};
+var CXM={n:{t:'LUCKY SEVEN',tag:'ノーマル',d:'リールを自分で止める本格派。BONUSランプが光れば777'},
+  at:{t:'LAST GUARDIAN',tag:'AT',d:'ナビどおりに止めてベルをそろえる「ガーディアンタイム」。30ゲームごとに継続をかけた勝負'},
+  art:{t:'ISLAND RUSH',tag:'ART',d:'「アイランドラッシュ」と「極アイランドラッシュ」の2種類。ゲーム数の上乗せあり。天井999'}};
+var CXSPEC={at:[[333,94],[317,94],[300,95],[270,97],[241,99],[201,103]],art:[[315,96],[305,96],[295,97],[277,98],[247,100],[215,103]]};
+(function(){try{var m=localStorage.getItem('ic_csm');if(m==='at'||m==='art')CSM=m;var o=JSON.parse(localStorage.getItem('ic_slx')||'{}'),k,d,j;
+  for(k in o)if(/^(at|art)_(10|50|100|500)$/.test(k)&&o[k]&&typeof o[k]==='object'){d=cxNew();for(j in d)if(typeof o[k][j]===typeof d[j]&&Array.isArray(o[k][j])===Array.isArray(d[j]))d[j]=o[k][j];if(!d.gr.length)d.gr=[0];CAS.xs[k]=d;}}catch(e){}})();
+function cxSt(m,chip){var k=m+'_'+chip;if(!CAS.xs[k])CAS.xs[k]=cxNew();return CAS.xs[k];}
+function cxS(){return cxSt(CSM,CAS.chip);}
+function cxSave(){try{localStorage.setItem('ic_slx',JSON.stringify(CAS.xs));}catch(e){}}
+function cxCls(){if(CSM==='n')return 'csMach';var X=cxS();return 'csMach m'+CSM+(X.left>0?' rush'+(X.kind===2?' kiw':''):'');}
+function cxName(k){return CSM==='at'?'ガーディアンタイム':(k===2?'極アイランドラッシュ':'アイランドラッシュ');}
+function cxLogo(k){return CSM==='at'?'GUARDIAN TIME':(k===2?'極 ISLAND RUSH':'ISLAND RUSH');}
+function cxStat(m){if(m==='n'){var S=csSt();return '今日 '+S.tot.toLocaleString()+' 回転';}var X=cxSt(m,CAS.chip);
+  if(X.left>0)return (m==='at'?'ガーディアンタイム中':(X.kind===2?'極アイランドラッシュ中':'アイランドラッシュ中'))+'！　のこり '+X.left+'G';
+  return X.g+' 回転'+(m==='art'?'（天井まで あと '+Math.max(0,CXCEIL-X.g)+'）':'');}
+function cxPick(m){if(CAS.busy)return;CSM=m;try{localStorage.setItem('ic_csm',m);}catch(e){}csShow('slot');}
+function cxHall(){
+  csEl('div','csSec','スロット',CAS.body);var w=csEl('div','csHall','',CAS.body);
+  ['n','at','art'].forEach(function(k){var q=CXM[k],b=csEl('button','csCard k'+k,'',w),c=document.createElement('canvas');c.width=360;c.height=240;b.appendChild(c);csArt(c,'slot');
+    var tx=csEl('div','csCT','',b);csEl('em','',q.tag,tx);csEl('strong','',q.t,tx);csEl('small','',q.d,tx);csEl('u','',cxStat(k),tx);
+    b.addEventListener('click',function(){sClick(0,900,0.2);cxPick(k);});});
+  csEl('div','csSec','テーブルゲーム',CAS.body);w=csEl('div','csHall','',CAS.body);
+  [['rou','ルーレット','玉がどこに止まるかを当てる。赤か黒かなら2倍'],['bj','ブラックジャック','カードの合計を21に近づける。相手より近ければ勝ち']].forEach(function(q){
+    var b=csEl('button','csCard k'+q[0],'',w),c=document.createElement('canvas');c.width=360;c.height=240;b.appendChild(c);csArt(c,q[0]);var tx=csEl('div','csCT','',b);csEl('strong','',q[1],tx);csEl('small','',q[2],tx);
+    b.addEventListener('click',function(){sClick(0,900,0.2);csShow(q[0]);});});
+}
+function cxTabs(par){var w=csEl('div','csTabs','',par);['n','at','art'].forEach(function(k){var b=csEl('button','csTab k'+k+(CSM===k?' on':''),'',w);csEl('b','',CXM[k].tag,b);csEl('small','',CXM[k].t,b);
+  b.addEventListener('click',function(){if(CAS.busy||CSM===k)return;sClick(0,1100,0.18);cxPick(k);});});}
+/* the little screen on top of the machine: the island at night with its lighthouse; the sun comes up for a rush */
+function cxLcdMake(m){var c=document.createElement('canvas');c.width=440;c.height=124;c.className='cxLcd';m.appendChild(c);CX.cv=c;CX.pop=null;CX.lt=0;
+  if(reduceMotion)cxLcd(0);else{cancelAnimationFrame(CX.raf);CX.raf=requestAnimationFrame(cxLoop);}}
+function cxStop(){cancelAnimationFrame(CX.raf);CX.raf=0;CX.cv=null;}
+function cxLoop(now){if(!CX.cv||!CX.cv.parentNode||!CAS.el||CAS.el.classList.contains('off')){CX.raf=0;return;}if(now-CX.lt>40){CX.lt=now;cxLcd(now);}CX.raf=requestAnimationFrame(cxLoop);}
+function cxUi(){if(!CX.raf)cxLcd(performance.now());}
+function cxPop(t){CX.pop={t0:performance.now(),txt:t};}
+function cxTxt(g,t,x,y,size,fill,stroke,al){g.font='900 '+size+'px '+CX.font;g.textAlign=al||'center';g.textBaseline='middle';g.lineJoin='round';if(stroke){g.lineWidth=Math.max(3,size*0.2);g.strokeStyle=stroke;g.strokeText(t,x,y);}g.fillStyle=fill;g.fillText(t,x,y);}
+function cxLcd(now){
+  var cv=CX.cv;if(!cv||!cv.parentNode)return;var g=cv.getContext('2d'),W=cv.width,H=cv.height,X=cxS(),t=reduceMotion?0.6:(now||0)/1000,inR=X.left>0,k=inR?X.kind:0,at=CSM==='at',i,gr,hz=H*0.68;
+  if(!CX.font){try{CX.font=getComputedStyle(document.body).fontFamily||'sans-serif';}catch(e){CX.font='sans-serif';}}
+  var storm=!inR&&CX.storm>0;
+  var sk=k===2?['#0c0218','#4a0a6a','#ff3d9a']:(k===1?(at?['#020c2a','#0c3a9a','#5ad0ff']:['#ff5a1a','#ffa000','#ffe27a']):(storm?['#07040c','#2a0a1c','#8a1c2a']:(at?['#050a1c','#0c1c44','#3a5a9a']:['#0a1230','#3a2a5a','#e08a4a'])));
+  gr=g.createLinearGradient(0,0,0,hz);gr.addColorStop(0,sk[0]);gr.addColorStop(0.6,sk[1]);gr.addColorStop(1,sk[2]);g.fillStyle=gr;g.fillRect(0,0,W,hz);
+  if(!inR){g.fillStyle='#fff';for(i=0;i<26;i++){g.globalAlpha=0.25+0.3*(1+Math.sin(t*2+i*1.7));g.fillRect((i*97.3)%W,(i*53.7)%(hz*0.7),1.6,1.6);}g.globalAlpha=1;}
+  else{g.save();g.translate(W/2,hz);var st=Math.PI/14,ro=(t*0.3)%st;for(i=-1;i<14;i++){var a=-Math.PI+i*st+ro;g.fillStyle=k===2?'hsla('+Math.round((i*26+t*90)%360)+',100%,62%,.36)':(at?'rgba(140,220,255,.2)':'rgba(255,255,255,.28)');g.beginPath();g.moveTo(0,0);g.arc(0,0,W,a,a+st/2);g.closePath();g.fill();}g.restore();
+    gr=g.createRadialGradient(W/2,hz,0,W/2,hz,H*0.5);gr.addColorStop(0,'#fff');gr.addColorStop(0.35,k===2?'#ffb0e0':(at?'#9fe0ff':'#ffe27a'));gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(W/2,hz,H*0.5,Math.PI,0);g.fill();}
+  if(storm&&!reduceMotion&&Math.sin(t*7.3)>0.9){g.fillStyle='rgba(255,255,255,.45)';g.fillRect(0,0,W,hz);}
+  var sea=k===2?['#7a2fd0','#12041e']:(k===1?(at?['#1c6fd8','#04143a']:['#12b0c8','#0a4a7a']):(storm?['#2a0a1c','#07040c']:['#1c3a6a','#050a1c']));
+  gr=g.createLinearGradient(0,hz,0,H);gr.addColorStop(0,sea[0]);gr.addColorStop(1,sea[1]);g.fillStyle=gr;g.fillRect(0,hz,W,H-hz);
+  g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1.2;for(i=0;i<4;i++){var wy=hz+6+i*9,off=(((t*(inR?46:14)*(i%2?1:-1)+i*37)%60)+60)%60;g.beginPath();for(var wx=-60+off;wx<W;wx+=60){g.moveTo(wx,wy);g.quadraticCurveTo(wx+10,wy-2.4,wx+22,wy);}g.stroke();}
+  var ix=W*0.15,dark=(k===1&&!at)?'#3a1c0a':'#05070c';g.fillStyle=dark;g.beginPath();g.moveTo(ix-60,hz+1);g.quadraticCurveTo(ix-22,hz-24,ix+12,hz-18);g.quadraticCurveTo(ix+50,hz-12,ix+78,hz+1);g.closePath();g.fill();
+  [[14,24,10],[26,33,9],[37,20,11],[50,14,9]].forEach(function(b,n){g.fillStyle=dark;g.fillRect(ix+b[0],hz-b[1]-8,b[2],b[1]);g.fillStyle='rgba(255,220,120,.9)';for(var y2=hz-b[1]-5;y2<hz-11;y2+=6)if((n+Math.round(y2))%3){g.fillRect(ix+b[0]+2,y2,2,2.4);g.fillRect(ix+b[0]+b[2]-4,y2,2,2.4);}});
+  var lx=ix-24,ly=hz-18,len=W*0.7*Math.cos(reduceMotion?0.6:t*(inR?2.4:0.7));
+  gr=g.createLinearGradient(lx,0,lx+len,0);gr.addColorStop(0,'rgba(255,240,170,.8)');gr.addColorStop(1,'rgba(255,240,170,0)');g.fillStyle=gr;g.beginPath();g.moveTo(lx,ly-31);g.lineTo(lx+len,ly-31-Math.abs(len)*0.13);g.lineTo(lx+len,ly-31+Math.abs(len)*0.13);g.closePath();g.fill();
+  g.fillStyle=dark;g.beginPath();g.moveTo(lx-5,ly);g.lineTo(lx+5,ly);g.lineTo(lx+3.4,ly-28);g.lineTo(lx-3.4,ly-28);g.closePath();g.fill();g.fillStyle='#ffe9a8';g.fillRect(lx-3.4,ly-34,6.8,6);g.fillStyle=dark;g.beginPath();g.moveTo(lx-5.5,ly-34);g.lineTo(lx,ly-41);g.lineTo(lx+5.5,ly-34);g.closePath();g.fill();
+  var nav=SL.navOn&&SL.on&&SL.n===0;
+  if(!inR){
+    cxTxt(g,CXM[CSM].t,W-12,17,15,'#fff3b0','rgba(0,0,0,.7)','right');cxTxt(g,X.g+' G',W-12,54,38,'#fff','rgba(0,0,0,.75)','right');
+    cxTxt(g,storm?'あやしい気配…':(at?'ガーディアンタイムをねらえ':'天井まで あと '+Math.max(0,CXCEIL-X.g)+' G'),W-12,92,14,storm?'#ff9aa8':'#ffe9a8','rgba(0,0,0,.75)','right');
+  }else{
+    cxTxt(g,cxLogo(k),W*0.58,24,k===2?31:28,k===2?'hsl('+Math.round((t*140)%360)+',100%,78%)':'#fff','rgba(0,0,0,.8)');
+    cxTxt(g,'のこり '+X.left+'G',W*0.53,66,30,'#fff','rgba(0,0,0,.85)');cxTxt(g,(X.got>=0?'+':'')+X.got.toLocaleString()+' 枚',W-12,68,19,'#ffe27a','rgba(0,0,0,.85)','right');
+    if(nav){if(reduceMotion||Math.sin(t*16)>-0.3)cxTxt(g,'▼ '+['左','中','右'][SL.nav]+' を先に止めろ！',W*0.58,104,18,'#fff36a','rgba(0,0,0,.9)');}
+    else if(at)cxTxt(g,'ROUND '+X.round+(X.stock?'　STOCK '+'★★★★★'.slice(0,Math.min(5,X.stock)):''),W*0.58,104,15,'#cfeeff','rgba(0,0,0,.85)');
+    else if(X.add)cxTxt(g,'上乗せ 合計 +'+X.add+'G',W*0.58,104,15,'#fff3b0','rgba(0,0,0,.85)');
+  }
+  var P=CX.pop;if(P){var u=((now||performance.now())-P.t0)/1500;if(u>=1||u<0)CX.pop=null;else{g.fillStyle='rgba(0,0,0,'+(0.8*(1-u*u*u)).toFixed(2)+')';g.fillRect(0,0,W,H);var sc=reduceMotion?1:Math.min(1,u*7)*(1+0.12*Math.sin(u*30)*(1-u));cxTxt(g,P.txt,W/2,H/2,Math.round(50*sc)+6,'#fff36a','#7a0c1c');}}
+}
+/* each game */
+function cxRiff(k){try{var R=[262,196,220,175][CX.rf%4],u=k===2?2:1;CX.rf++;tone({f:R/2,dur:0.22,v:0.045,type:'sawtooth'});[1,1.5,2,1.5].forEach(function(x,i){tone({f:R*x*u,dur:0.08,v:0.03,type:'square',t0:i*0.085});});}catch(e){}}
+function cxLever(){var X=cxS();if(X.left>0){cxRiff(X.kind);if(SL.lamp)SL.lamp.classList.add('on');}else if(CX.storm>0)CX.storm--;if(!CX.raf&&!reduceMotion&&CX.cv)CX.raf=requestAnimationFrame(cxLoop);}
+function cxTease(f){var X=cxS();if(X.left>0)return f===5?0.8:((f===3||f===4)?0.5:0);return f===5?0.7:(X.pend>0?0.3:((f===3||f===4)?0.6:(f===1?0.25:(f===6?0.08:0.01))));}
+function cxFrzTxt(){var X=cxS();return X.left>0?'7がそろう！！':(cxName(X.pk)+'　確定！！');}
+function cxReach(){return CSM==='n'||(SL.tpSym>=3&&SL.tpSym<=5);}
+function cxNav(){if(SL.stops[SL.nav])SL.stops[SL.nav].classList.add('nav');csSay('ナビ：'+['左','中','右'][SL.nav]+' を先に止めろ！','win');try{tone({f:1760,dur:0.05,v:0.05,type:'square'});tone({f:2349,dur:0.08,v:0.05,type:'square',t0:0.07});}catch(e){}}
+function cxNavOff(){SL.stops.forEach(function(b){b.classList.remove('nav');});}
+function cxDone(X,f,bet,mul,win){
+  var m=CAS.mach,fx=SL.fx,inR=X.left>0,k0=X.kind,i,old=csN(),msg,cls='',nm=cxName(k0);
+  var ev=cxAfter(CSM,X,f,win-bet,csSt().set,Math.random);cxSave();
+  if(f===5)csLampOn();
+  if(mul){
+    msg=(f===5?'777！':(f===2?'ベル！':(f===8?'リプレイ（賭けた分がもどる）':(f===6?'チェリー！':(f===1?'レモン！':(f===3?'スター！！':'ダイヤ！！！'))))))+(f===8?'':' ×'+mul+'　+'+win.toLocaleString()+' 枚');cls=f===8?'':(mul>=10?'jack':'win');
+    if(f===8){coins+=win;saveMeta();csHud();try{tone({f:988,dur:0.07,v:0.04,type:'triangle'});tone({f:1319,dur:0.1,v:0.04,type:'triangle',t0:0.07});}catch(e){}}
+    else{csWin(win,mul>=10);csCount(old,csN());}
+    if(f===6){for(i=0;i<3;i++)if(SL.r[i].sym===0)csHot(i);}else{csHot(0);csHot(1);csHot(2);}
+    if(fx&&m&&f!==8)m.classList.add('won');
+  }else{msg=inR?(SL.pb===2?'ナビとちがう順番…　ベルをのがした':'…'):'はずれ…　もう1回？';csWin(0);}
+  if(m)m.classList.remove('reach','tease');
+  ev.forEach(function(e){var a=e[0];
+    if(a==='pre'){if(Math.random()<0.65)CX.storm=X.pend+1;}
+    else if(a==='ceil'){CX.storm=1;msg='天井 '+CXCEIL+' 到達！　次のゲームで…';cls='win';}
+    else if(a==='start'){CX.storm=0;CX.rf=0;nm=cxName(X.kind);csBig(cxLogo(X.kind),nm+' スタート！　'+X.left+'G','sm '+(CSM==='at'?'bat':(X.kind===2?'kiw':'rush')),2300);msg='スタート！　'+X.left+'G';cls='jack';if(m)m.className=cxCls()+' won';
+      try{[523,659,784,1047,1319,1568,2093].forEach(function(v,q){tone({f:v,dur:q===6?0.7:0.09,v:0.055,type:'square',t0:0.5+q*0.09,rv:0.4});});}catch(e2){}}
+    else if(a==='add'){cxPop('+'+e[1]+'G');msg='上乗せ　+'+e[1]+'G！';cls='jack';try{[1047,1319,1568,2093].forEach(function(v,q){tone({f:v,dur:q===3?0.3:0.07,v:0.05,type:'triangle',t0:q*0.07,rv:0.3});});}catch(e2){}}
+    else if(a==='up'){csBig('極 ISLAND RUSH','極アイランドラッシュに昇格！！','sm kiw',2800);msg='極に昇格！！';cls='jack';if(m)m.className=cxCls()+' won';}
+    else if(a==='stock'){cxPop('STOCK +'+e[1]);msg='ストック +'+e[1]+'！　次も継続';cls='jack';try{[1319,1760,2349].forEach(function(v,q){tone({f:v,dur:0.09,v:0.05,type:'triangle',t0:q*0.08});});}catch(e2){}}
+    else if(a==='cont'){csBig('継続！','ROUND '+e[1]+'　+'+CXSET+'G','sm bat',1900);msg='防衛成功！　ROUND '+e[1]+' へ';cls='jack';try{[784,988,1175,1568].forEach(function(v,q){tone({f:v,dur:q===3?0.35:0.08,v:0.05,type:'square',t0:q*0.08,rv:0.3});});}catch(e2){}}
+    else if(a==='end'){csBig(cxLogo(e[3]),'終了　'+e[1]+'G　'+(e[2]>=0?'+':'')+e[2].toLocaleString()+' 枚','sm end',3200);msg='終了　'+e[1]+'G　'+(e[2]>=0?'+':'')+e[2].toLocaleString()+' 枚'+(CSM==='at'?'（継続率は '+Math.round(e[5]*100)+'% でした）':'');cls='win';if(m)m.className=cxCls();
+      try{[784,659,523,392].forEach(function(v,q){tone({f:v,dur:q===3?0.5:0.14,v:0.05,type:'triangle',t0:q*0.15,rv:0.4});});}catch(e2){}}
+  });
+  if(!inR&&!ev.length&&X.pend<0&&(f===1||f===6)&&Math.random()<0.15)CX.storm=2+Math.floor(Math.random()*3);
+  csSay(msg,cls);CAS.busy=false;csGoTxt();cxData();csLed(win);
+}
+/* under the machine: what pays, this machine's record, the fine print, how to play */
+function cxData(){var e=CAS.sd;if(!e||!e.parentNode)return;var X=cxS(),art=CSM==='art',S=csSt();e.textContent='';
+  var hd=csEl('div','csDH','',e);csEl('b','','この台のデータ',hd);csEl('small','',CAS.chip+'枚がけの台（チップごとに別の台）',hd);
+  var top=csEl('div','csDT','',e);function T(l,v,sub,cls){var x=csEl('div',cls||'',null,top);csEl('small','',l,x);csEl('strong','',v,x);csEl('small','',sub,x);}
+  T('回転数',X.g.toLocaleString(),art?'天井まで あと '+Math.max(0,CXCEIL-X.g):(CSM==='at'?'AT':'ラッシュ')+'が終わると0にもどる');T('回した合計',X.tot.toLocaleString(),'回');
+  T('差枚',(X.diff>0?'+':'')+X.diff.toLocaleString(),'当たった枚数 − 賭けた枚数',X.diff>0?'pl':(X.diff<0?'mi':''));
+  T(art?'ラッシュの回数':'ATの回数',String(X.n),art?'うち 極 '+X.nk+'回':'回','b7');T('1回の最高',(X.best>0?'+':'')+X.best.toLocaleString(),'枚');T('初当たり',X.n?'1/'+Math.round(X.tot/X.n):'—','回した合計 ÷ 回数');
+  csEl('small','csGL','差枚のグラフ（スランプグラフ）',e);var cv=document.createElement('canvas');cv.width=560;cv.height=150;cv.className='csGr';e.appendChild(cv);csGraph(cv,X.gr);
+  if(X.hist.length){var bh=csEl('div','csBH','',e);csEl('small','','これまでの結果（左が新しい）',bh);X.hist.forEach(function(h){csEl('span','',(art?(h[0]===2?'極 ':'')+'':'')+h[1]+'G '+(h[2]>=0?'+':'')+h[2].toLocaleString(),bh);});}
+  if(S.pv){var q=String(S.pv.day).split('-');csEl('small','csPv','前回（'+q[1]+'/'+q[2]+'）の設定は「'+S.pv.set+'」でした。設定はどのスロットも同じで、毎日0時に変わります。',e);}
+  else csEl('small','csPv','今日の設定（1〜6）は、あしたここに出ます。設定はどのスロットも同じです。',e);}
+function cxFoot(){
+  var art=CSM==='art',pt=csEl('div','csPay','',CAS.body);
+  [['777','s7',CXPAY[5]],['💎💎💎','',CXPAY[4]],['⭐⭐⭐','',CXPAY[3]],['🍋🍋🍋','',CXPAY[1]],['🔔🔔🔔','',art?'3（極は×4）':3],['🍒🍒','',2]].forEach(function(q){var d=csEl('span','',null,pt);csEl('b',q[1],q[0],d);d.appendChild(document.createTextNode(' ×'+q[2]));});
+  var d2=csEl('span','',null,pt);csEl('b','srp','REP REP REP',d2);d2.appendChild(document.createTextNode(' ×1（賭けた分がもどる）'));
+  CAS.sd=csEl('div','csData','',CAS.body);cxData();
+  var d=csEl('details','csSpec','',CAS.body),i,k;csEl('summary','','この台のスペックと、リールの絵のならび',d);
+  var t=csEl('div','csSpT','',d);csEl('b','','設定',t);csEl('b','',art?'ラッシュに入る確率':'ATに入る確率',t);csEl('b','','もどる割合',t);
+  for(i=0;i<6;i++){csEl('span','',String(i+1),t);csEl('span','','約 1/'+CXSPEC[CSM][i][0],t);csEl('span','','約 '+CXSPEC[CSM][i][1]+'%',t);}
+  csEl('small','','数字は、何百万回も回したときのめやすです。設定は毎日0時に変わります。',d);
+  csEl('small','','1回ごとの確率：🔔ベルのチャンス 約1/3（そろうのはそのうち3回に1回。ナビが出ているときは毎回）　🍒🍒 1/20　🍋🍋🍋 1/63　⭐⭐⭐ 1/200　💎💎💎 1/1000　リプレイ 約1/'+(art?'8（ラッシュ中は約1/3）':'7'),d);
+  csEl('small','',art?'ラッシュに入るきっかけ：💎はかならず、⭐は5回に1回、🍋・🍒はたまに。何もそろわなくても入ることがあります。999回転までにかならず入ります（天井）。':'ATに入るきっかけ：💎はかならず、⭐は5回に1回、🍋・🍒はたまに。何もそろわなくても入ることがあります。',d);
+  csEl('small','','リールの絵のならび（左・中・右。上から下へ流れます）',d);
+  var sv=csEl('div','csSV','',d);for(i=0;i<3;i++){var col=csEl('div','',null,sv);for(k=19;k>=0;k--)csEl('span',CSR[i][k]===5?'s7':(CSR[i][k]===6?'srp':''),CSY[CSR[i][k]],col);}
+  var H=['チップで、1回に賭ける枚数をえらびます。この台は、チップごとに別の台になっています（回転数やラッシュは、えらんだチップの台のものです）。',
+    '「まわす」でリールが回ります。リールの下の丸いボタンで、好きな順番に止められます。',
+    'まん中の赤い線に同じ絵が3つならぶと当たり。🔔ベルは「押し順ベル」で、3つのうち正しいリールを最初に止めたときだけそろいます。ふだんは正解がわからないので、そろうのは3回に1回くらいです。',
+    '「REP」が3つならぶとリプレイ。賭けた枚数がそのままもどります。'];
+  if(art)H.push('「アイランドラッシュ」に入ると、どのリールを最初に止めればいいかを台が教えてくれます（ナビ）。光っている「1」のボタンを最初に押すと、ベルがかならずそろいます。リプレイもふえるので、コインがどんどん増えます。',
+    'アイランドラッシュは50ゲーム。ラッシュ中に🍒・🍋・⭐・💎がそろうと、ゲーム数が上乗せされます（+10〜+50G）。',
+    '「極アイランドラッシュ」は上のランク。100ゲームから始まり、ベルが×4になり、上乗せも大きくなります。アイランドラッシュ中に777がそろうと、極に昇格します。',
+    '天井：ラッシュに入らないまま999回転までいくと、かならずラッシュに入ります。回転数と「天井まであと何回」は、台の上の画面に出ています。');
+  else H.push('「ガーディアンタイム（AT）」に入ると、どのリールを最初に止めればいいかを台が教えてくれます（ナビ）。光っている「1」のボタンを最初に押すと、ベルがかならずそろい、コインが増えます。',
+    'ガーディアンタイムは1セット30ゲーム。セットが終わるたびに「継続」の抽選があり、当たればもう1セット続きます。続きやすさ（50%・66%・80%）は入ったときに決まり、終わったときに教えてくれます。',
+    'AT中に⭐・💎・777がそろうと「ストック」がたまります。ストックがあれば、次のセットはかならず続きます。');
+  H.push('ラッシュ／ATに入るときは、777がそろって始まります。その前に、台の上の画面があやしくなることがあります。',
+    '「止め方」を「おまかせ」にすると、ナビどおりに自動で止まります。',
+    'パソコンでは、スペースキーで「まわす／とめる」、← ↓ → キーで左・中・右のリールを止められます。');
+  csHelp(CAS.body,H);
+}
+(function(){var st=document.createElement('style');st.textContent=[
+  '#csBody>*{flex-shrink:0}',
+  '.csHead b i{font-style:normal;display:inline-block;animation:csNeon 3.4s infinite}','@keyframes csNeon{0%,7%,11%,100%{opacity:1}9%{opacity:.35}}',
+  '.csSec{width:100%;max-width:900px;display:flex;align-items:center;gap:12px;font:900 13px var(--body);letter-spacing:.24em;color:#f6c945;text-shadow:0 1px 4px #000}','.csSec:before,.csSec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(246,201,69,0),rgba(246,201,69,.8))}','.csSec:after{transform:scaleX(-1)}',
+  '.csCard{position:relative;overflow:hidden;transition:transform .12s}','.csCard:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0));animation:csShine 4.5s infinite;pointer-events:none}','@keyframes csShine{0%,60%{left:-60%}100%{left:130%}}',
+  '.csCard.kat:after{animation-delay:.5s}','.csCard.kart:after{animation-delay:1s}','.csCard.kbj:after{animation-delay:.7s}',
+  '.csCT{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}','.csCT em{font:900 10.5px/1 var(--body);font-style:normal;letter-spacing:.12em;padding:3px 9px;border-radius:9px;background:#e2283c;color:#fff}','.csCT u{text-decoration:none;font:700 11px/1.4 var(--body);color:#9fe8ff}',
+  '.csCard strong{letter-spacing:.04em}','.csCard.kat{border-color:#7fd0ff}','.csCard.kat em{background:#1c6fd8}','.csCard.kat strong{color:#bfe8ff}','.csCard.kat canvas{filter:hue-rotate(215deg) saturate(1.15)}',
+  '.csCard.kart{border-color:#5fe8b8}','.csCard.kart em{background:linear-gradient(90deg,#12a07a,#e08a0a)}','.csCard.kart strong{color:#c8ffe6}','.csCard.kart canvas{filter:hue-rotate(150deg) saturate(1.1)}',
+  '@media (max-width:520px){.csCard{flex-direction:row;align-items:center;gap:12px;text-align:left}.csCard canvas{flex:0 0 96px;width:96px;max-width:96px}.csCT{align-items:flex-start;flex:1}}',
+  '@media (prefers-reduced-motion:reduce){.csCard:after,.csHead b i{animation:none}}',
+  '.csTabs{display:flex;gap:6px;width:100%;max-width:440px}','.csTab{flex:1;min-width:0;height:44px;padding:0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:12px 12px 4px 4px;border:1px solid rgba(255,255,255,.4);border-bottom-width:3px;background:rgba(0,0,0,.6);color:rgba(255,255,255,.75);cursor:pointer;touch-action:manipulation}',
+  '.csTab b{font:900 14px/1 var(--body);letter-spacing:.06em}','.csTab small{font:700 8.5px/1 var(--body);letter-spacing:.06em;white-space:nowrap;opacity:.8}',
+  '.csTab.on{color:#fff;background:linear-gradient(180deg,#e2283c,#7a0c1c);border-color:#f6c945}','.csTab.kat.on{background:linear-gradient(180deg,#1c6fd8,#06143a);border-color:#9fe0ff}','.csTab.kart.on{background:linear-gradient(180deg,#12b08a,#053a34);border-color:#f6c945}',
+  '.csMach.mat{background:linear-gradient(90deg,#06143a,#1c5fd0 50%,#06143a);border-color:#9fe0ff}','.csMach.mart{background:linear-gradient(90deg,#053a34,#12a884 50%,#053a34)}',
+  '.csMach.mat.rush{background:linear-gradient(90deg,#0a2a8a,#4ac0ff 50%,#0a2a8a);box-shadow:0 0 26px rgba(90,208,255,.75),0 10px 30px rgba(0,0,0,.7),inset 0 0 22px rgba(0,0,0,.35)}',
+  '.csMach.mart.rush{background:linear-gradient(90deg,#a83a06,#ffb000 50%,#a83a06);box-shadow:0 0 26px rgba(255,176,0,.8),0 10px 30px rgba(0,0,0,.7),inset 0 0 22px rgba(0,0,0,.35)}',
+  '.csMach.mart.rush.kiw{background:linear-gradient(rgba(26,4,48,.5),rgba(26,4,48,.5)),linear-gradient(90deg,#ff3d9a,#ffb000,#3fd0ff,#7a2fd0,#ff3d9a);background-size:300% 100%;animation:csRbw 4s linear infinite;border-color:#fff;box-shadow:0 0 30px rgba(255,61,154,.85),0 0 60px rgba(90,208,255,.5),inset 0 0 22px rgba(0,0,0,.4)}',
+  '.csMach.rush .csLamp i{animation-duration:.3s}','.csMach.mat .csLamp i{background:#cfeeff;box-shadow:0 0 8px #5ad0ff}',
+  '.cxLcd{display:block;width:100%;max-width:400px;height:auto;border-radius:8px;border:3px solid #c9a24a;background:#000;box-shadow:inset 0 0 12px #000,0 3px 8px rgba(0,0,0,.5)}','.csMach.mat .cxLcd,.csMach.mat .csReels{border-color:#9fb8d8}',
+  '.csCell.srp{font-size:.34em;height:3.8235em;line-height:3.8235em;font-weight:900;font-style:italic;letter-spacing:.02em;color:#1c5fd0;text-shadow:0 1px 0 #cfe6ff}','.csPay b.srp{font:900 italic 11px var(--body);letter-spacing:.02em;color:#7fc0ff}','.csSV span.srp{font:900 italic 11px/27px var(--body);color:#1c5fd0}',
+  '.csStop{position:relative}','.csStop.nav{border-color:#fff;background:radial-gradient(circle at 50% 28%,#fffbe0,#ffc21a 55%,#a85a00);animation:cxNavA .3s ease-in-out infinite alternate}','.csStop.nav:after{content:"1";position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:900 22px/1 var(--body);color:#2a1600}',
+  '@keyframes cxNavA{from{box-shadow:0 4px 0 #6a3a00,0 0 6px rgba(255,220,90,.6);transform:none}to{box-shadow:0 4px 0 #6a3a00,0 0 22px rgba(255,236,120,1);transform:translateY(-3px)}}',
+  '.csBig.sm b{font-size:clamp(26px,8.6vw,76px);white-space:nowrap}','.csBig.sm span{font-size:clamp(15px,4.6vw,32px);white-space:nowrap}',
+  '.csBig.rush{background:radial-gradient(circle,rgba(255,190,60,.5),rgba(40,10,0,.7))}','.csBig.bat{background:radial-gradient(circle,rgba(90,190,255,.45),rgba(0,6,30,.75))}','.csBig.bat b{text-shadow:0 0 18px #5ad0ff,0 0 40px #1c6fd8,0 4px 0 #06143a}',
+  '.csBig.kiw{background:radial-gradient(circle,rgba(255,120,220,.5),rgba(20,0,40,.8))}','.csBig.kiw b{background:linear-gradient(90deg,#ff3d9a,#ffb000,#fff36a,#3fd0ff,#b07aff,#ff3d9a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 12px rgba(255,255,255,.75)) drop-shadow(0 3px 0 #3a0c5a);animation:csBigB .5s ease-out,csRbw 1.6s linear infinite}',
+  '.csBig.end{background:radial-gradient(circle,rgba(30,40,80,.75),rgba(0,0,0,.85))}','.csBig.end b{font-size:clamp(20px,6.4vw,54px);color:#cfd8ff;text-shadow:0 2px 0 #000}','.csBig.end span{font-size:clamp(20px,6.2vw,44px);color:#ffe27a}',
+  '@media (orientation:landscape) and (max-height:540px){.cxLcd{max-width:300px}.csTab{height:36px}}'].join('\n');document.head.appendChild(st);})();
 
 /* ---------- experience pass, five rounds: (1) a leaner, more legible battle screen with bigger touch targets, (2) every press answers back, (3) the first minute is played, not read, (4) menus sorted by what they are for, (5) small screens, larger text, and nothing told by colour alone ---------- */
 var UX={vib:true,big:false,hp:100,coach:null,cDone:false,t:0};
