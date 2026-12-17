@@ -5554,7 +5554,8 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月16日','動きをなめらかに：画面の細かさを最初は軽めにして、余裕のある端末だけ自動でくっきりに上げる。数秒に1回カクッと止まるのを見つけたら、1〜2秒で細かさを下げる（今までは平均の速さしか見ておらず、止まりを見落としていた）／車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）／ART機を「パチスロ アイランドシティ」に：黒い筐体と光るLED、大きな液晶（川沿い・中央公園・花火大会のステージ、アイランドラッシュ、極アイランドラッシュの専用画面）、図柄を赤7・青7・BAR・ベル・スイカ・チェリー・リプレイの絵に、文字を金属風に。AT機も同じ筐体と図柄に／「パチスロ アイランドシティ」を新しいART機に作り直し（カジノのホールから入る別画面）：20スロ・40スロ・100スロ（1回転 60・120・300コイン）をえらべる、天井300G、川沿いと中央公園のステージ、花火大会のチャンスゾーン（期待度をためて最後にPUSH）、ナビつきのアイランドラッシュ（COMBOと上乗せ、1000枚でLIMIT BREAK）、90%で続く極アイランドラッシュ、オート・高速・目押しアシスト、データカウンター（ゲーム数・初当たりの履歴・差枚グラフ）／パチスロの入口を「パーラー アイランドシティ」に（カジノのホールから入る。入るときに年齢確認）／パチスロ アイランドシティをART機に（ラッシュ中はリプレイが増える）。レア役で「上乗せチャンス」の演出（PUSHで結果）。極ミッション（ベル6連・上乗せ3回・1000枚のどれかで極アイランドラッシュ）'],
+  [['2026年12月17日','刻印工房：ためたコインで、アイランドシティの建物・お店（壁の銘板）、公園の遊具（ブランコ、スプリングカー、ジャングルジム、すべり台など）、クルーズ船の横に、好きな文字を刻める。タイトル画面の「刻印工房」から。建物は16文字まで、遊具は10文字まで、船は20文字まで。強さは変わらない。刻んだ文字はこの端末に残り、出撃してその場所へ行くと見られる（「次の出撃でここへ案内する」で地図のピンが立つ）'],
+   ['2026年12月16日','動きをなめらかに：画面の細かさを最初は軽めにして、余裕のある端末だけ自動でくっきりに上げる。数秒に1回カクッと止まるのを見つけたら、1〜2秒で細かさを下げる（今までは平均の速さしか見ておらず、止まりを見落としていた）／車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）／ART機を「パチスロ アイランドシティ」に：黒い筐体と光るLED、大きな液晶（川沿い・中央公園・花火大会のステージ、アイランドラッシュ、極アイランドラッシュの専用画面）、図柄を赤7・青7・BAR・ベル・スイカ・チェリー・リプレイの絵に、文字を金属風に。AT機も同じ筐体と図柄に／「パチスロ アイランドシティ」を新しいART機に作り直し（カジノのホールから入る別画面）：20スロ・40スロ・100スロ（1回転 60・120・300コイン）をえらべる、天井300G、川沿いと中央公園のステージ、花火大会のチャンスゾーン（期待度をためて最後にPUSH）、ナビつきのアイランドラッシュ（COMBOと上乗せ、1000枚でLIMIT BREAK）、90%で続く極アイランドラッシュ、オート・高速・目押しアシスト、データカウンター（ゲーム数・初当たりの履歴・差枚グラフ）／パチスロの入口を「パーラー アイランドシティ」に（カジノのホールから入る。入るときに年齢確認）／パチスロ アイランドシティをART機に（ラッシュ中はリプレイが増える）。レア役で「上乗せチャンス」の演出（PUSHで結果）。極ミッション（ベル6連・上乗せ3回・1000枚のどれかで極アイランドラッシュ）'],
    ['2026年12月11日','地図にピン（目印）を立てられるようにした：右上の地図を開いて行きたい場所をタップするとピンが立ち、その場所に光の柱、画面に方向と距離の目印（画面の外なら端に矢印）、ミニマップと全体マップにピンと自分からの点線が出る。別の場所をタップで移動、ピンをタップするか「ピンを消す」で消える。着くと自動で消える'],
    ['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）／歩き方を速さに合わせた：ゆっくり動かすと歩き、速くなるにつれて早歩き・小走り・走りへ自然につながる（構えながら・荷物を持って・後ろへ下がるときも、走りのスロー再生にならない）／バイクは、サドルに腰を下ろし、両手でハンドルを握り、足をステップに置く。ハンドルを切ると手も一緒に動き、止まると片足を地面につく（ハンドルと座席の形も手足が届くように直した）／スプリングカーは両手で持ち手を握る／コイン10万プレゼントを再開：まだ受け取っていない人は、スタート地点そばの「のるーと のりば」の横でひろえる（1回限り・期限なし）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
    ['2026年11月24日','みんなのランキングの「なまえ」が「ななし」になったり、マイページで変えた名前が出なかったりするのを直しました。開き直すと正しい名前にもどります／一緒に戦う仲間とお助けロボットの頭の上の名前を小さく。長い名前は左右が切れずに収まるように'],
@@ -10401,7 +10402,7 @@ function plBuild(){ // beside every set of swings: two spring-rider cars that ro
       for(c2=1;c2<=N;c2++){if(a<N){var l2=(a+1-N/2)*st,ex=gx+l2*cw+lz*sw,ez=gz-l2*sw+lz*cw;gb.tube([wx,c2*st,wz],[ex,c2*st,ez],0.03,0.03,CC[(c2+1)%4],5);}
         if(b2i<N){var l3=(b2i+1-N/2)*st,fx=gx+lx*cw+l3*sw,fz=gz-lx*sw+l3*cw;gb.tube([wx,c2*st,wz],[fx,c2*st,fz],0.03,0.03,CC[(c2+2)%4],5);}}}
     var gc=addCol(rectP(gx,gz,N*st/2,N*st/2,c.th),H);gc.nn=true;
-    P.gm.push({x:gx,z:gz,h:H+0.05,r:N*st*0.72,n:'ジャングルジム',cube:1});
+    P.gm.push({x:gx,z:gz,th:c.th,h:H+0.05,r:N*st*0.72,n:'ジャングルジム',cube:1});
   });
   if(gb.p.length){var gm=new THREE.Mesh(gb.geo(),mat);gm.castShadow=true;scene.add(gm);}
   if(CPK.ok!==false&&typeof cpL==='function'){var py=cpL(-10.9,10.9);P.gm.push({x:py[0],z:py[1],h:5.5,r:5.4,n:'ロープのやぐら',cube:0});}
@@ -10651,6 +10652,226 @@ function xtTick(dt){ // once a frame, after the other prompts
   var cb=document.getElementById('csBtn'),sm=null;
   function coinTxt(){if(!cb)return;if(!sm){sm=document.createElement('small');cb.appendChild(sm);}var t='コイン '+Math.floor(coins).toLocaleString()+'枚';if(sm.textContent!==t)sm.textContent=t;}
   try{coinTxt();setInterval(function(){try{if(!me.inGame)coinTxt();}catch(e){}},2000);}catch(e){}
+})();
+/* ---------- the engraving workshop: spend coins to put your own words on a building, a piece of playground equipment or the ship's side. Looks only, never strength; kept on this device ---------- */
+var ENG={my:{},spots:null,by:{},mesh:{},ov:null,ed:null,cur:null,flt:'all',guide:null,seen:{},FONT:'"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif'};
+try{var engRaw=JSON.parse(localStorage.getItem('ic_eng')||'{}');if(engRaw&&typeof engRaw==='object')for(var engK in engRaw)if(typeof engRaw[engK]==='string'&&engRaw[engK])ENG.my[engK]=engRaw[engK].slice(0,60);}catch(e){}
+function engSave(){try{localStorage.setItem('ic_eng',JSON.stringify(ENG.my));}catch(e){}}
+function engLen(s){return Array.from(s).length;}
+function engClean(s,max){s=Array.from(String(s||'')).filter(function(ch){var c=ch.codePointAt(0);return !(c<32||c===127||(c>=0x200b&&c<=0x200f)||(c>=0x2028&&c<=0x202e)||(c>=0x2066&&c<=0x2069)||c===0xfeff);}).join('').replace(/\s+/g,' ').replace(/^ +| +$/g,'');return Array.from(s).slice(0,max).join('');}
+function engIn(x,z){for(var q=0;q<BLD.length;q++){var c=BLD[q].cb;if(x>c.x0&&x<c.x1&&z>c.z0&&z<c.z1&&inP(x,z,BLD[q].p))return true;}return false;}
+function engWall(B,tx,tz){ // the wall of a building to carry a plate: long, with open ground in front, turned toward (tx,tz)
+  var p=B.p,n=p.length,so=sarea(p)>0?1:-1,all=[],j=n-1,i,d;
+  for(i=0;i<n;j=i++){var A=p[j],C=p[i],ex=C[0]-A[0],ez=C[1]-A[1],el=Math.hypot(ex,ez);if(el<5.2)continue;
+    var nx=ez/el*so,nz=-ex/el*so,mx=(A[0]+C[0])/2,mz=(A[1]+C[1])/2;if(inP(mx+nx*0.4,mz+nz*0.4,p)){nx=-nx;nz=-nz;}
+    var ok=inP(mx+nx*3,mz+nz*3,ISL);for(d=1.2;d<=7.2&&ok;d+=2)ok=!engIn(mx+nx*d,mz+nz*d);if(!ok)continue;
+    var tl=Math.hypot(tx-mx,tz-mz)||1,sc=Math.min(el,26)+((tx-mx)*nx+(tz-mz)*nz)/tl*22;
+    all.push({sc:sc,mx:mx,mz:mz,nx:nx,nz:nz,ux:ex/el,uz:ez/el,l:el});}
+  return all.sort(function(a,b){return b.sc-a.sc;});
+}
+function engSpots(){ // every place that can be engraved, found from what was actually built
+  if(ENG.spots)return ENG.spots;
+  var L=[],i;
+  function add(o){if(ENG.by[o.id])return;o.d=Math.round(Math.hypot(o.x-SPAWN.x,o.z-SPAWN.z)/10)*10;ENG.by[o.id]=o;L.push(o);}
+  function bc(B){return [(B.cb.x0+B.cb.x1)/2,(B.cb.z0+B.cb.z1)/2];}
+  function bld(B,name,max,price,note){
+    var c=bc(B),ws=engWall(B,SPAWN.x,SPAWN.z),D=null,w=null,pw=0,off=0,a,b;if(!ws.length)return;try{D=inDoor(B);}catch(e){}
+    for(a=0;a<ws.length&&!w;a++){var q=ws[a],qw=Math.min(4.4,q.l*(B.h<12?0.5:0.7)),mo=Math.max(0,q.l*0.5-qw*0.5-0.4),o0=Math.min(mo,q.l*0.27,7),cs=[o0,-o0,mo,-mo,0];
+      for(b=0;b<cs.length&&!w;b++){var px=q.mx+q.ux*cs[b],pz=q.mz+q.uz*cs[b];
+        if(D&&Math.abs((px-D.ox)*q.nx+(pz-D.oz)*q.nz)<1.6&&Math.abs((px-D.ox)*q.ux+(pz-D.oz)*q.uz)<(D.dw||2)*0.5+qw*0.5+0.9)continue;w=q;pw=qw;off=cs[b];}}
+    if(!w)return;
+    add({id:'b'+Math.round(c[0])+'_'+Math.round(c[1]),cat:'bld',n:name,note:note,max:max,price:price,st:'bronze',x:w.mx+w.ux*off+w.nx*0.07,y:2.15,z:w.mz+w.uz*off+w.nz*0.07,ry:Math.atan2(w.nx,w.nz),w:pw,h:pw/4,vx:w.nx,vz:w.nz});
+  }
+  function poiName(B){var c=bc(B),bd=60,bn='';try{for(var k=0;k<D.poi.length;k++){var q=D.poi[k],d=Math.hypot(q[1]/10-c[0],q[2]/10-c[1]);if(d<bd&&typeof q[0]==='string'){bd=d;bn=q[0];}}}catch(e){}return bn;}
+  try{ // buildings: the tallest towers, the named shops, and the two houses nearest the start
+    var isl=BLD.filter(function(B){var c=bc(B);return inP(c[0],c[1],ISL);});
+    var tall=isl.filter(function(B){return B.h>=60;}).sort(function(a,b){return b.h-a.h;}).slice(0,8);
+    var used={};tall.forEach(function(B,k){var pn=poiName(B)||'タワー';used[pn]=(used[pn]||0)+1;if(used[pn]>1)pn+=' '+used[pn];bld(B,pn,16,k===0?1500:1000,(k===0?'島でいちばん高い、':'')+'高さ'+Math.round(B.h)+'mのタワー。足もとの壁の銘板');});
+    isl.forEach(function(B){if(B.sp===2)bld(B,'スーパーセンター',16,800,'お店の壁の銘板');else if(B.sp===3)bld(B,'ショッピングプラザ',16,800,'お店の壁の銘板');else if(B.sp===4)bld(B,'スパ ＆ 温泉',16,800,'お店の壁の銘板');});
+    isl.filter(function(B){return B.h>=4.5&&B.p.length<=8&&!B.sp;}).sort(function(a,b){var p=bc(a),q=bc(b);return Math.hypot(p[0]-SPAWN.x,p[1]-SPAWN.z)-Math.hypot(q[0]-SPAWN.x,q[1]-SPAWN.z);}).slice(0,2).forEach(function(B,k){bld(B,'スタート地点のそばの建物 '+(k+1),14,500,'出撃してすぐ目に入る建物の壁');});
+  }catch(e){}
+  try{ // the playgrounds: swings, spring riders, jungle gyms, and a little sign by the bigger frames
+    if(!PLAY.rd){try{plBuild();}catch(e){PLAY.rd=PLAY.rd||[];PLAY.gm=PLAY.gm||[];}}
+    var pk=[];function park(x,z){for(var k=0;k<pk.length;k++)if(Math.hypot(pk[k].x-x,pk[k].z-z)<80)return pk[k];var o={x:x,z:z,c:{}};pk.push(o);return o;}
+    (CPK.sw||[]).forEach(function(s){park(s.x,s.z);});(CPK.sl||[]).forEach(function(s){park(s.bx,s.bz);});
+    pk.sort(function(a,b){return Math.hypot(a.x-SPAWN.x,a.z-SPAWN.z)-Math.hypot(b.x-SPAWN.x,b.z-SPAWN.z);});
+    var PN=['スタート近くの公園','2番目に近い公園','3番目に近い公園','4番目に近い公園','5番目に近い公園'];pk.forEach(function(o,k){o.n=PN[k]||'公園';});
+    function nm(o,kind){var P=park(o[0],o[1]);P.c[kind]=(P.c[kind]||0)+1;return [P.n,P.c[kind]];}
+    var cl=[];(CPK.sw||[]).forEach(function(s){for(var k=0;k<cl.length;k++)if(Math.hypot(cl[k].m[0].x-s.x,cl[k].m[0].z-s.z)<7){cl[k].m.push(s);return;}cl.push({m:[s]});});
+    cl.forEach(function(c){var x=0,z=0,s0=c.m[0];c.m.forEach(function(s){x+=s.x/c.m.length;z+=s.z/c.m.length;});var N=nm([x,z],'sw');
+      add({id:'sw'+Math.round(x)+'_'+Math.round(z),cat:'park',n:'ブランコ',pn:N[0],note:'ブランコの上の横棒に立てる札',max:10,price:150,st:'toy',x:x,y:s0.y+0.31,z:z,ry:s0.th,w:2,h:0.4,two:1,vx:Math.sin(s0.th),vz:Math.cos(s0.th)});});
+    (PLAY.rd||[]).forEach(function(r){var N=nm([r.x,r.z],'rd');
+      add({id:'rd'+Math.round(r.x)+'_'+Math.round(r.z),cat:'park',n:'スプリングカー'+(N[1]>1?' '+N[1]:''),pn:N[0],note:'ゆれる車の両わきの名前板',max:10,price:100,st:'toy',x:r.x,y:0.85,z:r.z,ry:r.th,w:1.0,h:0.2,car:r,vx:Math.cos(r.th),vz:-Math.sin(r.th)});});
+    (PLAY.gm||[]).forEach(function(G){var N=nm([G.x,G.z],G.cube?'gm':'py'),dx=SPAWN.x-G.x,dz=SPAWN.z-G.z,dl=Math.hypot(dx,dz)||1;
+      if(G.cube)add({id:'gm'+Math.round(G.x)+'_'+Math.round(G.z),cat:'park',n:'ジャングルジム',pn:N[0],note:'てっぺんに立てる札',max:10,price:150,st:'toy',x:G.x,y:G.h+0.24,z:G.z,ry:G.th||0,w:2,h:0.4,two:1,vx:Math.sin(G.th||0),vz:Math.cos(G.th||0)});
+      else add({id:'py'+Math.round(G.x)+'_'+Math.round(G.z),cat:'park',n:G.n,pn:N[0],note:'足もとに立てる記念の札',max:10,price:200,st:'post',x:G.x+dx/dl*(G.r+1),y:1.12,z:G.z+dz/dl*(G.r+1),ry:Math.atan2(dx,dz),w:1.3,h:0.26,two:1,post:1,vx:dx/dl,vz:dz/dl});});
+    (CPK.sl||[]).forEach(function(s){var ux=s.bx-s.tx,uz=s.bz-s.tz,ul=Math.hypot(ux,uz)||1;ux/=ul;uz/=ul;var x=s.bx+ux*0.9-uz*1.5,z=s.bz+uz*0.9+ux*1.5,N=nm([s.bx,s.bz],'sl'+s.n);
+      add({id:'sl'+Math.round(s.bx)+'_'+Math.round(s.bz),cat:'park',n:s.n,pn:N[0],note:'足もとに立てる記念の札',max:10,price:200,st:'post',x:x,y:1.12,z:z,ry:Math.atan2(ux,uz),w:1.3,h:0.26,two:1,post:1,vx:ux,vz:uz});});
+  }catch(e){}
+  try{ // the cruise ship: big letters straight on the white hull, on the quay side
+    if(SHIP){var q=SHIP.loc(SHIP.gw[0],SHIP.gw[1])[1]>0?1:-1,a=SHIP.wp(42,q*21.62),b=SHIP.wp(42,q*40),o0=SHIP.wp(42,0),nx=b[0]-o0[0],nz=b[1]-o0[1],nl=Math.hypot(nx,nz)||1;
+      add({id:'ship',cat:'ship',n:'クルーズ船の横',note:'岸壁がわの白い船体に、大きな文字で',max:20,price:3000,st:'hull',x:a[0],y:9.2,z:a[1],ry:Math.atan2(nx/nl,nz/nl),w:50,h:50/10.667,vx:nx/nl,vz:nz/nl,far:1});}
+  }catch(e){}
+  ENG.spots=L;return L;
+}
+function engDraw(c,text,st){ // paint a plate: bronze plaque, white toy tag, wooden sign, or bare letters for the hull and the little cars
+  var g=c.getContext('2d'),W=c.width,H=c.height,i,fs,tw,m=st==='hull'||st==='car'?0.96:0.86;
+  g.clearRect(0,0,W,H);
+  function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();}
+  if(st==='bronze'){
+    var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#5a4020');gr.addColorStop(0.5,'#3d2a12');gr.addColorStop(1,'#2a1c0a');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    for(i=0;i<420;i++){g.fillStyle='rgba('+(Math.random()<0.5?'255,236,190':'30,18,4')+','+(0.03+Math.random()*0.05).toFixed(3)+')';g.fillRect(Math.random()*W,Math.random()*H,2+Math.random()*26,1);}
+    g.strokeStyle='rgba(246,213,138,.9)';g.lineWidth=H*0.03;g.strokeRect(H*0.07,H*0.07,W-H*0.14,H-H*0.14);g.strokeStyle='rgba(246,213,138,.35)';g.lineWidth=H*0.012;g.strokeRect(H*0.115,H*0.115,W-H*0.23,H-H*0.23);
+    [[0.16,0.16],[1,0.16],[0.16,1],[1,1]].forEach(function(p){var x=p[0]<1?H*p[0]:W-H*0.16,y=p[1]<1?H*p[1]:H-H*0.16;g.fillStyle='#c9a45c';g.beginPath();g.arc(x,y,H*0.035,0,6.3);g.fill();g.fillStyle='rgba(255,246,220,.8)';g.beginPath();g.arc(x-H*0.008,y-H*0.008,H*0.016,0,6.3);g.fill();});
+  }else if(st==='toy'){
+    g.fillStyle='#fffdf6';rr(H*0.04,H*0.06,W-H*0.08,H*0.88,H*0.2);g.fill();g.strokeStyle='#e2543a';g.lineWidth=H*0.07;rr(H*0.075,H*0.095,W-H*0.15,H*0.81,H*0.17);g.stroke();
+  }else if(st==='post'){
+    var gw=g.createLinearGradient(0,0,0,H);gw.addColorStop(0,'#9a6f42');gw.addColorStop(1,'#6e4a28');g.fillStyle=gw;rr(2,2,W-4,H-4,H*0.1);g.fill();
+    for(i=0;i<60;i++){g.fillStyle='rgba(40,22,8,'+(0.05+Math.random()*0.1).toFixed(2)+')';g.fillRect(0,Math.random()*H,W,1+Math.random()*2);}
+    g.strokeStyle='rgba(255,230,190,.35)';g.lineWidth=H*0.03;rr(H*0.07,H*0.07,W-H*0.14,H*0.86,H*0.08);g.stroke();
+  }
+  fs=H*(st==='hull'?0.78:st==='car'?0.74:0.5);
+  var wt=st==='hull'||st==='car'?'900 ':'700 ';
+  g.font=wt+fs+'px '+ENG.FONT;tw=g.measureText(text).width;if(tw>W*m-H*(st==='hull'||st==='car'?0.1:0.5)){fs*=(W*m-H*(st==='hull'||st==='car'?0.1:0.5))/tw;g.font=wt+fs+'px '+ENG.FONT;}
+  g.textAlign='center';g.textBaseline='middle';var cx=W/2,cy=H/2+fs*0.04;
+  if(st==='bronze'){g.fillStyle='rgba(0,0,0,.6)';g.fillText(text,cx+fs*0.035,cy+fs*0.045);var tg=g.createLinearGradient(0,cy-fs*0.5,0,cy+fs*0.5);tg.addColorStop(0,'#fff1c4');tg.addColorStop(0.55,'#f2cf7e');tg.addColorStop(1,'#c99a3e');g.fillStyle=tg;g.fillText(text,cx,cy);}
+  else if(st==='toy'){g.fillStyle='#22324a';g.fillText(text,cx,cy);}
+  else if(st==='post'){g.fillStyle='rgba(0,0,0,.45)';g.fillText(text,cx+fs*0.03,cy+fs*0.04);g.fillStyle='#fff4dc';g.fillText(text,cx,cy);}
+  else if(st==='hull'){g.fillStyle='#16304f';g.fillText(text,cx,cy);}
+  else{g.lineJoin='round';g.strokeStyle='rgba(10,14,22,.9)';g.lineWidth=fs*0.16;g.strokeText(text,cx,cy);g.fillStyle='#ffffff';g.fillText(text,cx,cy);}
+}
+function engSize(S){return S.st==='hull'?[2048,192]:S.st==='bronze'?[1024,256]:[640,128];}
+function engDrop(id){var M=ENG.mesh[id];if(!M)return;if(M.g.parent)M.g.parent.remove(M.g);M.tex.dispose();M.mat.dispose();M.geo.dispose();if(M.pg)M.pg.dispose();if(M.pm)M.pm.dispose();delete ENG.mesh[id];}
+function engPut(id){ // make, redraw or remove the plate of one place to match what is saved
+  var S=ENG.by[id],t=ENG.my[id];if(!S)return;
+  if(!t){engDrop(id);return;}
+  var M=ENG.mesh[id];
+  if(!M){
+    var sz=engSize(S),c=cvs(sz[0],sz[1]),tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=ANISO;
+    var bare=S.st==='hull'||S.st==='car',mat=new THREE.MeshStandardMaterial({map:tex,roughness:S.st==='bronze'?0.5:0.7,metalness:S.st==='bronze'?0.15:0,transparent:bare||S.st==='toy',alphaTest:bare?0.02:0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+    if(S.st==='bronze'){mat.emissiveMap=tex;mat.emissive.setRGB(0.42,0.42,0.42);}else if(S.st!=='hull'){mat.emissiveMap=tex;mat.emissive.setRGB(0.12,0.12,0.12);}
+    var geo=new THREE.PlaneGeometry(S.w,S.h),g=new THREE.Group(),m1=new THREE.Mesh(geo,mat);M={g:g,c:c,tex:tex,mat:mat,geo:geo};
+    if(S.car){ // on both flanks of the little car, moving with it as it rocks
+      [[0.242,1],[-0.242,-1],[0.228,-1],[-0.228,1]].forEach(function(a,k){var mm=k?new THREE.Mesh(geo,mat):m1;mm.position.set(a[0],0.47,0);mm.rotation.y=a[1]*Math.PI/2;g.add(mm);});S.car.g.add(g);
+    }else{
+      g.add(m1);if(S.two){var m3=new THREE.Mesh(geo,mat);m3.rotation.y=Math.PI;m3.position.z=-0.012;m1.position.z=0.012;g.add(m3);}
+      if(S.post){M.pg=new THREE.CylinderGeometry(0.035,0.04,S.y-S.h*0.5,8);M.pm=new THREE.MeshStandardMaterial({color:0x5a3d22,roughness:0.85});var pm=new THREE.Mesh(M.pg,M.pm);pm.position.y=-(S.y+S.h*0.5)*0.5;pm.castShadow=true;g.add(pm);}
+      g.position.set(S.x,S.y,S.z);g.rotation.y=S.ry;scene.add(g);
+    }
+    ENG.mesh[id]=M;
+  }
+  engDraw(M.c,t,S.st);M.tex.needsUpdate=true;
+}
+function engAll(){engSpots();for(var k in ENG.my)if(ENG.by[k])try{engPut(k);}catch(e){}}
+function engEl(tag,cls,txt,par){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==null&&txt!==undefined)e.textContent=txt;if(par)par.appendChild(e);return e;}
+function engCoins(){return Math.floor(coins).toLocaleString('ja-JP');}
+function engOpen(){engAll();ENG.ov.classList.remove('off');ENG.ov.scrollTop=0;engList();}
+function engClose(){ENG.ov.classList.add('off');engEdClose();}
+function engEdClose(){ENG.ed.classList.add('off');ENG.cur=null;try{ENG.inp.blur();}catch(e){}}
+function engList(){
+  var L=engSpots(),G=ENG.grid,n=0;G.textContent='';ENG.cn.textContent=engCoins();
+  for(var k in ENG.my)if(ENG.by[k])n++;ENG.cnt.textContent=' '+n+' / '+L.length+' か所';
+  [['bld','建物・お店'],['park','公園の遊具'],['ship','船']].forEach(function(C){
+    if(ENG.flt!=='all'&&ENG.flt!==C[0])return;var ls=L.filter(function(S){return S.cat===C[0];});if(!ls.length)return;ls=ls.filter(function(S){return ENG.my[S.id];}).concat(ls.filter(function(S){return !ENG.my[S.id];}));
+    engEl('h3','',C[1],G);var box=engEl('div','engG',null,G);
+    ls.forEach(function(S){var t=ENG.my[S.id],b=engEl('button','engC'+(t?' on':''),null,box);b.type='button';
+      engEl('b','',S.n,b);engEl('small','',(S.pn?S.pn+'・':'')+(S.cat==='ship'?'岸壁がわ':'スタートから約'+S.d+'m'),b);
+      if(t)engEl('q','',t,b);else engEl('em','','まだ何も刻まれていません',b);
+      var r=engEl('span','engR',null,b);engEl('i','',S.max+'文字まで',r);engEl('u','',S.price.toLocaleString('ja-JP')+' コイン',r);
+      b.addEventListener('click',function(){sClick(0,900,0.2);engEdit(S);});});
+  });
+}
+function engMap(S){ // where the place is: the island's outline, the start, and the spot
+  var c=ENG.map,g=c.getContext('2d'),W=c.width,H=c.height,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,i;g.clearRect(0,0,W,H);
+  if(S.cat==='ship'){c.style.display='none';return;}c.style.display='';
+  for(i=0;i<ISL.length;i++){x0=Math.min(x0,ISL[i][0]);x1=Math.max(x1,ISL[i][0]);z0=Math.min(z0,ISL[i][1]);z1=Math.max(z1,ISL[i][1]);}
+  var k=Math.min((W-16)/(x1-x0),(H-16)/(z1-z0)),ox=(W-(x1-x0)*k)/2,oz=(H-(z1-z0)*k)/2;function X(x){return ox+(x-x0)*k;}function Z(z){return oz+(z-z0)*k;}
+  g.fillStyle='#2f4a3a';g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.5;g.beginPath();for(i=0;i<ISL.length;i++){if(i)g.lineTo(X(ISL[i][0]),Z(ISL[i][1]));else g.moveTo(X(ISL[i][0]),Z(ISL[i][1]));}g.closePath();g.fill();g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.arc(X(SPAWN.x),Z(SPAWN.z),4,0,6.3);g.fill();g.font='700 11px '+ENG.FONT;g.textBaseline='middle';if(X(SPAWN.x)>W-62){g.textAlign='right';g.fillText('スタート',X(SPAWN.x)-7,Z(SPAWN.z));g.textAlign='left';}else g.fillText('スタート',X(SPAWN.x)+7,Z(SPAWN.z));
+  g.fillStyle='#ffb000';g.strokeStyle='#201400';g.lineWidth=2;g.beginPath();g.arc(X(S.x),Z(S.z),6,0,6.3);g.fill();g.stroke();
+}
+function engPrev(){var S=ENG.cur;if(!S)return;var t=engClean(ENG.inp.value,S.max),sz=engSize(S),c=ENG.pv;if(c.width!==sz[0]||c.height!==sz[1]){c.width=sz[0];c.height=sz[1];}
+  c.className='st-'+S.st;engDraw(c,t||'ここに文字',S.st);c.style.opacity=t?'1':'.45';
+  var n=engLen(t),same=t===(ENG.my[S.id]||''),lack=S.price-Math.floor(coins);ENG.num.textContent=n+' / '+S.max+' 文字';
+  ENG.go.disabled=!t||same||lack>0;ENG.go.textContent=!t?'文字を入れてください':same?'いま刻まれている文字です':lack>0?'コインが足りません（あと '+lack.toLocaleString('ja-JP')+'）':(ENG.my[S.id]?'刻み直す':'刻む')+'（'+S.price.toLocaleString('ja-JP')+' コイン）';
+}
+function engEdit(S){
+  ENG.cur=S;ENG.ed.classList.remove('off');ENG.edT.textContent=S.n;ENG.edS.textContent=(S.pn?S.pn+'・':'')+S.note+'（'+S.max+'文字まで）';
+  ENG.inp.value=ENG.my[S.id]||'';ENG.inp.maxLength=S.max*2;ENG.inp.placeholder=S.max+'文字まで';
+  ENG.del.style.display=ENG.my[S.id]?'':'none';ENG.gd.style.display=(ENG.my[S.id]&&S.cat!=='ship')?'':'none';ENG.gd.textContent=ENG.guide===S.id?'案内をやめる':'次の出撃でここへ案内する';
+  ENG.have.textContent='所持コイン '+engCoins();ENG.msg.textContent='';engMap(S);engPrev();
+}
+function engBuy(){
+  var S=ENG.cur;if(!S)return;var t=engClean(ENG.inp.value,S.max);ENG.inp.value=t;
+  if(!t||t===ENG.my[S.id]||Math.floor(coins)<S.price){engPrev();return;}
+  coins-=S.price;ENG.my[S.id]=t;engSave();saveMeta();try{engPut(S.id);}catch(e){}
+  tone({f:1568,dur:0.05,v:0.05,type:'square'});tone({f:1568,dur:0.05,v:0.05,type:'square',t0:0.14});tone({f:1568,dur:0.05,v:0.05,type:'square',t0:0.28});[784,988,1175,1568].forEach(function(f,i){tone({f:f,dur:i===3?0.6:0.16,v:0.06,type:'triangle',t0:0.46+i*0.13,rv:0.4});});
+  engEdit(S);ENG.msg.textContent='「'+t+'」を刻みました。出撃して、その場所で見られます。';ENG.cn.textContent=engCoins();engList();try{if(CAS&&CAS.coin)csCoins();}catch(e){}
+}
+function engErase(){var S=ENG.cur;if(!S||!ENG.my[S.id])return;if(ENG.del._a!==S.id){ENG.del._a=S.id;ENG.del.textContent='もう一度押すと消えます（コインは戻りません）';return;}
+  ENG.del._a=null;ENG.del.textContent='この文字を消す';delete ENG.my[S.id];if(ENG.guide===S.id)ENG.guide=null;engSave();engPut(S.id);sClick(0,500,0.2);engEdit(S);ENG.msg.textContent='文字を消しました。';engList();}
+(function(){
+  var css=[
+  '#eng{position:fixed;inset:0;z-index:15;background:#0b141d;color:#fff;font-family:var(--body);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:0 max(12px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}','#eng.off,#engEd.off{display:none}',
+  '#engTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px;background:linear-gradient(180deg,#0b141d 78%,rgba(11,20,29,0))}',
+  '#engTop h2{margin:0;font:800 20px/1.2 var(--body);letter-spacing:.06em;color:#f3d9a4}#engTop h2 small{font:600 12px/1 var(--body);color:#b9c6cf;letter-spacing:0}',
+  '#engTop .cn{margin-left:auto;font:700 14px/1 var(--num);color:#ffd24a;white-space:nowrap}#engTop .cn::before{content:"コイン ";font:600 11px/1 var(--body);color:#c9b58a}',
+  '#engX{height:38px;padding:0 14px;font:700 13px var(--body);color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);border-radius:8px;cursor:pointer}',
+  '#engTabs{display:flex;gap:6px;width:100%}#engTabs button{flex:1;height:34px;font:700 12.5px var(--body);color:#d7e2ea;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:8px;cursor:pointer}#engTabs button.on{color:#201400;background:#f0c672;border-color:#f0c672}',
+  '#engHint{margin:2px 0 4px;font:500 12.5px/1.7 var(--body);color:#c6d3dc;max-width:760px}',
+  '#engGrid h3{margin:16px 0 8px;font:800 14px/1.2 var(--body);color:#f3d9a4;letter-spacing:.06em}.engG{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px}',
+  '.engC{display:flex;flex-direction:column;gap:5px;text-align:left;padding:11px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));color:#fff;font-family:var(--body);cursor:pointer;min-width:0}',
+  '.engC.on{border-color:rgba(240,198,114,.85);background:linear-gradient(180deg,rgba(240,198,114,.2),rgba(120,84,30,.12))}.engC b{font:800 14.5px/1.3 var(--body)}.engC small{font:500 11.5px/1.3 var(--body);color:#aebcc7}',
+  '.engC q{quotes:none;font:700 14px/1.4 var(--body);color:#ffe7b3;padding:5px 8px;border-radius:6px;background:rgba(0,0,0,.32);overflow-wrap:anywhere}.engC em{font:500 12px/1.4 var(--body);font-style:normal;color:#8696a2;padding:5px 0}',
+  '.engR{display:flex;justify-content:space-between;gap:8px;margin-top:auto;font:600 11.5px/1 var(--body)}.engR i{font-style:normal;color:#c6d3dc}.engR u{text-decoration:none;color:#ffd24a}',
+  '#engEd{position:fixed;inset:0;z-index:16;display:flex;align-items:flex-start;justify-content:center;background:rgba(3,8,13,.78);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:max(14px,env(safe-area-inset-top,0px)) 12px 24px}',
+  '#engBox{width:min(520px,100%);display:flex;flex-direction:column;gap:10px;padding:16px 14px 14px;border-radius:14px;border:1px solid rgba(240,198,114,.6);background:#101c27;color:#fff;font-family:var(--body);box-shadow:0 14px 44px rgba(0,0,0,.6)}',
+  '#engBox h3{margin:0;font:800 18px/1.3 var(--body);color:#f3d9a4}#engBox p{margin:0;font:500 12.5px/1.6 var(--body);color:#c6d3dc}#engBox p.ok{color:#9be28a;font-weight:700;min-height:1.6em}',
+  '#engPvW{display:flex;align-items:center;justify-content:center;min-height:84px;padding:14px 10px;border-radius:10px;background:linear-gradient(180deg,#8aa3b4,#5d7382)}#engPv{max-width:100%;height:auto;display:block;box-shadow:0 3px 10px rgba(0,0,0,.4)}',
+  '#engPv.st-bronze{width:min(100%,360px)}#engPv.st-toy,#engPv.st-post{width:min(100%,320px)}#engPv.st-hull{width:100%;background:#f2f4f5;border-radius:3px}',
+  '#engIn{width:100%;box-sizing:border-box;height:46px;padding:0 12px;font:700 17px var(--body);color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.45);border-radius:9px;outline:none;user-select:text;-webkit-user-select:text}#engIn:focus{border-color:#f0c672}',
+  '#engRow{display:flex;justify-content:space-between;gap:8px;font:600 12px/1 var(--body);color:#c6d3dc}#engRow b{color:#ffd24a;font-weight:700}',
+  '#engGo{height:48px;font:800 15px var(--body);color:#201400;background:linear-gradient(180deg,#ffd77a,#e9a92c);border:0;border-radius:10px;cursor:pointer}#engGo:disabled{background:rgba(255,255,255,.14);color:#93a1ac;cursor:default}',
+  '#engBox .sub{display:flex;gap:8px;flex-wrap:wrap}#engBox .sub button{flex:1;min-width:120px;min-height:40px;padding:6px 10px;font:700 12.5px/1.3 var(--body);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;cursor:pointer}#engDel{color:#ffb3a8!important}',
+  '#engMap{width:100%;max-width:260px;height:auto;align-self:center;border-radius:8px;background:#1d4a66}',
+  '#engBtn{order:9;height:46px;padding:0 14px;font:700 14px var(--body);color:#ffe9bd;background:linear-gradient(180deg,rgba(190,140,60,.34),rgba(90,60,20,.3));border:1px solid rgba(240,198,114,.8);border-radius:9px;display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0;white-space:nowrap;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)}',
+  '#engBtn i{flex:none;width:22px;height:14px;border-radius:2px;background:linear-gradient(180deg,#d9b06a,#8c6a34);border:1px solid rgba(255,236,190,.8);box-shadow:inset 0 0 0 2px rgba(60,40,12,.35)}#engBtn small{margin-left:auto;font:600 11px/1 var(--body);color:#e6cf9f;overflow:hidden;text-overflow:ellipsis}html.m-kids #engBtn{display:none}',
+  '#gcRow#gcRow.c3{grid-template-columns:repeat(4,1fr)}#gcRow#gcRow.c3 #engBtn small{display:none}#gcRow#gcRow.c3 #cmpBtn,#gcRow#gcRow.c3 #engBtn{padding:0 10px;gap:8px}',
+  '@media (orientation:landscape) and (max-height:540px){#gcRow#gcRow.c3{grid-template-columns:repeat(4,1fr)!important}#gcRow#gcRow.c3 #engBtn{height:46px!important}}@media (orientation:landscape) and (max-height:540px) and (max-width:760px){#gcRow#gcRow.c3{grid-template-columns:1.3fr 1.15fr 1.15fr .85fr!important}}@media (orientation:landscape) and (max-height:540px) and (max-width:600px){#gcRow#gcRow.c3{grid-template-columns:1.3fr 1.15fr 1.15fr .7fr!important}#gcRow#gcRow.c3 #engBtn i{display:none}}@media (orientation:landscape) and (max-height:400px){#gcRow#gcRow.c3 #engBtn{height:40px!important}}@media (orientation:landscape) and (max-height:340px){#gcRow#gcRow.c3 #engBtn{height:36px!important}}',
+  '@media (max-width:700px){#gcRow#gcRow.c3{grid-template-columns:1fr 1fr}#gcRow#gcRow.c3 #cmpBtn{grid-column:auto;height:40px}#gcRow#gcRow.c3 #engBtn{height:40px}}'
+  ];
+  var st=document.createElement('style');st.textContent=css.join('\n');document.head.appendChild(st);
+  var ov=engEl('div','off',null,document.body);ov.id='eng';ENG.ov=ov;
+  var top=engEl('div','',null,ov);top.id='engTop';var h=engEl('h2','','刻印工房',top);ENG.cnt=engEl('small','','',h);ENG.cn=engEl('span','cn','0',top);
+  var x=engEl('button','','とじる',top);x.id='engX';x.type='button';x.addEventListener('click',function(){sClick(0,700,0.2);engClose();});
+  var tabs=engEl('div','',null,top);tabs.id='engTabs';ENG.tabs=[['all','すべて'],['bld','建物・お店'],['park','公園の遊具'],['ship','船']].map(function(t,i){var b=engEl('button',i?'':'on',t[1],tabs);b.type='button';
+    b.addEventListener('click',function(){sClick(0,900,0.15);ENG.flt=t[0];ENG.tabs.forEach(function(q){q.classList.toggle('on',q===b);});engList();ov.scrollTop=0;});return b;});
+  engEl('p','','ためたコインで、アイランドシティの建物や公園の遊具、クルーズ船に好きな文字を刻めます。強さや有利・不利は変わりません。刻んだ文字はこの端末に残り、出撃してその場所へ行くと、いつでも見られます。',ov).id='engHint';
+  ENG.grid=engEl('div','',null,ov);ENG.grid.id='engGrid';
+  var ed=engEl('div','off',null,document.body);ed.id='engEd';ENG.ed=ed;ed.addEventListener('click',function(e){if(e.target===ed)engEdClose();});
+  var bx=engEl('div','',null,ed);bx.id='engBox';ENG.edT=engEl('h3','','',bx);ENG.edS=engEl('p','','',bx);
+  var pw=engEl('div','',null,bx);pw.id='engPvW';ENG.pv=document.createElement('canvas');ENG.pv.id='engPv';pw.appendChild(ENG.pv);
+  ENG.inp=document.createElement('input');ENG.inp.type='text';ENG.inp.id='engIn';ENG.inp.autocomplete='off';ENG.inp.setAttribute('enterkeyhint','done');ENG.inp.setAttribute('aria-label','刻む文字');bx.appendChild(ENG.inp);
+  var rw=engEl('div','',null,bx);rw.id='engRow';ENG.num=engEl('span','','',rw);ENG.have=engEl('b','','',rw);
+  ENG.go=engEl('button','','',bx);ENG.go.id='engGo';ENG.go.type='button';ENG.go.addEventListener('click',engBuy);
+  ENG.msg=engEl('p','ok','',bx);
+  ENG.map=document.createElement('canvas');ENG.map.id='engMap';ENG.map.width=260;ENG.map.height=170;bx.appendChild(ENG.map);
+  var sub=engEl('div','sub',null,bx);ENG.gd=engEl('button','','',sub);ENG.gd.type='button';ENG.del=engEl('button','','この文字を消す',sub);ENG.del.id='engDel';ENG.del.type='button';var bk=engEl('button','','もどる',sub);bk.type='button';
+  ENG.gd.addEventListener('click',function(){var S=ENG.cur;if(!S)return;sClick(0,900,0.2);ENG.guide=ENG.guide===S.id?null:S.id;ENG.gd.textContent=ENG.guide===S.id?'案内をやめる':'次の出撃でここへ案内する';ENG.msg.textContent=ENG.guide===S.id?'次に出撃すると、この場所に地図のピンが立ちます。':'';});
+  ENG.del.addEventListener('click',engErase);bk.addEventListener('click',function(){sClick(0,700,0.2);engEdClose();});
+  ['keydown','keyup','keypress'].forEach(function(ev){ENG.inp.addEventListener(ev,function(e){e.stopPropagation();if(ev==='keydown'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();ENG.inp.blur();}});});
+  ENG.inp.addEventListener('input',function(e){if(!e.isComposing&&ENG.cur){var v=ENG.inp.value;if(engLen(v)>ENG.cur.max)ENG.inp.value=Array.from(v).slice(0,ENG.cur.max).join('');}ENG.del._a=null;ENG.del.textContent='この文字を消す';engPrev();});
+  ENG.inp.addEventListener('compositionend',function(){if(ENG.cur){var v=ENG.inp.value;if(engLen(v)>ENG.cur.max)ENG.inp.value=Array.from(v).slice(0,ENG.cur.max).join('');}engPrev();});
+  window.addEventListener('keydown',function(e){if(ENG.ov.classList.contains('off'))return;if(e.code==='Escape'){if(ENG.cur)engEdClose();else engClose();}});
+  var row=document.getElementById('gcRow');
+  if(row){var b=engEl('button','',null,row);b.id='engBtn';b.type='button';engEl('i','',null,b);b.appendChild(document.createTextNode('刻印工房'));engEl('small','','コインで文字を刻む',b);b.addEventListener('click',function(){sClick(0,900,0.2);engOpen();});}
+  // the plates go up once the world stands; the guide pin is set when the next sortie starts; a word when you first come up to your own engraving
+  var tries=0,iv=setInterval(function(){try{
+    if(!ENG.spots){var has=false;for(var k0 in ENG.my){has=true;break;}if(has&&++tries>2)engAll();return;}
+    if(!me.inGame||KIDS.on)return;
+    if(ENG.guide&&hs){var S=ENG.by[ENG.guide];ENG.guide=null;if(S&&ENG.my[S.id]&&!zoneOf(me.x,me.z).i){pinSet(S.x+S.vx*1.5,S.z+S.vz*1.5);banner('刻印の場所へ案内',S.n+' にピンを立てました',3);}}
+    for(var k in ENG.my){var Q=ENG.by[k];if(!Q||ENG.seen[k])continue;var d=Math.hypot(Q.x-me.x,Q.z-me.z);if(d<(Q.far?70:7)&&((Q.x-me.x)*Q.vx+(Q.z-me.z)*Q.vz<0||Q.two||Q.car)){ENG.seen[k]=1;banner('「'+ENG.my[k]+'」','あなたが刻んだ文字（'+Q.n+'）',3.2);break;}}
+  }catch(e){}},700);
 })();
 
 var COMPANIONS=[
