@@ -5554,7 +5554,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月17日','刻印工房：ためたコインで、アイランドシティの建物・お店（壁の銘板）、公園の遊具（ブランコ、スプリングカー、ジャングルジム、すべり台など）、クルーズ船の横に、好きな文字を刻める。タイトル画面の「刻印工房」から。建物は16文字まで、遊具は10文字まで、船は20文字まで。強さは変わらない。刻んだ文字はこの端末に残り、出撃してその場所へ行くと見られる（「次の出撃でここへ案内する」で地図のピンが立つ）／公園の看板（3か所）：画像1枚と文字（20文字まで）、押すと開くリンクをつけられる。看板の前で「看板のリンクを見る」を押すと行き先が出て、確かめてから開く。この端末にだけ保存され、ほかの人の画面には出ない／スタジアムシティに刻める場所を追加：ピッチをかこむ看板32枚（20文字まで）、ゴールの上の大型ビジョン2つ（画像・文字・リンク）、メインスタンド前の「名を刻むレンガ」400個（10文字まで、1個300コイン）／刻印工房に「みんなの刻印」の一覧（刻んだものを全員で見られる。準備ができしだい、刻んだ文字・看板・レンガが全員の画面に出るようになる）'],
+  [['2026年12月17日','刻印工房：ためたコインで、アイランドシティの建物・お店（壁の銘板）、公園の遊具（ブランコ、スプリングカー、ジャングルジム、すべり台など）、クルーズ船の横に、好きな文字を刻める。タイトル画面の「刻印工房」から。建物は16文字まで、遊具は10文字まで、船は20文字まで。強さは変わらない。刻んだ文字はこの端末に残り、出撃してその場所へ行くと見られる（「次の出撃でここへ案内する」で地図のピンが立つ）／公園の看板（3か所）：画像1枚と文字（20文字まで）、押すと開くリンクをつけられる。看板の前で「看板のリンクを見る」を押すと行き先が出て、確かめてから開く。この端末にだけ保存され、ほかの人の画面には出ない／スタジアムシティに刻める場所を追加：ピッチをかこむ看板32枚（20文字まで）、ゴールの上の大型ビジョン2つ（画像・文字・リンク）、メインスタンド前の「名を刻むレンガ」400個（10文字まで、1個300コイン）／刻印工房に「みんなの刻印」の一覧（刻んだものを全員で見られる。準備ができしだい、刻んだ文字・看板・レンガが全員の画面に出るようになる）／公園の看板とスタジアムの大型ビジョンに審査を追加：出した看板はまず「審査中」になり、通ったものだけが全員の画面に出る。掲載できなかったときは理由が出て、無料で出し直せる'],
    ['2026年12月16日','動きをなめらかに：画面の細かさを最初は軽めにして、余裕のある端末だけ自動でくっきりに上げる。数秒に1回カクッと止まるのを見つけたら、1〜2秒で細かさを下げる（今までは平均の速さしか見ておらず、止まりを見落としていた）／車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）／ART機を「パチスロ アイランドシティ」に：黒い筐体と光るLED、大きな液晶（川沿い・中央公園・花火大会のステージ、アイランドラッシュ、極アイランドラッシュの専用画面）、図柄を赤7・青7・BAR・ベル・スイカ・チェリー・リプレイの絵に、文字を金属風に。AT機も同じ筐体と図柄に／「パチスロ アイランドシティ」を新しいART機に作り直し（カジノのホールから入る別画面）：20スロ・40スロ・100スロ（1回転 60・120・300コイン）をえらべる、天井300G、川沿いと中央公園のステージ、花火大会のチャンスゾーン（期待度をためて最後にPUSH）、ナビつきのアイランドラッシュ（COMBOと上乗せ、1000枚でLIMIT BREAK）、90%で続く極アイランドラッシュ、オート・高速・目押しアシスト、データカウンター（ゲーム数・初当たりの履歴・差枚グラフ）／パチスロの入口を「パーラー アイランドシティ」に（カジノのホールから入る。入るときに年齢確認）／パチスロ アイランドシティをART機に（ラッシュ中はリプレイが増える）。レア役で「上乗せチャンス」の演出（PUSHで結果）。極ミッション（ベル6連・上乗せ3回・1000枚のどれかで極アイランドラッシュ）'],
    ['2026年12月11日','地図にピン（目印）を立てられるようにした：右上の地図を開いて行きたい場所をタップするとピンが立ち、その場所に光の柱、画面に方向と距離の目印（画面の外なら端に矢印）、ミニマップと全体マップにピンと自分からの点線が出る。別の場所をタップで移動、ピンをタップするか「ピンを消す」で消える。着くと自動で消える'],
    ['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）／歩き方を速さに合わせた：ゆっくり動かすと歩き、速くなるにつれて早歩き・小走り・走りへ自然につながる（構えながら・荷物を持って・後ろへ下がるときも、走りのスロー再生にならない）／バイクは、サドルに腰を下ろし、両手でハンドルを握り、足をステップに置く。ハンドルを切ると手も一緒に動き、止まると片足を地面につく（ハンドルと座席の形も手足が届くように直した）／スプリングカーは両手で持ち手を握る／コイン10万プレゼントを再開：まだ受け取っていない人は、スタート地点そばの「のるーと のりば」の横でひろえる（1回限り・期限なし）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
@@ -10781,7 +10781,7 @@ function engCoins(){return Math.floor(coins).toLocaleString('ja-JP');}
 function engOpen(){pubLoad(true);engAll();ENG.ov.classList.remove('off');ENG.ov.scrollTop=0;engList();}
 function engClose(){ENG.ov.classList.add('off');engEdClose();adEdClose();brClose();}
 function engEdClose(){ENG.ed.classList.add('off');ENG.cur=null;try{ENG.inp.blur();}catch(e){}}
-function engOwner(R){return R.mine?(R.pub?'あなた（みんなに公開中）':'あなた（この端末だけ）'):R.n+' さん';}
+function engOwner(R){if(R.mine&&R.pub&&R.st==='wait')return 'あなた（審査中）';if(R.mine&&R.pub&&R.st==='ng')return 'あなた（掲載できませんでした）';return R.mine?(R.pub?'あなた（みんなに公開中）':'あなた（この端末だけ）'):R.n+' さん';}
 function engList(){
   var L=engSpots(),G=ENG.grid,n=0,b;G.textContent='';ENG.cn.textContent=engCoins();
   L.forEach(function(S){var R=S.st==='ad'?adGet(S.id):engRec(S.id);if(R&&R.mine)n++;});for(b=0;b<BR.n;b++){var Q=brGet(b);if(Q&&Q.mine)n++;}
@@ -10799,8 +10799,8 @@ function engList(){
     engEl('h3','',C[1],G);var box=engEl('div','engG',null,G);
     ls.forEach(function(S){var ad=S.st==='ad',R=rec(S),lock=pubLock(ad?'a':'e',S.id),b2=engEl('button','engC'+(R&&R.mine?' on':''),null,box);b2.type='button';
       engEl('b','',S.n,b2);engEl('small','',(S.pn?S.pn:'')+(S.zn||S.cat==='ship'?(S.cat==='ship'?'岸壁がわ':''):(S.pn?'・':'')+'スタートから約'+S.d+'m'),b2);
-      if(R){engEl('q','',ad?((R.t||'（画像だけ）')+(R.u?'　▶ '+adHost(R.u):'')):R.x,b2);engEl('small','by',engOwner(R),b2);}else engEl('em','',ad?'まだ出ていません':'まだ何も刻まれていません',b2);
-      var r=engEl('span','engR',null,b2);engEl('i','',ad?'画像1枚・'+S.max+'文字・リンク':S.max+'文字まで',r);engEl('u','',lock?'あと'+lock+'日は上書きできません':(ad?adPrice(S,R):S.price).toLocaleString('ja-JP')+' コイン',r);
+      if(R){engEl('q','',ad?((R.t||'（画像だけ）')+(R.u?'　▶ '+adHost(R.u):'')):R.x,b2);engEl('small','by',engOwner(R),b2);}else engEl('em','',ad?(lock?'ほかの人の看板が審査中です':'まだ出ていません'):'まだ何も刻まれていません',b2);
+      var r=engEl('span','engR',null,b2);engEl('i','',ad?'画像1枚・'+S.max+'文字・リンク':S.max+'文字まで',r);engEl('u','',lock?'あと'+lock+'日は上書きできません':(ad&&!adPrice(S,R)?'出し直しは無料':(ad?adPrice(S,R):S.price).toLocaleString('ja-JP')+' コイン'),r);
       b2.addEventListener('click',function(){sClick(0,900,0.2);if(ad)adEdit(S);else engEdit(S);});});
   });
 }
@@ -10913,8 +10913,9 @@ function adUrl(u){ // only ordinary web addresses; anything else is dropped
   if(typeof u!=='string')return '';u=u.replace(/\s+/g,'');if(!u||u.length>300)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;
   try{var o=new URL(u);if(o.protocol!=='https:'&&o.protocol!=='http:')return '';if(!o.hostname||o.hostname.indexOf('.')<0||o.username||o.password)return '';return o.href;}catch(e){return '';}
 }
-function adGet(id){var P=pubRec('a',id);if(P)return {t:P.x,u:P.l||'',i:PUB.img[id]||'',n:P.n,mine:pubMine(P),pub:true};var A=AD.my[id];if(A&&!(PUB.ok===true&&PUB.d.a[id]))return {t:A.t,u:A.u,i:A.i,n:'',mine:true,pub:false};return null;}
-function adPrice(S,R){return (R&&R.mine?AD.again:AD.first)*(S.wide?4:1);}
+function adGet(id){var P=pubRec('a',id);if(P)return {t:P.x,u:P.l||'',i:PUB.img[id]||'',n:P.n,mine:pubMine(P),pub:true,st:pubAdSt(id),why:pubAdWhy(id)};var A=AD.my[id];if(A&&!(PUB.ok===true&&PUB.d.a[id]))return {t:A.t,u:A.u,i:A.i,n:'',mine:true,pub:false};return null;}
+function adPrice(S,R){if(R&&R.mine&&R.st==='ng')return 0;return (R&&R.mine?AD.again:AD.first)*(S.wide?4:1);}   // a board that was turned down may be redone for nothing
+function adCost(p){return p?'（'+p.toLocaleString('ja-JP')+' コイン）':'（無料）';}
 function adHost(u){try{return new URL(u).hostname;}catch(e){return '';}}
 function adSpots(add,pk){ // two boards by the playground nearest the start, one by the next
   function free(x,z,got){var q,a;if(!inP(x,z,ISL))return false;for(a=0;a<6.3;a+=0.785)if(engIn(x+Math.cos(a)*3.2,z+Math.sin(a)*3.2)||!inP(x+Math.cos(a)*4,z+Math.sin(a)*4,ISL))return false;if(engIn(x,z))return false;
@@ -10992,10 +10993,10 @@ function adPrev(){
   function paint(im){adDraw(AD.pv,A,im);}
   if(A.i){if(AD.imgEl&&AD.imgEl._s===A.i&&AD.imgEl.complete)paint(AD.imgEl);else{var im=new Image();im._s=A.i;im.onload=function(){AD.imgEl=im;if(AD.cur===S)adDraw(AD.pv,adNow(),im);};im.src=A.i;paint(null);}}else paint(null);
   AD.num.textContent=engLen(A.t)+' / '+S.max+' 文字';AD.have.textContent='所持コイン '+engCoins();
-  AD.own.textContent=old&&!mine?'いまは '+old.n+' さんの看板が出ています。'+(lock?'あと'+lock+'日は上書きできません。':'出してから7日たったので、上書きできます。'):(mine?(old.pub?'あなたの看板です。みんなの画面に出ています。':'あなたの看板です。いまは、この端末にだけ出ています。'+(pubLive()?'下のボタンで、みんなの画面にも出せます。':'')):'');
+  AD.own.textContent=!old&&lock?'ほかの人の看板が審査中です。あと'+lock+'日は上書きできません。':old&&!mine?'いまは '+old.n+' さんの看板が出ています。'+(lock?'あと'+lock+'日は上書きできません。':'出してから7日たったので、上書きできます。'):(mine?(old.pub?(old.st==='wait'?'あなたの看板です。いま審査中で、通るとみんなの画面に出ます（1時間ほどかかることがあります）。それまでは、あなたの画面にだけ出ます。':old.st==='ng'?'この看板は掲載できませんでした'+(old.why?'（'+old.why+'）':'')+'。内容を変えて、無料で出し直せます。':'あなたの看板です。審査を通って、みんなの画面に出ています。'):'あなたの看板です。いまは、この端末にだけ出ています。'+(pubLive()?'下のボタンで、みんなの画面にも出せます。':'')):'');
   AD.uMsg.textContent=bad?'リンクは https:// で始まるふつうのアドレスだけ使えます':A.u?'押すと開く先：'+adHost(A.u):'リンクなしでも出せます';AD.uMsg.style.color=bad?'#ffb3a8':'';
-  AD.buy.disabled=empty||bad||ng||same||lack>0||lock>0||!!AD.busy;AD.buy.textContent=AD.busy?'送信中…':lock?'あと'+lock+'日は上書きできません':empty?'画像か文字を入れてください':bad?'リンクを直してください':ng?'この言葉は使えません':same?'いま出ている看板と同じです':lack>0?'コインが足りません（あと '+lack.toLocaleString('ja-JP')+'）':free?'みんなの画面にも出す（無料）':(mine?'看板をはりかえる':old?'上書きして看板を出す':'看板を出す')+'（'+price.toLocaleString('ja-JP')+' コイン）';
-  AD.note.textContent=pubLive()?'画像・文字・リンクは、このゲームを遊ぶ全員の画面に出ます。人の顔や名前、連絡先など、個人が分かるものは入れないでください。リンクは、行き先を確かめる画面が出てから開きます。':'いまは、画像・文字・リンクはこの端末にだけ保存され、ほかの人の画面には出ません。リンクは、行き先を確かめる画面が出てから開きます。';
+  AD.buy.disabled=empty||bad||ng||same||lack>0||lock>0||!!AD.busy;AD.buy.textContent=AD.busy?'送信中…':lock?'あと'+lock+'日は上書きできません':empty?'画像か文字を入れてください':bad?'リンクを直してください':ng?'この言葉は使えません':same?(old.st==='ng'?'内容を変えると出し直せます':'いま出ている看板と同じです'):lack>0?'コインが足りません（あと '+lack.toLocaleString('ja-JP')+'）':free?'みんなの画面にも出す（無料）':(mine?'看板をはりかえる':old?'上書きして看板を出す':'看板を出す')+adCost(price);
+  AD.note.textContent=pubLive()?(PUB.rev!==false?'出した看板は、まず審査されます。通ったものだけが全員の画面に出ます。子どもも遊ぶゲームなので、こわい・いやらしい・だれかを傷つける内容や、あやしいリンクは掲載されません。':'')+'画像・文字・リンクは、このゲームを遊ぶ全員の画面に出ます。人の顔や名前、連絡先など、個人が分かるものは入れないでください。リンクは、行き先を確かめる画面が出てから開きます。':'いまは、画像・文字・リンクはこの端末にだけ保存され、ほかの人の画面には出ません。リンクは、行き先を確かめる画面が出てから開きます。';
 }
 function adEdit(S){
   var old=adGet(S.id),mine=!!old&&old.mine,A=mine?old:{t:'',u:'',i:''};AD.cur=S;AD.ed.classList.remove('off');AD.ed.scrollTop=0;AD.edT.textContent=S.n;
@@ -11012,7 +11013,7 @@ function adBuy(){
   function done(){AD.busy=false;var keep=AD.my[S.id];AD.my[S.id]=A;if(!adSave()){if(keep)AD.my[S.id]=keep;else delete AD.my[S.id];if(!pubLive()){fail('保存できませんでした（端末の空きが足りません）。画像を小さいものに変えてみてください。');return;}}
     coins-=price;saveMeta();try{adPut(S.id);}catch(e){}
     [784,988,1175,1568].forEach(function(f,i){tone({f:f,dur:i===3?0.6:0.16,v:0.06,type:'triangle',t0:i*0.13,rv:0.4});});
-    if(AD.cur===S){adEdit(S);AD.msg.textContent=(mine?'看板をはりかえました。':'看板を出しました。')+(pubLive()?'みんなの画面に出ます。':'出撃して、その場所で見られます。');}engList();}
+    if(AD.cur===S){adEdit(S);AD.msg.textContent=(mine?'看板をはりかえました。':'看板を出しました。')+(pubLive()?(PUB.rev!==false?'審査を通ると、みんなの画面に出ます。':'みんなの画面に出ます。'):'出撃して、その場所で見られます。');}engList();}
   if(!pubLive()){done();return;}
   AD.busy=true;adPrev();pubPut('a',S.id,{x:A.t,l:A.u}).then(function(){return pubImgPut(S.id,A.i).then(function(){PUB.imgT[S.id]=PUB.d.a[S.id].t;},function(){PUB.imgT[S.id]=PUB.d.a[S.id].t;PUB.img[S.id]='';});}).then(done,function(e){fail(e.message);});
 }
@@ -11060,7 +11061,7 @@ function adErase(){var S=AD.cur,old=S?adGet(S.id):null;if(!old||!old.mine)return
   AD.go.addEventListener('click',function(){setTimeout(adAskClose,50);});no.addEventListener('click',function(){sClick(0,700,0.2);adAskClose();});
 })();
 /* ---------- engravings, billboards and bricks shared with every player: kept in the same database as the ranking, under /pub. Where that is not reachable (the Artifact copy, no signal, or the table not opened yet) everything stays on this device as before ---------- */
-var PUB={ok:null,d:{e:{},a:{},b:{},r:{}},img:{},imgT:{},at:0,busy:false,WEEK:6048e5,err:'',moved:false};
+var PUB={rev:null,k:{},ok:null,d:{e:{},a:{},b:{},r:{}},img:{},imgT:{},at:0,busy:false,WEEK:6048e5,err:'',moved:false};
 var PUBTEST=false;   // the test build never touches the real table: only the stand-in a test page supplies
 function pubCan(){if(PUBTEST&&!window.__db)return false;return worldOk()&&PUB.ok!==false;}                       // worth trying the shared table
 function pubLive(){return pubCan()&&PUB.ok===true;}                      // the shared table has answered
@@ -11076,19 +11077,24 @@ function pubClean(j){ // take only well-formed records; anything else in the tab
   var r=j.r;if(r&&typeof r==='object')for(k in r){if(!/^[eab]_[a-z0-9_-]{1,24}$/.test(k)||!r[k]||typeof r[k]!=='object')continue;o.r[k]={};for(u in r[k])if(fin(r[k][u]))o.r[k][u]=r[k][u];}
   return o;
 }
+// billboards are looked at by a reviewer before anyone but their owner sees them: 'ok' passed, 'ng' turned down, 'wait' not looked at yet. Where the table has no review list, everything counts as passed
+function pubAdSt(id){var P=PUB.d.a[id];if(!P||PUB.rev===false)return 'ok';var K=PUB.k[id];return K&&K.t===P.t?(K.v?'ok':'ng'):'wait';}
+function pubAdWhy(id){var K=PUB.k[id];return (K&&K.r)||'';}
+function pubKClean(j){var o={},k;if(j&&typeof j==='object')for(k in j){var v=j[k];if(pubKey(k)&&v&&typeof v==='object'&&fin(v.t))o[k]={t:v.t,v:v.v===1?1:0,r:engClean(typeof v.r==='string'?v.r:'',40)};}return o;}
 function pubHidden(K,id){var P=PUB.d[K][id],R=PUB.d.r[K+'_'+id];if(!P||!R)return false;var n=0,meU=pubUid();for(var u in R)if(R[u]===P.t){if(u===meU)return true;n++;}return n>=3;}
-function pubRec(K,id){if(PUB.ok!==true)return null;var P=PUB.d[K][id];if(!P||pubHidden(K,id))return null;if(KIDS.on&&P.u!==pubUid())return null;return P;}
+function pubRec(K,id){if(PUB.ok!==true)return null;var P=PUB.d[K][id];if(!P||pubHidden(K,id))return null;if(KIDS.on&&P.u!==pubUid())return null;if(K==='a'&&!pubMine(P)&&pubAdSt(id)!=='ok')return null;return P;}
 function pubMine(P){return !!P&&!!pubUid()&&P.u===pubUid();}
-function pubLock(K,id){var P=PUB.ok===true?PUB.d[K][id]:null;if(!P||pubMine(P))return 0;var left=P.t+PUB.WEEK-Date.now();return left>0?Math.ceil(left/864e5):0;}   // days until someone else's may be written over
+function pubLock(K,id){var P=PUB.ok===true?PUB.d[K][id]:null;if(!P||pubMine(P))return 0;if(K==='a'&&pubAdSt(id)==='ng')return 0;var left=P.t+PUB.WEEK-Date.now();return left>0?Math.ceil(left/864e5):0;}   // days until someone else's may be written over
 function pubLoad(force){
   if(!pubCan()||PUB.busy||(!force&&Date.now()<PUB.at))return;PUB.busy=true;PUB.at=Date.now()+60000;
-  wJson(pubUrl('d')).then(function(j){PUB.d=pubClean(j);PUB.ok=true;PUB.err='';},function(e){if(/permission/i.test(String(e&&e.message)))PUB.ok=false;else PUB.err='みんなの刻印を読みこめませんでした。電波のよいところでもう一度開いてください。';})
+  wJson(pubUrl('d')).then(function(j){var d=pubClean(j);return wJson(pubUrl('ok')).then(function(k){PUB.k=pubKClean(k);PUB.rev=true;},function(e){if(/permission/i.test(String(e&&e.message)))PUB.rev=false;}).then(function(){PUB.d=d;PUB.ok=true;PUB.err='';});})
+    .then(null,function(e){if(/permission/i.test(String(e&&e.message)))PUB.ok=false;else PUB.err='みんなの刻印を読みこめませんでした。電波のよいところでもう一度開いてください。';})
     .then(function(){PUB.busy=false;try{engAll();brAll();if(ENG.ov&&!ENG.ov.classList.contains('off')){engList();if(ENG.cur)engPrev();if(AD.cur)adPrev();if(BR.open)brShow();}}catch(e){}});
 }
 function pubPut(K,id,rec){ // write one record as this browser's account; resolves with the stored record, rejects with a reason in Japanese
   rec.u='';rec.n=pubName();rec.t={'.sv':'timestamp'};
   return worldAuth().then(function(tok){rec.u=pubUid();return wJson(pubUrl('d/'+K+'/'+id,tok),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});})
-    .then(function(j){var o={u:pubUid(),n:rec.n,x:rec.x,t:(j&&fin(j.t))?j.t:Date.now()};if(K==='a')o.l=adUrl(rec.l);PUB.d[K][id]=o;delete PUB.d.r[K+'_'+id];return o;},
+    .then(function(j){var o={u:pubUid(),n:rec.n,x:rec.x,t:(j&&fin(j.t))?j.t:Date.now()};if(K==='a'){o.l=adUrl(rec.l);delete PUB.k[id];}PUB.d[K][id]=o;delete PUB.d.r[K+'_'+id];return o;},
       function(e){var m=String(e&&e.message);if(/permission/i.test(m)){PUB.at=0;pubLoad(true);throw new Error('ほかの人が先に入れたか、まだ上書きできない場所です。');}throw new Error('送れませんでした。電波のよいところでもう一度ためしてください。');});
 }
 function pubDel(K,id){return worldAuth().then(function(tok){return fetch(pubUrl('d/'+K+'/'+id,tok),{method:'DELETE'});}).then(function(r){if(!r.ok)throw new Error('消せませんでした。');delete PUB.d[K][id];});}
@@ -11107,7 +11113,7 @@ function pubList(G){ // everything engraved so far, newest first, for anyone to 
   if(PUB.ok===false||!pubCan()){engEl('p','engNote','みんなに見える刻印は、いま準備中です。準備ができるまでは、刻んだ文字は自分の端末にだけ出ます。',G);return;}
   if(PUB.ok!==true){engEl('p','engNote',PUB.err||'読み込み中…',G);pubLoad();return;}
   var L=[],k;for(k in PUB.d.e)if(ENG.by[k]&&!pubHidden('e',k))L.push(['e',k,PUB.d.e[k],ENG.by[k].n+(ENG.by[k].pn?'（'+ENG.by[k].pn+'）':'')]);
-  for(k in PUB.d.a)if(ENG.by[k]&&!pubHidden('a',k))L.push(['a',k,PUB.d.a[k],ENG.by[k].n+(ENG.by[k].pn?'（'+ENG.by[k].pn+'）':'')]);
+  for(k in PUB.d.a)if(ENG.by[k]&&!pubHidden('a',k)&&(pubAdSt(k)==='ok'||pubMine(PUB.d.a[k])))L.push(['a',k,PUB.d.a[k],ENG.by[k].n+(ENG.by[k].pn?'（'+ENG.by[k].pn+'）':'')+(pubAdSt(k)==='wait'?'　審査中':pubAdSt(k)==='ng'?'　掲載できませんでした':'')]);
   for(k in PUB.d.b)if(k<BR.n&&!pubHidden('b',k))L.push(['b',k,PUB.d.b[k],'名を刻むレンガ '+brName(+k)]);
   L.sort(function(a,b){return b[2].t-a[2].t;});
   engEl('h3','','みんなの刻印（'+L.length+'件・新しい順）',G);
@@ -11118,7 +11124,7 @@ function pubList(G){ // everything engraved so far, newest first, for anyone to 
     var by=engEl('div','by',null,row);engEl('b','',P.n+(pubMine(P)?'（あなた）':''),by);engEl('i','',pubDate(P.t),by);
     if(!pubMine(P)){var rp=engEl('button','','通報',by);rp.type='button';rp.addEventListener('click',function(){if(!rp._a){rp._a=1;rp.textContent='もう一度押すと通報';return;}rp.disabled=true;rp.textContent='送信中…';pubReport(r[0],r[1]).then(function(){engList();},function(){rp.textContent='送れませんでした';});});}
   });
-  engEl('p','engNote','よくない言葉や、だれかを傷つける内容を見つけたら「通報」を押してください。通報した人の画面からはすぐ消え、3人が通報すると全員の画面から消えます。',G);
+  engEl('p','engNote','よくない言葉や、だれかを傷つける内容を見つけたら「通報」を押してください。通報した人の画面からはすぐ消え、3人が通報すると全員の画面から消えます。'+(PUB.rev!==false?'看板と大型ビジョンは、審査を通ったものだけがここに出ます。':''),G);
 }
 /* ---------- the name bricks of Stadium City: a paved strip at the foot of the main stand, 400 bricks, each carrying a name bought with coins ---------- */
 var BR={cols:40,rows:10,n:400,w:1.2,h:0.6,price:300,max:10,my:{},tiles:null,sel:-1,open:false,last:-1,z0:78.2};
