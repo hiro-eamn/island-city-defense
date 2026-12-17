@@ -5554,7 +5554,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月17日','刻印工房：ためたコインで、アイランドシティの建物・お店（壁の銘板）、公園の遊具（ブランコ、スプリングカー、ジャングルジム、すべり台など）、クルーズ船の横に、好きな文字を刻める。タイトル画面の「刻印工房」から。建物は16文字まで、遊具は10文字まで、船は20文字まで。強さは変わらない。刻んだ文字はこの端末に残り、出撃してその場所へ行くと見られる（「次の出撃でここへ案内する」で地図のピンが立つ）'],
+  [['2026年12月17日','刻印工房：ためたコインで、アイランドシティの建物・お店（壁の銘板）、公園の遊具（ブランコ、スプリングカー、ジャングルジム、すべり台など）、クルーズ船の横に、好きな文字を刻める。タイトル画面の「刻印工房」から。建物は16文字まで、遊具は10文字まで、船は20文字まで。強さは変わらない。刻んだ文字はこの端末に残り、出撃してその場所へ行くと見られる（「次の出撃でここへ案内する」で地図のピンが立つ）／公園の看板（3か所）：画像1枚と文字（20文字まで）、押すと開くリンクをつけられる。看板の前で「看板のリンクを見る」を押すと行き先が出て、確かめてから開く。この端末にだけ保存され、ほかの人の画面には出ない'],
    ['2026年12月16日','動きをなめらかに：画面の細かさを最初は軽めにして、余裕のある端末だけ自動でくっきりに上げる。数秒に1回カクッと止まるのを見つけたら、1〜2秒で細かさを下げる（今までは平均の速さしか見ておらず、止まりを見落としていた）／車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）／ART機を「パチスロ アイランドシティ」に：黒い筐体と光るLED、大きな液晶（川沿い・中央公園・花火大会のステージ、アイランドラッシュ、極アイランドラッシュの専用画面）、図柄を赤7・青7・BAR・ベル・スイカ・チェリー・リプレイの絵に、文字を金属風に。AT機も同じ筐体と図柄に／「パチスロ アイランドシティ」を新しいART機に作り直し（カジノのホールから入る別画面）：20スロ・40スロ・100スロ（1回転 60・120・300コイン）をえらべる、天井300G、川沿いと中央公園のステージ、花火大会のチャンスゾーン（期待度をためて最後にPUSH）、ナビつきのアイランドラッシュ（COMBOと上乗せ、1000枚でLIMIT BREAK）、90%で続く極アイランドラッシュ、オート・高速・目押しアシスト、データカウンター（ゲーム数・初当たりの履歴・差枚グラフ）／パチスロの入口を「パーラー アイランドシティ」に（カジノのホールから入る。入るときに年齢確認）／パチスロ アイランドシティをART機に（ラッシュ中はリプレイが増える）。レア役で「上乗せチャンス」の演出（PUSHで結果）。極ミッション（ベル6連・上乗せ3回・1000枚のどれかで極アイランドラッシュ）'],
    ['2026年12月11日','地図にピン（目印）を立てられるようにした：右上の地図を開いて行きたい場所をタップするとピンが立ち、その場所に光の柱、画面に方向と距離の目印（画面の外なら端に矢印）、ミニマップと全体マップにピンと自分からの点線が出る。別の場所をタップで移動、ピンをタップするか「ピンを消す」で消える。着くと自動で消える'],
    ['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）／歩き方を速さに合わせた：ゆっくり動かすと歩き、速くなるにつれて早歩き・小走り・走りへ自然につながる（構えながら・荷物を持って・後ろへ下がるときも、走りのスロー再生にならない）／バイクは、サドルに腰を下ろし、両手でハンドルを握り、足をステップに置く。ハンドルを切ると手も一緒に動き、止まると片足を地面につく（ハンドルと座席の形も手足が届くように直した）／スプリングカーは両手で持ち手を握る／コイン10万プレゼントを再開：まだ受け取っていない人は、スタート地点そばの「のるーと のりば」の横でひろえる（1回限り・期限なし）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
@@ -5632,6 +5632,7 @@ function updMeta(dt,use){
     if(!hasKey&&pd<7){if(!promptTxt)promptTxt='歩いてなら入れます（車で入るには駐車場の自動キーが必要）';howKey();}
   }
   if(me.down||myVeh||carry)return;
+  if(!promptAct&&adTick(use))return;
   // the mall's clothes counter
   if(MALL){
     var md=Math.hypot(MALL.x-me.x,MALL.z-me.z);
@@ -10697,6 +10698,7 @@ function engSpots(){ // every place that can be engraved, found from what was ac
     pk.sort(function(a,b){return Math.hypot(a.x-SPAWN.x,a.z-SPAWN.z)-Math.hypot(b.x-SPAWN.x,b.z-SPAWN.z);});
     var PN=['スタート近くの公園','2番目に近い公園','3番目に近い公園','4番目に近い公園','5番目に近い公園'];pk.forEach(function(o,k){o.n=PN[k]||'公園';});
     function nm(o,kind){var P=park(o[0],o[1]);P.c[kind]=(P.c[kind]||0)+1;return [P.n,P.c[kind]];}
+    ENG.pk=pk;
     var cl=[];(CPK.sw||[]).forEach(function(s){for(var k=0;k<cl.length;k++)if(Math.hypot(cl[k].m[0].x-s.x,cl[k].m[0].z-s.z)<7){cl[k].m.push(s);return;}cl.push({m:[s]});});
     cl.forEach(function(c){var x=0,z=0,s0=c.m[0];c.m.forEach(function(s){x+=s.x/c.m.length;z+=s.z/c.m.length;});var N=nm([x,z],'sw');
       add({id:'sw'+Math.round(x)+'_'+Math.round(z),cat:'park',n:'ブランコ',pn:N[0],note:'ブランコの上の横棒に立てる札',max:10,price:150,st:'toy',x:x,y:s0.y+0.31,z:z,ry:s0.th,w:2,h:0.4,two:1,vx:Math.sin(s0.th),vz:Math.cos(s0.th)});});
@@ -10712,6 +10714,7 @@ function engSpots(){ // every place that can be engraved, found from what was ac
     if(SHIP){var q=SHIP.loc(SHIP.gw[0],SHIP.gw[1])[1]>0?1:-1,a=SHIP.wp(42,q*21.62),b=SHIP.wp(42,q*40),o0=SHIP.wp(42,0),nx=b[0]-o0[0],nz=b[1]-o0[1],nl=Math.hypot(nx,nz)||1;
       add({id:'ship',cat:'ship',n:'クルーズ船の横',note:'岸壁がわの白い船体に、大きな文字で',max:20,price:3000,st:'hull',x:a[0],y:9.2,z:a[1],ry:Math.atan2(nx/nl,nz/nl),w:50,h:50/10.667,vx:nx/nl,vz:nz/nl,far:1});}
   }catch(e){}
+  try{if(ENG.pk)adSpots(add,ENG.pk);}catch(e){}
   ENG.spots=L;return L;
 }
 function engDraw(c,text,st){ // paint a plate: bronze plaque, white toy tag, wooden sign, or bare letters for the hull and the little cars
@@ -10743,7 +10746,7 @@ function engDraw(c,text,st){ // paint a plate: bronze plaque, white toy tag, woo
 function engSize(S){return S.st==='hull'?[2048,192]:S.st==='bronze'?[1024,256]:[640,128];}
 function engDrop(id){var M=ENG.mesh[id];if(!M)return;if(M.g.parent)M.g.parent.remove(M.g);M.tex.dispose();M.mat.dispose();M.geo.dispose();if(M.pg)M.pg.dispose();if(M.pm)M.pm.dispose();delete ENG.mesh[id];}
 function engPut(id){ // make, redraw or remove the plate of one place to match what is saved
-  var S=ENG.by[id],t=ENG.my[id];if(!S)return;
+  var S=ENG.by[id],t=ENG.my[id];if(!S)return;if(S.st==='ad'){adPut(id);return;}
   if(!t){engDrop(id);return;}
   var M=ENG.mesh[id];
   if(!M){
@@ -10762,18 +10765,21 @@ function engPut(id){ // make, redraw or remove the plate of one place to match w
   }
   engDraw(M.c,t,S.st);M.tex.needsUpdate=true;
 }
-function engAll(){engSpots();for(var k in ENG.my)if(ENG.by[k])try{engPut(k);}catch(e){}}
+function engAll(){engSpots();for(var k in ENG.my)if(ENG.by[k])try{engPut(k);}catch(e){}for(k in AD.my)if(ENG.by[k])try{adPut(k);}catch(e){}}
 function engEl(tag,cls,txt,par){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==null&&txt!==undefined)e.textContent=txt;if(par)par.appendChild(e);return e;}
 function engCoins(){return Math.floor(coins).toLocaleString('ja-JP');}
 function engOpen(){engAll();ENG.ov.classList.remove('off');ENG.ov.scrollTop=0;engList();}
-function engClose(){ENG.ov.classList.add('off');engEdClose();}
+function engClose(){ENG.ov.classList.add('off');engEdClose();adEdClose();}
 function engEdClose(){ENG.ed.classList.add('off');ENG.cur=null;try{ENG.inp.blur();}catch(e){}}
 function engList(){
   var L=engSpots(),G=ENG.grid,n=0;G.textContent='';ENG.cn.textContent=engCoins();
-  for(var k in ENG.my)if(ENG.by[k])n++;ENG.cnt.textContent=' '+n+' / '+L.length+' か所';
-  [['bld','建物・お店'],['park','公園の遊具'],['ship','船']].forEach(function(C){
+  for(var k in ENG.my)if(ENG.by[k])n++;for(k in AD.my)if(ENG.by[k])n++;ENG.cnt.textContent=' '+n+' / '+L.length+' か所';
+  [['bld','建物・お店'],['park','公園の遊具'],['ship','船'],['ad','看板（画像とリンク）']].forEach(function(C){
     if(ENG.flt!=='all'&&ENG.flt!==C[0])return;var ls=L.filter(function(S){return S.cat===C[0];});if(!ls.length)return;ls=ls.filter(function(S){return ENG.my[S.id];}).concat(ls.filter(function(S){return !ENG.my[S.id];}));
     engEl('h3','',C[1],G);var box=engEl('div','engG',null,G);
+    if(C[0]==='ad'){ls.forEach(function(S){var A=AD.my[S.id],b=engEl('button','engC'+(A?' on':''),null,box);b.type='button';engEl('b','',S.n,b);engEl('small','',(S.pn?S.pn+'・':'')+'スタートから約'+S.d+'m',b);
+      if(A)engEl('q','',(A.t||'（画像だけ）')+(A.u?'　▶ '+adHost(A.u):''),b);else engEl('em','','まだ立っていません',b);var r=engEl('span','engR',null,b);engEl('i','','画像1枚・'+S.max+'文字・リンク',r);engEl('u','',(A?AD.again:AD.first).toLocaleString('ja-JP')+' コイン',r);
+      b.addEventListener('click',function(){sClick(0,900,0.2);adEdit(S);});});return;}
     ls.forEach(function(S){var t=ENG.my[S.id],b=engEl('button','engC'+(t?' on':''),null,box);b.type='button';
       engEl('b','',S.n,b);engEl('small','',(S.pn?S.pn+'・':'')+(S.cat==='ship'?'岸壁がわ':'スタートから約'+S.d+'m'),b);
       if(t)engEl('q','',t,b);else engEl('em','','まだ何も刻まれていません',b);
@@ -10844,9 +10850,9 @@ function engErase(){var S=ENG.cur;if(!S||!ENG.my[S.id])return;if(ENG.del._a!==S.
   var ov=engEl('div','off',null,document.body);ov.id='eng';ENG.ov=ov;
   var top=engEl('div','',null,ov);top.id='engTop';var h=engEl('h2','','刻印工房',top);ENG.cnt=engEl('small','','',h);ENG.cn=engEl('span','cn','0',top);
   var x=engEl('button','','とじる',top);x.id='engX';x.type='button';x.addEventListener('click',function(){sClick(0,700,0.2);engClose();});
-  var tabs=engEl('div','',null,top);tabs.id='engTabs';ENG.tabs=[['all','すべて'],['bld','建物・お店'],['park','公園の遊具'],['ship','船']].map(function(t,i){var b=engEl('button',i?'':'on',t[1],tabs);b.type='button';
+  var tabs=engEl('div','',null,top);tabs.id='engTabs';ENG.tabs=[['all','すべて'],['bld','建物'],['park','遊具'],['ship','船'],['ad','看板']].map(function(t,i){var b=engEl('button',i?'':'on',t[1],tabs);b.type='button';
     b.addEventListener('click',function(){sClick(0,900,0.15);ENG.flt=t[0];ENG.tabs.forEach(function(q){q.classList.toggle('on',q===b);});engList();ov.scrollTop=0;});return b;});
-  engEl('p','','ためたコインで、アイランドシティの建物や公園の遊具、クルーズ船に好きな文字を刻めます。強さや有利・不利は変わりません。刻んだ文字はこの端末に残り、出撃してその場所へ行くと、いつでも見られます。',ov).id='engHint';
+  engEl('p','','ためたコインで、アイランドシティの建物や公園の遊具、クルーズ船に好きな文字を刻めます。公園には、画像とリンクつきの看板も立てられます。強さや有利・不利は変わりません。刻んだ文字はこの端末に残り、出撃してその場所へ行くと、いつでも見られます。',ov).id='engHint';
   ENG.grid=engEl('div','',null,ov);ENG.grid.id='engGrid';
   var ed=engEl('div','off',null,document.body);ed.id='engEd';ENG.ed=ed;ed.addEventListener('click',function(e){if(e.target===ed)engEdClose();});
   var bx=engEl('div','',null,ed);bx.id='engBox';ENG.edT=engEl('h3','','',bx);ENG.edS=engEl('p','','',bx);
@@ -10862,16 +10868,151 @@ function engErase(){var S=ENG.cur;if(!S||!ENG.my[S.id])return;if(ENG.del._a!==S.
   ['keydown','keyup','keypress'].forEach(function(ev){ENG.inp.addEventListener(ev,function(e){e.stopPropagation();if(ev==='keydown'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();ENG.inp.blur();}});});
   ENG.inp.addEventListener('input',function(e){if(!e.isComposing&&ENG.cur){var v=ENG.inp.value;if(engLen(v)>ENG.cur.max)ENG.inp.value=Array.from(v).slice(0,ENG.cur.max).join('');}ENG.del._a=null;ENG.del.textContent='この文字を消す';engPrev();});
   ENG.inp.addEventListener('compositionend',function(){if(ENG.cur){var v=ENG.inp.value;if(engLen(v)>ENG.cur.max)ENG.inp.value=Array.from(v).slice(0,ENG.cur.max).join('');}engPrev();});
-  window.addEventListener('keydown',function(e){if(ENG.ov.classList.contains('off'))return;if(e.code==='Escape'){if(ENG.cur)engEdClose();else engClose();}});
+  window.addEventListener('keydown',function(e){if(ENG.ov.classList.contains('off'))return;if(e.code==='Escape'){if(ENG.cur)engEdClose();else if(!AD.cur)engClose();}});
   var row=document.getElementById('gcRow');
   if(row){var b=engEl('button','',null,row);b.id='engBtn';b.type='button';engEl('i','',null,b);b.appendChild(document.createTextNode('刻印工房'));engEl('small','','コインで文字を刻む',b);b.addEventListener('click',function(){sClick(0,900,0.2);engOpen();});}
   // the plates go up once the world stands; the guide pin is set when the next sortie starts; a word when you first come up to your own engraving
   var tries=0,iv=setInterval(function(){try{
-    if(!ENG.spots){var has=false;for(var k0 in ENG.my){has=true;break;}if(has&&++tries>2)engAll();return;}
+    if(!ENG.spots){var has=false;for(var k0 in ENG.my){has=true;break;}for(k0 in AD.my){has=true;break;}if(has&&++tries>2)engAll();return;}
     if(!me.inGame||KIDS.on)return;
-    if(ENG.guide&&hs){var S=ENG.by[ENG.guide];ENG.guide=null;if(S&&ENG.my[S.id]&&!zoneOf(me.x,me.z).i){pinSet(S.x+S.vx*1.5,S.z+S.vz*1.5);banner('刻印の場所へ案内',S.n+' にピンを立てました',3);}}
+    if(ENG.guide&&hs){var S=ENG.by[ENG.guide];ENG.guide=null;if(S&&(ENG.my[S.id]||AD.my[S.id])&&!zoneOf(me.x,me.z).i){pinSet(S.x+S.vx*1.5,S.z+S.vz*1.5);banner('刻印の場所へ案内',S.n+' にピンを立てました',3);}}
     for(var k in ENG.my){var Q=ENG.by[k];if(!Q||ENG.seen[k])continue;var d=Math.hypot(Q.x-me.x,Q.z-me.z);if(d<(Q.far?70:7)&&((Q.x-me.x)*Q.vx+(Q.z-me.z)*Q.vz<0||Q.two||Q.car)){ENG.seen[k]=1;banner('「'+ENG.my[k]+'」','あなたが刻んだ文字（'+Q.n+'）',3.2);break;}}
   }catch(e){}},700);
+})();
+/* ---------- billboards in the parks: one picture, a line of text and a link, bought with coins in the engraving workshop. Kept on this device; the link opens only after the player confirms ---------- */
+var AD={my:{},ed:null,cur:null,img:null,ask:null,askS:null,W:3.6,H:2.4,first:5000,again:500};
+try{var adRaw=JSON.parse(localStorage.getItem('ic_ad')||'{}');if(adRaw&&typeof adRaw==='object')for(var adK in adRaw){var adV=adRaw[adK];if(adV&&typeof adV==='object')AD.my[adK]={t:typeof adV.t==='string'?adV.t.slice(0,60):'',u:adUrl(adV.u),i:(typeof adV.i==='string'&&adV.i.indexOf('data:image/jpeg;base64,')===0)?adV.i:''};}}catch(e){}
+function adSave(){try{localStorage.setItem('ic_ad',JSON.stringify(AD.my));return true;}catch(e){return false;}}
+function adUrl(u){ // only ordinary web addresses; anything else is dropped
+  if(typeof u!=='string')return '';u=u.replace(/\s+/g,'');if(!u||u.length>300)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;
+  try{var o=new URL(u);if(o.protocol!=='https:'&&o.protocol!=='http:')return '';if(!o.hostname||o.hostname.indexOf('.')<0||o.username||o.password)return '';return o.href;}catch(e){return '';}
+}
+function adHost(u){try{return new URL(u).hostname;}catch(e){return '';}}
+function adSpots(add,pk){ // two boards by the playground nearest the start, one by the next
+  function free(x,z,got){var q,a;if(!inP(x,z,ISL))return false;for(a=0;a<6.3;a+=0.785)if(engIn(x+Math.cos(a)*3.2,z+Math.sin(a)*3.2)||!inP(x+Math.cos(a)*4,z+Math.sin(a)*4,ISL))return false;if(engIn(x,z))return false;
+    for(q=0;q<(CPK.sw||[]).length;q++)if(Math.hypot(CPK.sw[q].x-x,CPK.sw[q].z-z)<6)return false;
+    for(q=0;q<(CPK.sl||[]).length;q++){var f=CPK.sl[q];if(Math.hypot(f.bx-x,f.bz-z)<7||Math.hypot(f.tx-x,f.tz-z)<7)return false;for(a=0;a<f.ex.length;a++){var ep=f.ex[a].p[f.ex[a].p.length-1];if(Math.hypot(ep[0]-x,ep[2]-z)<6)return false;}}
+    for(q=0;q<(PLAY.rd||[]).length;q++)if(Math.hypot(PLAY.rd[q].x-x,PLAY.rd[q].z-z)<5)return false;
+    for(q=0;q<(PLAY.gm||[]).length;q++)if(Math.hypot(PLAY.gm[q].x-x,PLAY.gm[q].z-z)<PLAY.gm[q].r+5)return false;
+    for(q=0;q<got.length;q++)if(Math.hypot(got[q][0]-x,got[q][1]-z)<16)return false;
+    if(Math.hypot(SPAWN.x-x,SPAWN.z-z)<10)return false;
+    return true;}
+  var got=[],n=0;
+  pk.slice(0,2).forEach(function(P,pi){var cx=0,cz=0,m=0;(CPK.sw||[]).forEach(function(s){if(Math.hypot(s.x-P.x,s.z-P.z)<80){cx+=s.x;cz+=s.z;m++;}});(CPK.sl||[]).forEach(function(s){if(Math.hypot(s.bx-P.x,s.bz-P.z)<80){cx+=s.bx;cz+=s.bz;m++;}});if(!m)return;cx/=m;cz/=m;
+    var want=pi?1:2,c=[],r,a;for(r=22;r<=40;r+=6)for(a=0;a<6.28;a+=0.3927){var x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;c.push([x,z,Math.hypot(x-SPAWN.x,z-SPAWN.z)+r]);}
+    c.sort(function(p,q){return p[2]-q[2];});
+    for(a=0;a<c.length&&want>0;a++){var x=c[a][0],z=c[a][1];if(!free(x,z,got))continue;got.push([x,z]);want--;n++;
+      var tx=pi||got.length>1?cx:SPAWN.x,tz=pi||got.length>1?cz:SPAWN.z,dx=tx-x,dz=tz-z,dl=Math.hypot(dx,dz)||1;
+      add({id:'ad'+Math.round(x)+'_'+Math.round(z),cat:'ad',n:'公園の看板 '+n,pn:P.n,note:'画像1枚と文字、押すと開くリンクをつけられる看板',max:20,price:AD.first,st:'ad',x:x,y:0.9+AD.H/2,z:z,ry:Math.atan2(dx,dz),w:AD.W,h:AD.H,vx:dx/dl,vz:dz/dl});}
+  });
+}
+function adDraw(c,A,img){ // the face of a board: the picture filling the top, a band with the words and the link's site below
+  var g=c.getContext('2d'),W=c.width,H=c.height,ih=Math.round(W*9/16),bh=H-ih,F=ENG.FONT,big=false;
+  g.fillStyle='#1c2733';g.fillRect(0,0,W,H);
+  if(img&&img.width){var s=Math.max(W/img.width,ih/img.height),dw=img.width*s,dh=img.height*s;g.save();g.beginPath();g.rect(0,0,W,ih);g.clip();g.drawImage(img,(W-dw)/2,(ih-dh)/2,dw,dh);g.restore();}
+  else{var gr=g.createLinearGradient(0,0,W,ih);gr.addColorStop(0,'#35506a');gr.addColorStop(1,'#22313f');g.fillStyle=gr;g.fillRect(0,0,W,ih);g.textAlign='center';g.textBaseline='middle';var bt=(A&&A.t)||'';
+    if(bt){var ch=Array.from(bt),ln=ch.length>10?[ch.slice(0,Math.ceil(ch.length/2)).join(''),ch.slice(Math.ceil(ch.length/2)).join('')]:[bt],bf=ih*(ln.length>1?0.2:0.26),mw=0;g.font='900 '+bf+'px '+F;ln.forEach(function(q){mw=Math.max(mw,g.measureText(q).width);});if(mw>W*0.88){bf*=W*0.88/mw;g.font='900 '+bf+'px '+F;}
+      ln.forEach(function(q,k){var y=ih/2+(k-(ln.length-1)/2)*bf*1.25;g.fillStyle='rgba(0,0,0,.35)';g.fillText(q,W/2+bf*0.04,y+bf*0.05);g.fillStyle='#fff';g.fillText(q,W/2,y);});big=true;}
+    else{g.fillStyle='rgba(255,255,255,.4)';g.font='700 '+Math.round(ih*0.11)+'px '+F;g.fillText('画像か文字を入れてください',W/2,ih/2);}}
+  g.fillStyle='#101a26';g.fillRect(0,ih,W,bh);g.fillStyle='#f0c672';g.fillRect(0,ih,W,Math.max(2,bh*0.05));
+  var host=A&&A.u?adHost(A.u):'',hw=0,t=(A&&A.t)||'',pad=bh*0.3;g.textBaseline='middle';
+  if(host){var hf=bh*0.3;g.font='700 '+hf+'px '+F;var ht='▶ '+host;hw=g.measureText(ht).width;if(hw>W*0.42){hf*=W*0.42/hw;g.font='700 '+hf+'px '+F;hw=W*0.42;}g.textAlign='right';g.fillStyle='#ffd77a';g.fillText(ht,W-pad,ih+bh*0.55);hw+=pad;}
+  if(t&&!big){var fs=bh*0.5;g.font='800 '+fs+'px '+F;var tw=g.measureText(t).width,room=W-pad*2-hw;if(tw>room){fs*=room/tw;g.font='800 '+fs+'px '+F;}g.textAlign='left';g.fillStyle='#fff';g.fillText(t,pad,ih+bh*0.55);}
+}
+function adPut(id){ // build, repaint or take down one board
+  var S=ENG.by[id],A=AD.my[id],M=ENG.mesh[id];if(!S)return;
+  if(!A){if(M){scene.remove(M.g);M.tex.dispose();M.all.forEach(function(o){o.dispose();});delete ENG.mesh[id];}return;}
+  if(!M){
+    var c=cvs(960,640),tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=ANISO;
+    var g=new THREE.Group(),fm=new THREE.MeshBasicMaterial({map:tex}),dk=new THREE.MeshStandardMaterial({color:0x232c36,roughness:0.6,metalness:0.3});fm.color.setRGB(0.86,0.86,0.86);
+    var pg=new THREE.PlaneGeometry(S.w,S.h),bg=new THREE.BoxGeometry(S.w+0.16,S.h+0.16,0.1),lg=new THREE.CylinderGeometry(0.07,0.07,S.y+S.h/2+0.2,10);
+    var f=new THREE.Mesh(pg,fm);f.position.z=0.056;g.add(f);var b=new THREE.Mesh(bg,dk);b.castShadow=true;g.add(b);
+    [-1,1].forEach(function(sd){var l=new THREE.Mesh(lg,dk);l.position.set(sd*(S.w/2-0.35),(S.h/2+0.2-S.y)/2,-0.12);l.castShadow=true;g.add(l);});
+    g.position.set(S.x,S.y,S.z);g.rotation.y=S.ry;scene.add(g);M=ENG.mesh[id]={g:g,c:c,tex:tex,all:[fm,dk,pg,bg,lg]};
+  }
+  adDraw(M.c,A,null);M.tex.needsUpdate=true;
+  if(A.i){var im=new Image();im.onload=function(){if(ENG.mesh[id]!==M||AD.my[id]!==A)return;adDraw(M.c,A,im);M.tex.needsUpdate=true;};im.src=A.i;}
+}
+function adTick(use){ // in the game: stand in front of a board that carries a link, and the use button asks before opening it
+  if(AD.askS){if(Math.hypot(AD.askS.x-me.x,AD.askS.z-me.z)>9||me.down)adAskClose();return false;}
+  if(KIDS.on||!ENG.spots)return false;
+  for(var k in AD.my){var A=AD.my[k],S=ENG.by[k];if(!S||!A.u||!ENG.mesh[k])continue;var dx=me.x-S.x,dz=me.z-S.z;if(dx*dx+dz*dz>49||dx*S.vx+dz*S.vz<0.3)continue;
+    promptTxt='看板のリンクを見る（'+adHost(A.u)+'）';promptAct=true;if(use){adAskOpen(S,A);return true;}return false;}
+  return false;
+}
+function adAskOpen(S,A){AD.askS=S;AD.askT.textContent=A.t||S.n;AD.askH.textContent=adHost(A.u);AD.askU.textContent=A.u;AD.go.href=A.u;AD.ask.classList.remove('off');try{if(document.pointerLockElement)document.exitPointerLock();}catch(e){}sClick(0,900,0.2);}
+function adAskClose(){AD.askS=null;AD.ask.classList.add('off');AD.go.removeAttribute('href');}
+function adPhoto(file){ // shrink the chosen picture to the board's shape; it stays on this device
+  if(!file)return;var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){var c=cvs(768,432),g=c.getContext('2d'),s=Math.max(768/im.width,432/im.height),dw=im.width*s,dh=im.height*s;g.fillStyle='#fff';g.fillRect(0,0,768,432);g.drawImage(im,(768-dw)/2,(432-dh)/2,dw,dh);URL.revokeObjectURL(u);
+    try{AD.img=c.toDataURL('image/jpeg',0.82);}catch(e){AD.img='';}AD.imgEl=null;adPrev();};
+  im.onerror=function(){URL.revokeObjectURL(u);AD.msg.textContent='この画像は読みこめませんでした。';};im.src=u;
+}
+function adNow(){var S=AD.cur;return {t:engClean(AD.inT.value,S?S.max:20),u:adUrl(AD.inU.value),i:AD.img||''};}
+function adPrev(){
+  var S=AD.cur;if(!S)return;var A=adNow(),old=AD.my[S.id],raw=AD.inU.value.replace(/\s+/g,''),bad=!!raw&&!A.u,price=old?AD.again:AD.first,lack=price-Math.floor(coins);
+  var same=old&&old.t===A.t&&old.u===A.u&&old.i===A.i,empty=!A.t&&!A.i;
+  function paint(im){adDraw(AD.pv,A,im);}
+  if(A.i){if(AD.imgEl&&AD.imgEl._s===A.i&&AD.imgEl.complete)paint(AD.imgEl);else{var im=new Image();im._s=A.i;im.onload=function(){AD.imgEl=im;if(AD.cur===S)adDraw(AD.pv,adNow(),im);};im.src=A.i;paint(null);}}else paint(null);
+  AD.num.textContent=engLen(A.t)+' / '+S.max+' 文字';AD.have.textContent='所持コイン '+engCoins();
+  AD.uMsg.textContent=bad?'リンクは https:// で始まるふつうのアドレスだけ使えます':A.u?'押すと開く先：'+adHost(A.u):'リンクなしでも立てられます';AD.uMsg.style.color=bad?'#ffb3a8':'';
+  AD.buy.disabled=empty||bad||same||lack>0;AD.buy.textContent=empty?'画像か文字を入れてください':bad?'リンクを直してください':same?'いま立っている看板と同じです':lack>0?'コインが足りません（あと '+lack.toLocaleString('ja-JP')+'）':(old?'看板をはりかえる':'看板を立てる')+'（'+price.toLocaleString('ja-JP')+' コイン）';
+}
+function adEdit(S){
+  AD.cur=S;var A=AD.my[S.id]||{t:'',u:'',i:''};AD.ed.classList.remove('off');AD.ed.scrollTop=0;AD.edT.textContent=S.n;AD.edS.textContent=(S.pn?S.pn+'・':'')+S.note+'。最初は '+AD.first.toLocaleString('ja-JP')+' コイン、はりかえは '+AD.again.toLocaleString('ja-JP')+' コイン。';
+  AD.inT.value=A.t;AD.inT.maxLength=S.max*2;AD.inU.value=A.u;AD.img=A.i;AD.imgEl=null;AD.file.value='';AD.msg.textContent='';AD.del._a=null;AD.del.textContent='この看板をなくす';AD.del.style.display=AD.my[S.id]?'':'none';
+  AD.gd.style.display=AD.my[S.id]?'':'none';AD.gd.textContent=ENG.guide===S.id?'案内をやめる':'次の出撃でここへ案内する';adPrev();
+}
+function adEdClose(){AD.ed.classList.add('off');AD.cur=null;try{AD.inT.blur();AD.inU.blur();}catch(e){}}
+function adBuy(){
+  var S=AD.cur;if(!S)return;var A=adNow(),old=AD.my[S.id],price=old?AD.again:AD.first;AD.inT.value=A.t;
+  if((!A.t&&!A.i)||(AD.inU.value.replace(/\s+/g,'')&&!A.u)||Math.floor(coins)<price||(old&&old.t===A.t&&old.u===A.u&&old.i===A.i)){adPrev();return;}
+  AD.my[S.id]=A;if(!adSave()){if(old)AD.my[S.id]=old;else delete AD.my[S.id];AD.msg.textContent='保存できませんでした（端末の空きが足りません）。画像を小さいものに変えてみてください。';AD.msg.style.color='#ffb3a8';return;}
+  AD.msg.style.color='';coins-=price;saveMeta();try{adPut(S.id);}catch(e){}
+  [784,988,1175,1568].forEach(function(f,i){tone({f:f,dur:i===3?0.6:0.16,v:0.06,type:'triangle',t0:i*0.13,rv:0.4});});
+  adEdit(S);AD.msg.textContent=(old?'看板をはりかえました。':'看板を立てました。')+'出撃して、その場所で見られます。';engList();
+}
+function adErase(){var S=AD.cur;if(!S||!AD.my[S.id])return;if(AD.del._a!==S.id){AD.del._a=S.id;AD.del.textContent='もう一度押すとなくなります（コインは戻りません）';return;}
+  delete AD.my[S.id];if(ENG.guide===S.id)ENG.guide=null;adSave();adPut(S.id);sClick(0,500,0.2);adEdit(S);AD.msg.textContent='看板をなくしました。';engList();}
+(function(){
+  var st=document.createElement('style');st.textContent=[
+  '#adEd{position:fixed;inset:0;z-index:16;display:flex;align-items:flex-start;justify-content:center;background:rgba(3,8,13,.78);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:max(14px,env(safe-area-inset-top,0px)) 12px 24px}#adEd.off,#adAsk.off{display:none}',
+  '#adBox{width:min(520px,100%);display:flex;flex-direction:column;gap:9px;padding:16px 14px 14px;border-radius:14px;border:1px solid rgba(240,198,114,.6);background:#101c27;color:#fff;font-family:var(--body);box-shadow:0 14px 44px rgba(0,0,0,.6)}',
+  '#adBox h3{margin:0;font:800 18px/1.3 var(--body);color:#f3d9a4}#adBox p{margin:0;font:500 12.5px/1.6 var(--body);color:#c6d3dc}#adBox p.ok{color:#9be28a;font-weight:700;min-height:1.6em}#adBox label{font:700 12.5px/1.3 var(--body);color:#e8d3a6;margin-top:2px}',
+  '#adPv{width:100%;max-width:420px;height:auto;align-self:center;border-radius:6px;border:4px solid #232c36;box-shadow:0 4px 12px rgba(0,0,0,.45)}',
+  '#adBox input[type=text],#adBox input[type=url]{width:100%;box-sizing:border-box;height:44px;padding:0 12px;font:700 15px var(--body);color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.45);border-radius:9px;outline:none;user-select:text;-webkit-user-select:text}#adBox input:focus{border-color:#f0c672}',
+  '#adBox .sub{display:flex;gap:8px;flex-wrap:wrap}#adBox .sub button,#adPick{flex:1;min-width:120px;min-height:40px;padding:6px 10px;font:700 12.5px/1.3 var(--body);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;cursor:pointer}#adDel{color:#ffb3a8!important}',
+  '#adRow{display:flex;justify-content:space-between;gap:8px;font:600 12px/1 var(--body);color:#c6d3dc}#adRow b{color:#ffd24a;font-weight:700}',
+  '#adBuy{height:48px;font:800 15px var(--body);color:#201400;background:linear-gradient(180deg,#ffd77a,#e9a92c);border:0;border-radius:10px;cursor:pointer}#adBuy:disabled{background:rgba(255,255,255,.14);color:#93a1ac;cursor:default}',
+  '#adAsk{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;background:rgba(3,8,13,.55);padding:16px;pointer-events:auto}',
+  '#adAskB{width:min(380px,100%);display:flex;flex-direction:column;gap:10px;padding:16px 14px;border-radius:14px;border:1px solid rgba(240,198,114,.7);background:#101c27;color:#fff;font-family:var(--body);text-align:center;box-shadow:0 14px 44px rgba(0,0,0,.6)}',
+  '#adAskB b{font:800 16px/1.4 var(--body);overflow-wrap:anywhere}#adAskB em{font:800 18px/1.3 var(--body);font-style:normal;color:#ffd77a;overflow-wrap:anywhere}#adAskB small{font:500 11.5px/1.5 var(--body);color:#aebcc7;overflow-wrap:anywhere}#adAskB p{margin:0;font:500 12.5px/1.6 var(--body);color:#c6d3dc}',
+  '#adAskB .sub{display:flex;gap:8px}#adAskB .sub>*{flex:1;height:46px;display:flex;align-items:center;justify-content:center;font:800 14px var(--body);border-radius:10px;cursor:pointer;text-decoration:none;box-sizing:border-box}#adGo{color:#201400;background:linear-gradient(180deg,#ffd77a,#e9a92c);border:0}#adNo{color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35)}'
+  ].join('\n');document.head.appendChild(st);
+  var ed=engEl('div','off',null,document.body);ed.id='adEd';AD.ed=ed;ed.addEventListener('click',function(e){if(e.target===ed)adEdClose();});
+  var bx=engEl('div','',null,ed);bx.id='adBox';AD.edT=engEl('h3','','',bx);AD.edS=engEl('p','','',bx);
+  AD.pv=document.createElement('canvas');AD.pv.id='adPv';AD.pv.width=960;AD.pv.height=640;bx.appendChild(AD.pv);
+  engEl('label','','① 画像（1枚。なくてもOK）',bx);var pr=engEl('div','sub',null,bx);AD.file=document.createElement('input');AD.file.type='file';AD.file.accept='image/*';AD.file.style.display='none';bx.appendChild(AD.file);
+  var pick=engEl('button','','画像をえらぶ',pr);pick.id='adPick';pick.type='button';pick.addEventListener('click',function(){AD.file.click();});var noimg=engEl('button','','画像をはずす',pr);noimg.type='button';noimg.addEventListener('click',function(){AD.img='';AD.imgEl=null;AD.file.value='';adPrev();});
+  AD.file.addEventListener('change',function(){adPhoto(AD.file.files&&AD.file.files[0]);});
+  engEl('label','','② 文字（20文字まで）',bx);AD.inT=document.createElement('input');AD.inT.type='text';AD.inT.autocomplete='off';AD.inT.placeholder='例：ぼくのホームページ';AD.inT.setAttribute('aria-label','看板の文字');bx.appendChild(AD.inT);
+  var rw=engEl('div','',null,bx);rw.id='adRow';AD.num=engEl('span','','',rw);AD.have=engEl('b','','',rw);
+  engEl('label','','③ 押すと開くリンク（なくてもOK）',bx);AD.inU=document.createElement('input');AD.inU.type='url';AD.inU.autocomplete='off';AD.inU.setAttribute('autocapitalize','off');AD.inU.spellcheck=false;AD.inU.placeholder='https://';AD.inU.maxLength=300;AD.inU.setAttribute('aria-label','リンク');bx.appendChild(AD.inU);
+  AD.uMsg=engEl('p','','',bx);
+  AD.buy=engEl('button','','',bx);AD.buy.id='adBuy';AD.buy.type='button';AD.buy.addEventListener('click',adBuy);AD.msg=engEl('p','ok','',bx);
+  engEl('p','','画像・文字・リンクはこの端末にだけ保存され、ほかの人の画面には出ません。リンクは、看板の前で「看板のリンクを見る」を押し、行き先を確かめてから開きます。',bx);
+  var sub=engEl('div','sub',null,bx);AD.gd=engEl('button','','',sub);AD.gd.type='button';AD.del=engEl('button','','この看板をなくす',sub);AD.del.id='adDel';AD.del.type='button';var bk=engEl('button','','もどる',sub);bk.type='button';
+  AD.gd.addEventListener('click',function(){var S=AD.cur;if(!S)return;sClick(0,900,0.2);ENG.guide=ENG.guide===S.id?null:S.id;AD.gd.textContent=ENG.guide===S.id?'案内をやめる':'次の出撃でここへ案内する';AD.msg.textContent=ENG.guide===S.id?'次に出撃すると、この場所に地図のピンが立ちます。':'';});
+  AD.del.addEventListener('click',adErase);bk.addEventListener('click',function(){sClick(0,700,0.2);adEdClose();});
+  [AD.inT,AD.inU].forEach(function(inp){['keydown','keyup','keypress'].forEach(function(ev){inp.addEventListener(ev,function(e){e.stopPropagation();if(ev==='keydown'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();inp.blur();}});});
+    inp.addEventListener('input',function(e){if(inp===AD.inT&&!e.isComposing&&AD.cur){var v=inp.value;if(engLen(v)>AD.cur.max)inp.value=Array.from(v).slice(0,AD.cur.max).join('');}AD.del._a=null;AD.del.textContent='この看板をなくす';adPrev();});
+    inp.addEventListener('compositionend',function(){if(inp===AD.inT&&AD.cur){var v=inp.value;if(engLen(v)>AD.cur.max)inp.value=Array.from(v).slice(0,AD.cur.max).join('');}adPrev();});});
+  window.addEventListener('keydown',function(e){if(e.code!=='Escape')return;if(AD.askS)adAskClose();else if(AD.cur){e.stopImmediatePropagation();adEdClose();}},true);
+  // the question asked in the game before a link is opened
+  var ak=engEl('div','off',null,document.body);ak.id='adAsk';AD.ask=ak;ak.addEventListener('pointerdown',function(e){e.stopPropagation();if(e.target===ak)adAskClose();});
+  var ab=engEl('div','',null,ak);ab.id='adAskB';AD.askT=engEl('b','','',ab);engEl('p','','このリンクを開きますか？ ゲームの外のページへ移動します。',ab);AD.askH=engEl('em','','',ab);AD.askU=engEl('small','','',ab);
+  var as=engEl('div','sub',null,ab);AD.go=document.createElement('a');AD.go.id='adGo';AD.go.textContent='ひらく';AD.go.target='_blank';AD.go.rel='noopener noreferrer';as.appendChild(AD.go);var no=engEl('button','','やめる',as);no.id='adNo';no.type='button';
+  AD.go.addEventListener('click',function(){setTimeout(adAskClose,50);});no.addEventListener('click',function(){sClick(0,700,0.2);adAskClose();});
 })();
 
 var COMPANIONS=[
