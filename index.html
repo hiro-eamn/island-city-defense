@@ -5554,7 +5554,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月17日','刻印工房：ためたコインで、アイランドシティの建物・お店（壁の銘板）、公園の遊具（ブランコ、スプリングカー、ジャングルジム、すべり台など）、クルーズ船の横に、好きな文字を刻める。タイトル画面の「刻印工房」から。建物は16文字まで、遊具は10文字まで、船は20文字まで。強さは変わらない。刻んだ文字はこの端末に残り、出撃してその場所へ行くと見られる（「次の出撃でここへ案内する」で地図のピンが立つ）／公園の看板（3か所）：画像1枚と文字（20文字まで）、押すと開くリンクをつけられる。看板の前で「看板のリンクを見る」を押すと行き先が出て、確かめてから開く。この端末にだけ保存され、ほかの人の画面には出ない'],
+  [['2026年12月17日','刻印工房：ためたコインで、アイランドシティの建物・お店（壁の銘板）、公園の遊具（ブランコ、スプリングカー、ジャングルジム、すべり台など）、クルーズ船の横に、好きな文字を刻める。タイトル画面の「刻印工房」から。建物は16文字まで、遊具は10文字まで、船は20文字まで。強さは変わらない。刻んだ文字はこの端末に残り、出撃してその場所へ行くと見られる（「次の出撃でここへ案内する」で地図のピンが立つ）／公園の看板（3か所）：画像1枚と文字（20文字まで）、押すと開くリンクをつけられる。看板の前で「看板のリンクを見る」を押すと行き先が出て、確かめてから開く。この端末にだけ保存され、ほかの人の画面には出ない／スタジアムシティに刻める場所を追加：ピッチをかこむ看板32枚（20文字まで）、ゴールの上の大型ビジョン2つ（画像・文字・リンク）、メインスタンド前の「名を刻むレンガ」400個（10文字まで、1個300コイン）／刻印工房に「みんなの刻印」の一覧（刻んだものを全員で見られる。準備ができしだい、刻んだ文字・看板・レンガが全員の画面に出るようになる）'],
    ['2026年12月16日','動きをなめらかに：画面の細かさを最初は軽めにして、余裕のある端末だけ自動でくっきりに上げる。数秒に1回カクッと止まるのを見つけたら、1〜2秒で細かさを下げる（今までは平均の速さしか見ておらず、止まりを見落としていた）／車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）／ART機を「パチスロ アイランドシティ」に：黒い筐体と光るLED、大きな液晶（川沿い・中央公園・花火大会のステージ、アイランドラッシュ、極アイランドラッシュの専用画面）、図柄を赤7・青7・BAR・ベル・スイカ・チェリー・リプレイの絵に、文字を金属風に。AT機も同じ筐体と図柄に／「パチスロ アイランドシティ」を新しいART機に作り直し（カジノのホールから入る別画面）：20スロ・40スロ・100スロ（1回転 60・120・300コイン）をえらべる、天井300G、川沿いと中央公園のステージ、花火大会のチャンスゾーン（期待度をためて最後にPUSH）、ナビつきのアイランドラッシュ（COMBOと上乗せ、1000枚でLIMIT BREAK）、90%で続く極アイランドラッシュ、オート・高速・目押しアシスト、データカウンター（ゲーム数・初当たりの履歴・差枚グラフ）／パチスロの入口を「パーラー アイランドシティ」に（カジノのホールから入る。入るときに年齢確認）／パチスロ アイランドシティをART機に（ラッシュ中はリプレイが増える）。レア役で「上乗せチャンス」の演出（PUSHで結果）。極ミッション（ベル6連・上乗せ3回・1000枚のどれかで極アイランドラッシュ）'],
    ['2026年12月11日','地図にピン（目印）を立てられるようにした：右上の地図を開いて行きたい場所をタップするとピンが立ち、その場所に光の柱、画面に方向と距離の目印（画面の外なら端に矢印）、ミニマップと全体マップにピンと自分からの点線が出る。別の場所をタップで移動、ピンをタップするか「ピンを消す」で消える。着くと自動で消える'],
    ['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）／歩き方を速さに合わせた：ゆっくり動かすと歩き、速くなるにつれて早歩き・小走り・走りへ自然につながる（構えながら・荷物を持って・後ろへ下がるときも、走りのスロー再生にならない）／バイクは、サドルに腰を下ろし、両手でハンドルを握り、足をステップに置く。ハンドルを切ると手も一緒に動き、止まると片足を地面につく（ハンドルと座席の形も手足が届くように直した）／スプリングカーは両手で持ち手を握る／コイン10万プレゼントを再開：まだ受け取っていない人は、スタート地点そばの「のるーと のりば」の横でひろえる（1回限り・期限なし）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
@@ -10658,6 +10658,7 @@ function xtTick(dt){ // once a frame, after the other prompts
 var ENG={my:{},spots:null,by:{},mesh:{},ov:null,ed:null,cur:null,flt:'all',guide:null,seen:{},FONT:'"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif'};
 try{var engRaw=JSON.parse(localStorage.getItem('ic_eng')||'{}');if(engRaw&&typeof engRaw==='object')for(var engK in engRaw)if(typeof engRaw[engK]==='string'&&engRaw[engK])ENG.my[engK]=engRaw[engK].slice(0,60);}catch(e){}
 function engSave(){try{localStorage.setItem('ic_eng',JSON.stringify(ENG.my));}catch(e){}}
+function engRec(id){var P=pubRec('e',id);if(P)return {x:P.x,n:P.n,mine:pubMine(P),pub:true};if(ENG.my[id]&&!(PUB.ok===true&&PUB.d.e[id]))return {x:ENG.my[id],n:'',mine:true,pub:false};return null;}
 function engLen(s){return Array.from(s).length;}
 function engClean(s,max){s=Array.from(String(s||'')).filter(function(ch){var c=ch.codePointAt(0);return !(c<32||c===127||(c>=0x200b&&c<=0x200f)||(c>=0x2028&&c<=0x202e)||(c>=0x2066&&c<=0x2069)||c===0xfeff);}).join('').replace(/\s+/g,' ').replace(/^ +| +$/g,'');return Array.from(s).slice(0,max).join('');}
 function engIn(x,z){for(var q=0;q<BLD.length;q++){var c=BLD[q].cb;if(x>c.x0&&x<c.x1&&z>c.z0&&z<c.z1&&inP(x,z,BLD[q].p))return true;}return false;}
@@ -10715,6 +10716,13 @@ function engSpots(){ // every place that can be engraved, found from what was ac
       add({id:'ship',cat:'ship',n:'クルーズ船の横',note:'岸壁がわの白い船体に、大きな文字で',max:20,price:3000,st:'hull',x:a[0],y:9.2,z:a[1],ry:Math.atan2(nx/nl,nz/nl),w:50,h:50/10.667,vx:nx/nl,vz:nz/nl,far:1});}
   }catch(e){}
   try{if(ENG.pk)adSpots(add,ENG.pk);}catch(e){}
+  try{ // Stadium City: the boards round the pitch, and the two big screens above the goals
+    var Z=brZone(),k=0;if(Z){
+      [1,-1].forEach(function(sd){for(var q=-5;q<5;q++){k++;add({id:'sb'+k,cat:'stad',zn:1,n:'ピッチの看板 '+k,pn:sd>0?'メインスタンド側':'ホテル側',note:'ピッチをかこむ横長の看板',max:20,price:1000,st:'board',x:Z.x+q*10+5,y:0.6,z:Z.z+sd*38.4,ry:sd>0?Math.PI:0,w:9.7,h:0.9,two:1,off:0.108,vx:0,vz:-sd});}});
+      [1,-1].forEach(function(sd){for(var q=-3;q<3;q++){k++;add({id:'sb'+k,cat:'stad',zn:1,n:'ピッチの看板 '+k,pn:'ゴール裏',note:'ピッチをかこむ横長の看板',max:20,price:1000,st:'board',x:Z.x+sd*57.4,y:0.6,z:Z.z+q*10+5,ry:-sd*Math.PI/2,w:9.7,h:0.9,two:1,off:0.108,vx:-sd,vz:0});}});
+      [1,-1].forEach(function(sd,i){add({id:'scr'+(i+1),cat:'stad',zn:1,n:'スタジアムの大型ビジョン '+(i+1),pn:'ゴールの上',note:'画像1枚と文字、リンクをつけられる大きな画面',max:20,price:AD.first*4,st:'ad',wide:1,x:Z.x+sd*56.1,y:17.3,z:Z.z,ry:sd>0?-Math.PI/2:Math.PI/2,w:21.6,h:5.4,vx:-sd,vz:0});});
+    }
+  }catch(e){}
   ENG.spots=L;return L;
 }
 function engDraw(c,text,st){ // paint a plate: bronze plaque, white toy tag, wooden sign, or bare letters for the hull and the little cars
@@ -10733,31 +10741,33 @@ function engDraw(c,text,st){ // paint a plate: bronze plaque, white toy tag, woo
     for(i=0;i<60;i++){g.fillStyle='rgba(40,22,8,'+(0.05+Math.random()*0.1).toFixed(2)+')';g.fillRect(0,Math.random()*H,W,1+Math.random()*2);}
     g.strokeStyle='rgba(255,230,190,.35)';g.lineWidth=H*0.03;rr(H*0.07,H*0.07,W-H*0.14,H*0.86,H*0.08);g.stroke();
   }
-  fs=H*(st==='hull'?0.78:st==='car'?0.74:0.5);
-  var wt=st==='hull'||st==='car'?'900 ':'700 ';
+  if(st==='board'){var gb=g.createLinearGradient(0,0,0,H);gb.addColorStop(0,'#12306a');gb.addColorStop(1,'#0a1c44');g.fillStyle=gb;g.fillRect(0,0,W,H);g.fillStyle='#f0c672';g.fillRect(0,0,W,H*0.06);g.fillRect(0,H*0.94,W,H*0.06);}
+  fs=H*(st==='hull'?0.78:st==='car'?0.74:st==='board'?0.66:0.5);
+  var wt=st==='hull'||st==='car'||st==='board'?'900 ':'700 ';
   g.font=wt+fs+'px '+ENG.FONT;tw=g.measureText(text).width;if(tw>W*m-H*(st==='hull'||st==='car'?0.1:0.5)){fs*=(W*m-H*(st==='hull'||st==='car'?0.1:0.5))/tw;g.font=wt+fs+'px '+ENG.FONT;}
   g.textAlign='center';g.textBaseline='middle';var cx=W/2,cy=H/2+fs*0.04;
   if(st==='bronze'){g.fillStyle='rgba(0,0,0,.6)';g.fillText(text,cx+fs*0.035,cy+fs*0.045);var tg=g.createLinearGradient(0,cy-fs*0.5,0,cy+fs*0.5);tg.addColorStop(0,'#fff1c4');tg.addColorStop(0.55,'#f2cf7e');tg.addColorStop(1,'#c99a3e');g.fillStyle=tg;g.fillText(text,cx,cy);}
   else if(st==='toy'){g.fillStyle='#22324a';g.fillText(text,cx,cy);}
   else if(st==='post'){g.fillStyle='rgba(0,0,0,.45)';g.fillText(text,cx+fs*0.03,cy+fs*0.04);g.fillStyle='#fff4dc';g.fillText(text,cx,cy);}
   else if(st==='hull'){g.fillStyle='#16304f';g.fillText(text,cx,cy);}
+  else if(st==='board'){g.fillStyle='#ffffff';g.fillText(text,cx,cy);}
   else{g.lineJoin='round';g.strokeStyle='rgba(10,14,22,.9)';g.lineWidth=fs*0.16;g.strokeText(text,cx,cy);g.fillStyle='#ffffff';g.fillText(text,cx,cy);}
 }
-function engSize(S){return S.st==='hull'?[2048,192]:S.st==='bronze'?[1024,256]:[640,128];}
+function engSize(S){return S.st==='hull'?[2048,192]:S.st==='board'?[1024,96]:S.st==='bronze'?[1024,256]:[640,128];}
 function engDrop(id){var M=ENG.mesh[id];if(!M)return;if(M.g.parent)M.g.parent.remove(M.g);M.tex.dispose();M.mat.dispose();M.geo.dispose();if(M.pg)M.pg.dispose();if(M.pm)M.pm.dispose();delete ENG.mesh[id];}
 function engPut(id){ // make, redraw or remove the plate of one place to match what is saved
-  var S=ENG.by[id],t=ENG.my[id];if(!S)return;if(S.st==='ad'){adPut(id);return;}
+  var S=ENG.by[id];if(!S)return;if(S.st==='ad'){adPut(id);return;}var R0=engRec(id),t=R0?R0.x:'';
   if(!t){engDrop(id);return;}
   var M=ENG.mesh[id];
   if(!M){
     var sz=engSize(S),c=cvs(sz[0],sz[1]),tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=ANISO;
     var bare=S.st==='hull'||S.st==='car',mat=new THREE.MeshStandardMaterial({map:tex,roughness:S.st==='bronze'?0.5:0.7,metalness:S.st==='bronze'?0.15:0,transparent:bare||S.st==='toy',alphaTest:bare?0.02:0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
-    if(S.st==='bronze'){mat.emissiveMap=tex;mat.emissive.setRGB(0.42,0.42,0.42);}else if(S.st!=='hull'){mat.emissiveMap=tex;mat.emissive.setRGB(0.12,0.12,0.12);}
+    if(S.st==='bronze'){mat.emissiveMap=tex;mat.emissive.setRGB(0.42,0.42,0.42);}else if(S.st==='board'){mat.emissiveMap=tex;mat.emissive.setRGB(0.55,0.55,0.55);}else if(S.st!=='hull'){mat.emissiveMap=tex;mat.emissive.setRGB(0.12,0.12,0.12);}
     var geo=new THREE.PlaneGeometry(S.w,S.h),g=new THREE.Group(),m1=new THREE.Mesh(geo,mat);M={g:g,c:c,tex:tex,mat:mat,geo:geo};
     if(S.car){ // on both flanks of the little car, moving with it as it rocks
       [[0.242,1],[-0.242,-1],[0.228,-1],[-0.228,1]].forEach(function(a,k){var mm=k?new THREE.Mesh(geo,mat):m1;mm.position.set(a[0],0.47,0);mm.rotation.y=a[1]*Math.PI/2;g.add(mm);});S.car.g.add(g);
     }else{
-      g.add(m1);if(S.two){var m3=new THREE.Mesh(geo,mat);m3.rotation.y=Math.PI;m3.position.z=-0.012;m1.position.z=0.012;g.add(m3);}
+      g.add(m1);if(S.two){var m3=new THREE.Mesh(geo,mat);m3.rotation.y=Math.PI;m3.position.z=-(S.off||0.012);m1.position.z=S.off||0.012;g.add(m3);}
       if(S.post){M.pg=new THREE.CylinderGeometry(0.035,0.04,S.y-S.h*0.5,8);M.pm=new THREE.MeshStandardMaterial({color:0x5a3d22,roughness:0.85});var pm=new THREE.Mesh(M.pg,M.pm);pm.position.y=-(S.y+S.h*0.5)*0.5;pm.castShadow=true;g.add(pm);}
       g.position.set(S.x,S.y,S.z);g.rotation.y=S.ry;scene.add(g);
     }
@@ -10765,31 +10775,38 @@ function engPut(id){ // make, redraw or remove the plate of one place to match w
   }
   engDraw(M.c,t,S.st);M.tex.needsUpdate=true;
 }
-function engAll(){engSpots();for(var k in ENG.my)if(ENG.by[k])try{engPut(k);}catch(e){}for(k in AD.my)if(ENG.by[k])try{adPut(k);}catch(e){}}
+function engAll(){engSpots();ENG.spots.forEach(function(S){try{engPut(S.id);}catch(e){}});}
 function engEl(tag,cls,txt,par){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==null&&txt!==undefined)e.textContent=txt;if(par)par.appendChild(e);return e;}
 function engCoins(){return Math.floor(coins).toLocaleString('ja-JP');}
-function engOpen(){engAll();ENG.ov.classList.remove('off');ENG.ov.scrollTop=0;engList();}
-function engClose(){ENG.ov.classList.add('off');engEdClose();adEdClose();}
+function engOpen(){pubLoad(true);engAll();ENG.ov.classList.remove('off');ENG.ov.scrollTop=0;engList();}
+function engClose(){ENG.ov.classList.add('off');engEdClose();adEdClose();brClose();}
 function engEdClose(){ENG.ed.classList.add('off');ENG.cur=null;try{ENG.inp.blur();}catch(e){}}
+function engOwner(R){return R.mine?(R.pub?'あなた（みんなに公開中）':'あなた（この端末だけ）'):R.n+' さん';}
 function engList(){
-  var L=engSpots(),G=ENG.grid,n=0;G.textContent='';ENG.cn.textContent=engCoins();
-  for(var k in ENG.my)if(ENG.by[k])n++;for(k in AD.my)if(ENG.by[k])n++;ENG.cnt.textContent=' '+n+' / '+L.length+' か所';
-  [['bld','建物・お店'],['park','公園の遊具'],['ship','船'],['ad','看板（画像とリンク）']].forEach(function(C){
-    if(ENG.flt!=='all'&&ENG.flt!==C[0])return;var ls=L.filter(function(S){return S.cat===C[0];});if(!ls.length)return;ls=ls.filter(function(S){return ENG.my[S.id];}).concat(ls.filter(function(S){return !ENG.my[S.id];}));
+  var L=engSpots(),G=ENG.grid,n=0,b;G.textContent='';ENG.cn.textContent=engCoins();
+  L.forEach(function(S){var R=S.st==='ad'?adGet(S.id):engRec(S.id);if(R&&R.mine)n++;});for(b=0;b<BR.n;b++){var Q=brGet(b);if(Q&&Q.mine)n++;}
+  ENG.cnt.textContent=' あなたの刻印 '+n+' 件';
+  ENG.hint.textContent='ためたコインで、街の建物・公園の遊具・クルーズ船・スタジアムの看板・レンガに好きな文字を刻めます。強さや有利・不利は変わりません。'+(pubLive()?'刻んだものは、このゲームを遊ぶ全員の画面に出ます。本名・住所・連絡先など、個人が分かることは書かないでください。ほかの人の刻印は、刻まれてから7日たつと上書きできます。':'いまは、刻んだものは自分の端末にだけ出ます。');
+  if(ENG.flt==='pub'){pubList(G);return;}
+  [['bld','建物・お店'],['park','公園の遊具'],['ship','船'],['ad','公園の看板（画像とリンク）'],['stad','スタジアムシティ：スタジアムの看板'],['brick','スタジアムシティ：名を刻むレンガ']].forEach(function(C){
+    if(ENG.flt!=='all'&&ENG.flt!==C[0])return;
+    if(C[0]==='brick'){engEl('h3','',C[1],G);var bx=engEl('div','engG',null,G),mine=0,bb=engEl('button','engC',null,bx);bb.type='button';for(b=0;b<BR.n;b++){var q2=brGet(b);if(q2&&q2.mine)mine++;}if(mine)bb.className='engC on';
+      engEl('b','','名を刻むレンガ',bb);engEl('small','','メインスタンド前の地面・400個',bb);if(mine)engEl('q','','あなたのレンガ '+mine+' 個',bb);else engEl('em','','あいているレンガをえらんで刻めます',bb);var rr=engEl('span','engR',null,bb);engEl('i','',BR.max+'文字まで・のこり '+(BR.n-brCount())+' 個',rr);engEl('u','',BR.price+' コイン',rr);
+      bb.addEventListener('click',function(){sClick(0,900,0.2);brOpen();});return;}
+    var ls=L.filter(function(S){return S.cat===C[0];});if(!ls.length)return;
+    function rec(S){return S.st==='ad'?adGet(S.id):engRec(S.id);}
+    ls=ls.filter(function(S){var R=rec(S);return R&&R.mine;}).concat(ls.filter(function(S){var R=rec(S);return !(R&&R.mine);}));
     engEl('h3','',C[1],G);var box=engEl('div','engG',null,G);
-    if(C[0]==='ad'){ls.forEach(function(S){var A=AD.my[S.id],b=engEl('button','engC'+(A?' on':''),null,box);b.type='button';engEl('b','',S.n,b);engEl('small','',(S.pn?S.pn+'・':'')+'スタートから約'+S.d+'m',b);
-      if(A)engEl('q','',(A.t||'（画像だけ）')+(A.u?'　▶ '+adHost(A.u):''),b);else engEl('em','','まだ立っていません',b);var r=engEl('span','engR',null,b);engEl('i','','画像1枚・'+S.max+'文字・リンク',r);engEl('u','',(A?AD.again:AD.first).toLocaleString('ja-JP')+' コイン',r);
-      b.addEventListener('click',function(){sClick(0,900,0.2);adEdit(S);});});return;}
-    ls.forEach(function(S){var t=ENG.my[S.id],b=engEl('button','engC'+(t?' on':''),null,box);b.type='button';
-      engEl('b','',S.n,b);engEl('small','',(S.pn?S.pn+'・':'')+(S.cat==='ship'?'岸壁がわ':'スタートから約'+S.d+'m'),b);
-      if(t)engEl('q','',t,b);else engEl('em','','まだ何も刻まれていません',b);
-      var r=engEl('span','engR',null,b);engEl('i','',S.max+'文字まで',r);engEl('u','',S.price.toLocaleString('ja-JP')+' コイン',r);
-      b.addEventListener('click',function(){sClick(0,900,0.2);engEdit(S);});});
+    ls.forEach(function(S){var ad=S.st==='ad',R=rec(S),lock=pubLock(ad?'a':'e',S.id),b2=engEl('button','engC'+(R&&R.mine?' on':''),null,box);b2.type='button';
+      engEl('b','',S.n,b2);engEl('small','',(S.pn?S.pn:'')+(S.zn||S.cat==='ship'?(S.cat==='ship'?'岸壁がわ':''):(S.pn?'・':'')+'スタートから約'+S.d+'m'),b2);
+      if(R){engEl('q','',ad?((R.t||'（画像だけ）')+(R.u?'　▶ '+adHost(R.u):'')):R.x,b2);engEl('small','by',engOwner(R),b2);}else engEl('em','',ad?'まだ出ていません':'まだ何も刻まれていません',b2);
+      var r=engEl('span','engR',null,b2);engEl('i','',ad?'画像1枚・'+S.max+'文字・リンク':S.max+'文字まで',r);engEl('u','',lock?'あと'+lock+'日は上書きできません':(ad?adPrice(S,R):S.price).toLocaleString('ja-JP')+' コイン',r);
+      b2.addEventListener('click',function(){sClick(0,900,0.2);if(ad)adEdit(S);else engEdit(S);});});
   });
 }
 function engMap(S){ // where the place is: the island's outline, the start, and the spot
   var c=ENG.map,g=c.getContext('2d'),W=c.width,H=c.height,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,i;g.clearRect(0,0,W,H);
-  if(S.cat==='ship'){c.style.display='none';return;}c.style.display='';
+  if(S.cat==='ship'||S.zn){c.style.display='none';return;}c.style.display='';
   for(i=0;i<ISL.length;i++){x0=Math.min(x0,ISL[i][0]);x1=Math.max(x1,ISL[i][0]);z0=Math.min(z0,ISL[i][1]);z1=Math.max(z1,ISL[i][1]);}
   var k=Math.min((W-16)/(x1-x0),(H-16)/(z1-z0)),ox=(W-(x1-x0)*k)/2,oz=(H-(z1-z0)*k)/2;function X(x){return ox+(x-x0)*k;}function Z(z){return oz+(z-z0)*k;}
   g.fillStyle='#2f4a3a';g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.5;g.beginPath();for(i=0;i<ISL.length;i++){if(i)g.lineTo(X(ISL[i][0]),Z(ISL[i][1]));else g.moveTo(X(ISL[i][0]),Z(ISL[i][1]));}g.closePath();g.fill();g.stroke();
@@ -10798,24 +10815,29 @@ function engMap(S){ // where the place is: the island's outline, the start, and 
 }
 function engPrev(){var S=ENG.cur;if(!S)return;var t=engClean(ENG.inp.value,S.max),sz=engSize(S),c=ENG.pv;if(c.width!==sz[0]||c.height!==sz[1]){c.width=sz[0];c.height=sz[1];}
   c.className='st-'+S.st;engDraw(c,t||'ここに文字',S.st);c.style.opacity=t?'1':'.45';
-  var n=engLen(t),same=t===(ENG.my[S.id]||''),lack=S.price-Math.floor(coins);ENG.num.textContent=n+' / '+S.max+' 文字';
-  ENG.go.disabled=!t||same||lack>0;ENG.go.textContent=!t?'文字を入れてください':same?'いま刻まれている文字です':lack>0?'コインが足りません（あと '+lack.toLocaleString('ja-JP')+'）':(ENG.my[S.id]?'刻み直す':'刻む')+'（'+S.price.toLocaleString('ja-JP')+' コイン）';
+  var R=engRec(S.id),lock=pubLock('e',S.id),n=engLen(t),free=pubLive()&&!!R&&R.mine&&!R.pub&&t===R.x,same=!free&&!!R&&R.mine&&t===R.x,lack=free?0:S.price-Math.floor(coins),bad=engBad(t);ENG.num.textContent=n+' / '+S.max+' 文字';ENG.have.textContent='所持コイン '+engCoins();
+  ENG.own.textContent=R&&!R.mine?'いまは '+R.n+' さんの「'+R.x+'」が刻まれています。'+(lock?'あと'+lock+'日は上書きできません。':'刻まれてから7日たったので、上書きできます。'):(R&&R.mine?(R.pub?'あなたの刻印です。みんなの画面に出ています。':'あなたの刻印です。いまは、この端末にだけ出ています。'+(pubLive()?'下のボタンで、みんなの画面にも出せます。':'')):'');
+  ENG.go.disabled=!t||same||lack>0||bad||lock>0||!!ENG.busy;ENG.go.textContent=ENG.busy?'送信中…':lock?'あと'+lock+'日は上書きできません':!t?'文字を入れてください':bad?'この言葉は使えません':same?'いま刻まれている文字です':lack>0?'コインが足りません（あと '+lack.toLocaleString('ja-JP')+'）':free?'みんなの画面にも出す（無料）':(R&&R.mine?'刻み直す':R?'上書きして刻む':'刻む')+'（'+S.price.toLocaleString('ja-JP')+' コイン）';
 }
 function engEdit(S){
-  ENG.cur=S;ENG.ed.classList.remove('off');ENG.edT.textContent=S.n;ENG.edS.textContent=(S.pn?S.pn+'・':'')+S.note+'（'+S.max+'文字まで）';
-  ENG.inp.value=ENG.my[S.id]||'';ENG.inp.maxLength=S.max*2;ENG.inp.placeholder=S.max+'文字まで';
-  ENG.del.style.display=ENG.my[S.id]?'':'none';ENG.gd.style.display=(ENG.my[S.id]&&S.cat!=='ship')?'':'none';ENG.gd.textContent=ENG.guide===S.id?'案内をやめる':'次の出撃でここへ案内する';
-  ENG.have.textContent='所持コイン '+engCoins();ENG.msg.textContent='';engMap(S);engPrev();
+  var R=engRec(S.id),mine=!!R&&R.mine;ENG.cur=S;ENG.ed.classList.remove('off');ENG.edT.textContent=S.n;ENG.edS.textContent=(S.pn?S.pn+'・':'')+S.note+'（'+S.max+'文字まで）';
+  ENG.inp.value=mine?R.x:'';ENG.inp.maxLength=S.max*2;ENG.inp.placeholder=S.max+'文字まで';ENG.del._a=null;ENG.del.textContent='この文字を消す';
+  ENG.del.style.display=mine?'':'none';ENG.gd.style.display=(R&&S.cat!=='ship'&&!S.zn)?'':'none';ENG.gd.textContent=ENG.guide===S.id?'案内をやめる':'次の出撃でここへ案内する';
+  ENG.msg.textContent='';ENG.msg.style.color='';engMap(S);engPrev();
 }
 function engBuy(){
-  var S=ENG.cur;if(!S)return;var t=engClean(ENG.inp.value,S.max);ENG.inp.value=t;
-  if(!t||t===ENG.my[S.id]||Math.floor(coins)<S.price){engPrev();return;}
-  coins-=S.price;ENG.my[S.id]=t;engSave();saveMeta();try{engPut(S.id);}catch(e){}
-  tone({f:1568,dur:0.05,v:0.05,type:'square'});tone({f:1568,dur:0.05,v:0.05,type:'square',t0:0.14});tone({f:1568,dur:0.05,v:0.05,type:'square',t0:0.28});[784,988,1175,1568].forEach(function(f,i){tone({f:f,dur:i===3?0.6:0.16,v:0.06,type:'triangle',t0:0.46+i*0.13,rv:0.4});});
-  engEdit(S);ENG.msg.textContent='「'+t+'」を刻みました。出撃して、その場所で見られます。';ENG.cn.textContent=engCoins();engList();try{if(CAS&&CAS.coin)csCoins();}catch(e){}
+  var S=ENG.cur;if(!S||ENG.busy)return;var t=engClean(ENG.inp.value,S.max),R=engRec(S.id);ENG.inp.value=t;
+  var free=pubLive()&&!!R&&R.mine&&!R.pub&&t===R.x,cost=free?0:S.price;
+  if(!t||engBad(t)||(!free&&R&&R.mine&&t===R.x)||Math.floor(coins)<cost||pubLock('e',S.id)){engPrev();return;}
+  function done(){ENG.busy=false;coins-=cost;ENG.my[S.id]=t;engSave();saveMeta();try{engPut(S.id);}catch(e){}
+    tone({f:1568,dur:0.05,v:0.05,type:'square'});tone({f:1568,dur:0.05,v:0.05,type:'square',t0:0.14});tone({f:1568,dur:0.05,v:0.05,type:'square',t0:0.28});[784,988,1175,1568].forEach(function(f,i){tone({f:f,dur:i===3?0.6:0.16,v:0.06,type:'triangle',t0:0.46+i*0.13,rv:0.4});});
+    if(ENG.cur===S){engEdit(S);ENG.msg.textContent='「'+t+'」を刻みました。'+(pubLive()?'みんなの画面に出ます。':'出撃して、その場所で見られます。');}ENG.cn.textContent=engCoins();engList();}
+  if(!pubLive()){done();return;}
+  ENG.busy=true;engPrev();pubPut('e',S.id,{x:t}).then(done,function(e){ENG.busy=false;if(ENG.cur===S){ENG.msg.style.color='#ffb3a8';ENG.msg.textContent=e.message;engPrev();}});
 }
-function engErase(){var S=ENG.cur;if(!S||!ENG.my[S.id])return;if(ENG.del._a!==S.id){ENG.del._a=S.id;ENG.del.textContent='もう一度押すと消えます（コインは戻りません）';return;}
-  ENG.del._a=null;ENG.del.textContent='この文字を消す';delete ENG.my[S.id];if(ENG.guide===S.id)ENG.guide=null;engSave();engPut(S.id);sClick(0,500,0.2);engEdit(S);ENG.msg.textContent='文字を消しました。';engList();}
+function engErase(){var S=ENG.cur,R=S?engRec(S.id):null;if(!R||!R.mine)return;if(ENG.del._a!==S.id){ENG.del._a=S.id;ENG.del.textContent='もう一度押すと消えます（コインは戻りません）';return;}
+  function done(){delete ENG.my[S.id];if(ENG.guide===S.id)ENG.guide=null;engSave();engPut(S.id);sClick(0,500,0.2);engEdit(S);ENG.msg.textContent='文字を消しました。';engList();}
+  if(R.pub)pubDel('e',S.id).then(done,function(e){ENG.msg.style.color='#ffb3a8';ENG.msg.textContent=e.message;});else done();}
 (function(){
   var css=[
   '#eng{position:fixed;inset:0;z-index:15;background:#0b141d;color:#fff;font-family:var(--body);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:0 max(12px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}','#eng.off,#engEd.off{display:none}',
@@ -10823,7 +10845,8 @@ function engErase(){var S=ENG.cur;if(!S||!ENG.my[S.id])return;if(ENG.del._a!==S.
   '#engTop h2{margin:0;font:800 20px/1.2 var(--body);letter-spacing:.06em;color:#f3d9a4}#engTop h2 small{font:600 12px/1 var(--body);color:#b9c6cf;letter-spacing:0}',
   '#engTop .cn{margin-left:auto;font:700 14px/1 var(--num);color:#ffd24a;white-space:nowrap}#engTop .cn::before{content:"コイン ";font:600 11px/1 var(--body);color:#c9b58a}',
   '#engX{height:38px;padding:0 14px;font:700 13px var(--body);color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);border-radius:8px;cursor:pointer}',
-  '#engTabs{display:flex;gap:6px;width:100%}#engTabs button{flex:1;height:34px;font:700 12.5px var(--body);color:#d7e2ea;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:8px;cursor:pointer}#engTabs button.on{color:#201400;background:#f0c672;border-color:#f0c672}',
+  '#engTabs{display:flex;gap:6px;width:100%;flex-wrap:wrap}#engTabs button{flex:1 0 auto;min-width:64px;padding:0 10px;height:34px;font:700 12.5px var(--body);color:#d7e2ea;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:8px;cursor:pointer}#engTabs button.on{color:#201400;background:#f0c672;border-color:#f0c672}',
+  '#engBox p.own{color:#ffe7b3;font-weight:700}.engC small.by{color:#e6cf9f}.engNote{margin:10px 0;font:500 12.5px/1.7 var(--body);color:#c6d3dc}.engL{display:flex;flex-direction:column;gap:6px}.engLr{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05)}.engLr.me{border-color:rgba(240,198,114,.8);background:rgba(240,198,114,.12)}.engLr>div:first-child{min-width:0;display:flex;flex-direction:column;gap:3px}.engLr q{quotes:none;font:700 14.5px/1.4 var(--body);color:#fff;overflow-wrap:anywhere}.engLr small{font:500 11.5px/1.3 var(--body);color:#aebcc7}.engLr .by{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;font:600 11.5px/1.2 var(--body);color:#e6cf9f}.engLr .by i{font-style:normal;color:#93a1ac}.engLr .by button{height:26px;padding:0 9px;font:600 11px var(--body);color:#c6d3dc;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:6px;cursor:pointer}',
   '#engHint{margin:2px 0 4px;font:500 12.5px/1.7 var(--body);color:#c6d3dc;max-width:760px}',
   '#engGrid h3{margin:16px 0 8px;font:800 14px/1.2 var(--body);color:#f3d9a4;letter-spacing:.06em}.engG{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px}',
   '.engC{display:flex;flex-direction:column;gap:5px;text-align:left;padding:11px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));color:#fff;font-family:var(--body);cursor:pointer;min-width:0}',
@@ -10850,12 +10873,12 @@ function engErase(){var S=ENG.cur;if(!S||!ENG.my[S.id])return;if(ENG.del._a!==S.
   var ov=engEl('div','off',null,document.body);ov.id='eng';ENG.ov=ov;
   var top=engEl('div','',null,ov);top.id='engTop';var h=engEl('h2','','刻印工房',top);ENG.cnt=engEl('small','','',h);ENG.cn=engEl('span','cn','0',top);
   var x=engEl('button','','とじる',top);x.id='engX';x.type='button';x.addEventListener('click',function(){sClick(0,700,0.2);engClose();});
-  var tabs=engEl('div','',null,top);tabs.id='engTabs';ENG.tabs=[['all','すべて'],['bld','建物'],['park','遊具'],['ship','船'],['ad','看板']].map(function(t,i){var b=engEl('button',i?'':'on',t[1],tabs);b.type='button';
+  var tabs=engEl('div','',null,top);tabs.id='engTabs';ENG.tabs=[['all','すべて'],['pub','みんなの刻印'],['bld','建物'],['park','遊具'],['ship','船'],['ad','看板'],['stad','スタジアム'],['brick','レンガ']].map(function(t,i){var b=engEl('button',i?'':'on',t[1],tabs);b.type='button';
     b.addEventListener('click',function(){sClick(0,900,0.15);ENG.flt=t[0];ENG.tabs.forEach(function(q){q.classList.toggle('on',q===b);});engList();ov.scrollTop=0;});return b;});
-  engEl('p','','ためたコインで、アイランドシティの建物や公園の遊具、クルーズ船に好きな文字を刻めます。公園には、画像とリンクつきの看板も立てられます。強さや有利・不利は変わりません。刻んだ文字はこの端末に残り、出撃してその場所へ行くと、いつでも見られます。',ov).id='engHint';
+  ENG.hint=engEl('p','','',ov);ENG.hint.id='engHint';
   ENG.grid=engEl('div','',null,ov);ENG.grid.id='engGrid';
   var ed=engEl('div','off',null,document.body);ed.id='engEd';ENG.ed=ed;ed.addEventListener('click',function(e){if(e.target===ed)engEdClose();});
-  var bx=engEl('div','',null,ed);bx.id='engBox';ENG.edT=engEl('h3','','',bx);ENG.edS=engEl('p','','',bx);
+  var bx=engEl('div','',null,ed);bx.id='engBox';ENG.edT=engEl('h3','','',bx);ENG.edS=engEl('p','','',bx);ENG.own=engEl('p','own','',bx);
   var pw=engEl('div','',null,bx);pw.id='engPvW';ENG.pv=document.createElement('canvas');ENG.pv.id='engPv';pw.appendChild(ENG.pv);
   ENG.inp=document.createElement('input');ENG.inp.type='text';ENG.inp.id='engIn';ENG.inp.autocomplete='off';ENG.inp.setAttribute('enterkeyhint','done');ENG.inp.setAttribute('aria-label','刻む文字');bx.appendChild(ENG.inp);
   var rw=engEl('div','',null,bx);rw.id='engRow';ENG.num=engEl('span','','',rw);ENG.have=engEl('b','','',rw);
@@ -10868,15 +10891,18 @@ function engErase(){var S=ENG.cur;if(!S||!ENG.my[S.id])return;if(ENG.del._a!==S.
   ['keydown','keyup','keypress'].forEach(function(ev){ENG.inp.addEventListener(ev,function(e){e.stopPropagation();if(ev==='keydown'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();ENG.inp.blur();}});});
   ENG.inp.addEventListener('input',function(e){if(!e.isComposing&&ENG.cur){var v=ENG.inp.value;if(engLen(v)>ENG.cur.max)ENG.inp.value=Array.from(v).slice(0,ENG.cur.max).join('');}ENG.del._a=null;ENG.del.textContent='この文字を消す';engPrev();});
   ENG.inp.addEventListener('compositionend',function(){if(ENG.cur){var v=ENG.inp.value;if(engLen(v)>ENG.cur.max)ENG.inp.value=Array.from(v).slice(0,ENG.cur.max).join('');}engPrev();});
-  window.addEventListener('keydown',function(e){if(ENG.ov.classList.contains('off'))return;if(e.code==='Escape'){if(ENG.cur)engEdClose();else if(!AD.cur)engClose();}});
+  window.addEventListener('keydown',function(e){if(ENG.ov.classList.contains('off'))return;if(e.code==='Escape'){if(ENG.cur)engEdClose();else if(!AD.cur&&!BR.open)engClose();}});
   var row=document.getElementById('gcRow');
   if(row){var b=engEl('button','',null,row);b.id='engBtn';b.type='button';engEl('i','',null,b);b.appendChild(document.createTextNode('刻印工房'));engEl('small','','コインで文字を刻む',b);b.addEventListener('click',function(){sClick(0,900,0.2);engOpen();});}
   // the plates go up once the world stands; the guide pin is set when the next sortie starts; a word when you first come up to your own engraving
-  var tries=0,iv=setInterval(function(){try{
-    if(!ENG.spots){var has=false;for(var k0 in ENG.my){has=true;break;}for(k0 in AD.my){has=true;break;}if(has&&++tries>2)engAll();return;}
-    if(!me.inGame||KIDS.on)return;
-    if(ENG.guide&&hs){var S=ENG.by[ENG.guide];ENG.guide=null;if(S&&(ENG.my[S.id]||AD.my[S.id])&&!zoneOf(me.x,me.z).i){pinSet(S.x+S.vx*1.5,S.z+S.vz*1.5);banner('刻印の場所へ案内',S.n+' にピンを立てました',3);}}
-    for(var k in ENG.my){var Q=ENG.by[k];if(!Q||ENG.seen[k])continue;var d=Math.hypot(Q.x-me.x,Q.z-me.z);if(d<(Q.far?70:7)&&((Q.x-me.x)*Q.vx+(Q.z-me.z)*Q.vz<0||Q.two||Q.car)){ENG.seen[k]=1;banner('「'+ENG.my[k]+'」','あなたが刻んだ文字（'+Q.n+'）',3.2);break;}}
+  var tries=0,kid=false,iv=setInterval(function(){try{
+    if(!ENG.spots){if(++tries>2){engAll();pubLoad();}return;}
+    if(KIDS.on!==kid){kid=KIDS.on;engAll();brAll();}
+    if(!me.inGame)return;
+    if(!KIDS.on&&Date.now()>PUB.at+240000)pubLoad();
+    if(KIDS.on)return;
+    if(ENG.guide&&hs){var S=ENG.by[ENG.guide];ENG.guide=null;if(S&&ENG.mesh[S.id]&&!zoneOf(me.x,me.z).i){pinSet(S.x+S.vx*1.5,S.z+S.vz*1.5);banner('刻印の場所へ案内',S.n+' にピンを立てました',3);}}
+    for(var k in ENG.mesh){var Q=ENG.by[k];if(!Q||ENG.seen[k]||Q.st==='ad')continue;var d=Math.hypot(Q.x-me.x,Q.z-me.z);if(d<(Q.far?70:7)&&((Q.x-me.x)*Q.vx+(Q.z-me.z)*Q.vz<0||Q.two||Q.car)){var R=engRec(k);if(!R)continue;ENG.seen[k]=1;banner('「'+R.x+'」',(R.mine?'あなた':R.n+' さん')+'が刻んだ文字（'+Q.n+'）',3.2);break;}}
   }catch(e){}},700);
 })();
 /* ---------- billboards in the parks: one picture, a line of text and a link, bought with coins in the engraving workshop. Kept on this device; the link opens only after the player confirms ---------- */
@@ -10887,6 +10913,8 @@ function adUrl(u){ // only ordinary web addresses; anything else is dropped
   if(typeof u!=='string')return '';u=u.replace(/\s+/g,'');if(!u||u.length>300)return '';if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;
   try{var o=new URL(u);if(o.protocol!=='https:'&&o.protocol!=='http:')return '';if(!o.hostname||o.hostname.indexOf('.')<0||o.username||o.password)return '';return o.href;}catch(e){return '';}
 }
+function adGet(id){var P=pubRec('a',id);if(P)return {t:P.x,u:P.l||'',i:PUB.img[id]||'',n:P.n,mine:pubMine(P),pub:true};var A=AD.my[id];if(A&&!(PUB.ok===true&&PUB.d.a[id]))return {t:A.t,u:A.u,i:A.i,n:'',mine:true,pub:false};return null;}
+function adPrice(S,R){return (R&&R.mine?AD.again:AD.first)*(S.wide?4:1);}
 function adHost(u){try{return new URL(u).hostname;}catch(e){return '';}}
 function adSpots(add,pk){ // two boards by the playground nearest the start, one by the next
   function free(x,z,got){var q,a;if(!inP(x,z,ISL))return false;for(a=0;a<6.3;a+=0.785)if(engIn(x+Math.cos(a)*3.2,z+Math.sin(a)*3.2)||!inP(x+Math.cos(a)*4,z+Math.sin(a)*4,ISL))return false;if(engIn(x,z))return false;
@@ -10908,6 +10936,14 @@ function adSpots(add,pk){ // two boards by the playground nearest the start, one
 }
 function adDraw(c,A,img){ // the face of a board: the picture filling the top, a band with the words and the link's site below
   var g=c.getContext('2d'),W=c.width,H=c.height,ih=Math.round(W*9/16),bh=H-ih,F=ENG.FONT,big=false;
+  if(W>H*3){ // the stadium screens: the picture at the left, the words and the site at the right
+    var iw=Math.round(H*16/9),tx0=img&&img.width?iw:0,gw=g.createLinearGradient(0,0,W,H);gw.addColorStop(0,'#12306a');gw.addColorStop(1,'#0a1c44');g.fillStyle=gw;g.fillRect(0,0,W,H);
+    if(tx0){var s2=Math.max(iw/img.width,H/img.height),w2=img.width*s2,h2=img.height*s2;g.save();g.beginPath();g.rect(0,0,iw,H);g.clip();g.drawImage(img,(iw-w2)/2,(H-h2)/2,w2,h2);g.restore();}
+    var t2=(A&&A.t)||'',h3=A&&A.u?adHost(A.u):'',room2=W-tx0-H*0.3,cx2=tx0+(W-tx0)/2;g.textAlign='center';g.textBaseline='middle';
+    if(t2){var f2=H*0.36;g.font='900 '+f2+'px '+F;var w3=g.measureText(t2).width;if(w3>room2){f2*=room2/w3;g.font='900 '+f2+'px '+F;}g.fillStyle='#fff';g.fillText(t2,cx2,H*(h3?0.42:0.52));}
+    else if(!tx0){g.fillStyle='rgba(255,255,255,.4)';g.font='700 '+H*0.16+'px '+F;g.fillText('画像か文字を入れてください',W/2,H/2);}
+    if(h3){var f3=H*0.15;g.font='700 '+f3+'px '+F;var w4=g.measureText('▶ '+h3).width;if(w4>room2){f3*=room2/w4;g.font='700 '+f3+'px '+F;}g.fillStyle='#ffd77a';g.fillText('▶ '+h3,cx2,H*(t2?0.78:0.52));}
+    return;}
   g.fillStyle='#1c2733';g.fillRect(0,0,W,H);
   if(img&&img.width){var s=Math.max(W/img.width,ih/img.height),dw=img.width*s,dh=img.height*s;g.save();g.beginPath();g.rect(0,0,W,ih);g.clip();g.drawImage(img,(W-dw)/2,(ih-dh)/2,dw,dh);g.restore();}
   else{var gr=g.createLinearGradient(0,0,W,ih);gr.addColorStop(0,'#35506a');gr.addColorStop(1,'#22313f');g.fillStyle=gr;g.fillRect(0,0,W,ih);g.textAlign='center';g.textBaseline='middle';var bt=(A&&A.t)||'';
@@ -10920,24 +10956,25 @@ function adDraw(c,A,img){ // the face of a board: the picture filling the top, a
   if(t&&!big){var fs=bh*0.5;g.font='800 '+fs+'px '+F;var tw=g.measureText(t).width,room=W-pad*2-hw;if(tw>room){fs*=room/tw;g.font='800 '+fs+'px '+F;}g.textAlign='left';g.fillStyle='#fff';g.fillText(t,pad,ih+bh*0.55);}
 }
 function adPut(id){ // build, repaint or take down one board
-  var S=ENG.by[id],A=AD.my[id],M=ENG.mesh[id];if(!S)return;
+  var S=ENG.by[id],A=adGet(id),M=ENG.mesh[id];if(!S)return;
   if(!A){if(M){scene.remove(M.g);M.tex.dispose();M.all.forEach(function(o){o.dispose();});delete ENG.mesh[id];}return;}
   if(!M){
-    var c=cvs(960,640),tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=ANISO;
-    var g=new THREE.Group(),fm=new THREE.MeshBasicMaterial({map:tex}),dk=new THREE.MeshStandardMaterial({color:0x232c36,roughness:0.6,metalness:0.3});fm.color.setRGB(0.86,0.86,0.86);
-    var pg=new THREE.PlaneGeometry(S.w,S.h),bg=new THREE.BoxGeometry(S.w+0.16,S.h+0.16,0.1),lg=new THREE.CylinderGeometry(0.07,0.07,S.y+S.h/2+0.2,10);
-    var f=new THREE.Mesh(pg,fm);f.position.z=0.056;g.add(f);var b=new THREE.Mesh(bg,dk);b.castShadow=true;g.add(b);
-    [-1,1].forEach(function(sd){var l=new THREE.Mesh(lg,dk);l.position.set(sd*(S.w/2-0.35),(S.h/2+0.2-S.y)/2,-0.12);l.castShadow=true;g.add(l);});
-    g.position.set(S.x,S.y,S.z);g.rotation.y=S.ry;scene.add(g);M=ENG.mesh[id]={g:g,c:c,tex:tex,all:[fm,dk,pg,bg,lg]};
+    var c=S.wide?cvs(1024,256):cvs(960,640),tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=ANISO;
+    var g=new THREE.Group(),fm=new THREE.MeshBasicMaterial({map:tex}),pg=new THREE.PlaneGeometry(S.w,S.h),f=new THREE.Mesh(pg,fm),all=[fm,pg];fm.color.setRGB(0.86,0.86,0.86);g.add(f);
+    if(!S.wide){var dk=new THREE.MeshStandardMaterial({color:0x232c36,roughness:0.6,metalness:0.3}),bg=new THREE.BoxGeometry(S.w+0.16,S.h+0.16,0.1),lg=new THREE.CylinderGeometry(0.07,0.07,S.y+S.h/2+0.2,10);all.push(dk,bg,lg);
+      f.position.z=0.056;var b=new THREE.Mesh(bg,dk);b.castShadow=true;g.add(b);
+      [-1,1].forEach(function(sd){var l=new THREE.Mesh(lg,dk);l.position.set(sd*(S.w/2-0.35),(S.h/2+0.2-S.y)/2,-0.12);l.castShadow=true;g.add(l);});}
+    g.position.set(S.x,S.y,S.z);g.rotation.y=S.ry;scene.add(g);M=ENG.mesh[id]={g:g,c:c,tex:tex,all:all};
   }
-  adDraw(M.c,A,null);M.tex.needsUpdate=true;
-  if(A.i){var im=new Image();im.onload=function(){if(ENG.mesh[id]!==M||AD.my[id]!==A)return;adDraw(M.c,A,im);M.tex.needsUpdate=true;};im.src=A.i;}
+  M.sig=A.t+'|'+A.u+'|'+A.pub;adDraw(M.c,A,null);M.tex.needsUpdate=true;
+  function show(src){if(!src)return;var im=new Image();im.onload=function(){var B=adGet(id);if(ENG.mesh[id]!==M||!B||B.t+'|'+B.u+'|'+B.pub!==M.sig)return;adDraw(M.c,B,im);M.tex.needsUpdate=true;};im.src=src;}
+  if(A.pub)pubImg(id,show);else show(A.i);
 }
 function adTick(use){ // in the game: stand in front of a board that carries a link, and the use button asks before opening it
-  if(AD.askS){if(Math.hypot(AD.askS.x-me.x,AD.askS.z-me.z)>9||me.down)adAskClose();return false;}
-  if(KIDS.on||!ENG.spots)return false;
-  for(var k in AD.my){var A=AD.my[k],S=ENG.by[k];if(!S||!A.u||!ENG.mesh[k])continue;var dx=me.x-S.x,dz=me.z-S.z;if(dx*dx+dz*dz>49||dx*S.vx+dz*S.vz<0.3)continue;
-    promptTxt='看板のリンクを見る（'+adHost(A.u)+'）';promptAct=true;if(use){adAskOpen(S,A);return true;}return false;}
+  if(AD.askS){if(Math.hypot(AD.askS.x-me.x,AD.askS.z-me.z)>(AD.askS.wide?70:9)||me.down)adAskClose();return false;}
+  if(KIDS.on||!ENG.spots)return false;if(!AD.list)AD.list=ENG.spots.filter(function(S){return S.st==='ad';});
+  for(var q=0;q<AD.list.length;q++){var S=AD.list[q];if(!ENG.mesh[S.id])continue;var dx=me.x-S.x,dz=me.z-S.z,r=S.wide?32:7,dl=Math.hypot(dx,dz)||1;if(dl>r||dx*S.vx+dz*S.vz<0.3)continue;if(S.wide&&(Math.sin(me.yaw)*dx+Math.cos(me.yaw)*dz)/dl<0.75)continue;var A=adGet(S.id);if(!A||!A.u)continue;
+    promptTxt=(S.wide?'ビジョン':'看板')+'のリンクを見る（'+adHost(A.u)+'）';promptAct=true;if(use){adAskOpen(S,A);return true;}return false;}
   return false;
 }
 function adAskOpen(S,A){AD.askS=S;AD.askT.textContent=A.t||S.n;AD.askH.textContent=adHost(A.u);AD.askU.textContent=A.u;AD.go.href=A.u;AD.ask.classList.remove('off');try{if(document.pointerLockElement)document.exitPointerLock();}catch(e){}sClick(0,900,0.2);}
@@ -10945,40 +10982,48 @@ function adAskClose(){AD.askS=null;AD.ask.classList.add('off');AD.go.removeAttri
 function adPhoto(file){ // shrink the chosen picture to the board's shape; it stays on this device
   if(!file)return;var u=URL.createObjectURL(file),im=new Image();
   im.onload=function(){var c=cvs(768,432),g=c.getContext('2d'),s=Math.max(768/im.width,432/im.height),dw=im.width*s,dh=im.height*s;g.fillStyle='#fff';g.fillRect(0,0,768,432);g.drawImage(im,(768-dw)/2,(432-dh)/2,dw,dh);URL.revokeObjectURL(u);
-    try{AD.img=c.toDataURL('image/jpeg',0.82);}catch(e){AD.img='';}AD.imgEl=null;adPrev();};
+    try{var q=0.82;AD.img=c.toDataURL('image/jpeg',q);while(AD.img.length>120000&&q>0.35){q-=0.12;AD.img=c.toDataURL('image/jpeg',q);}if(AD.img.length>120000)AD.img='';}catch(e){AD.img='';}AD.imgEl=null;adPrev();};
   im.onerror=function(){URL.revokeObjectURL(u);AD.msg.textContent='この画像は読みこめませんでした。';};im.src=u;
 }
 function adNow(){var S=AD.cur;return {t:engClean(AD.inT.value,S?S.max:20),u:adUrl(AD.inU.value),i:AD.img||''};}
 function adPrev(){
-  var S=AD.cur;if(!S)return;var A=adNow(),old=AD.my[S.id],raw=AD.inU.value.replace(/\s+/g,''),bad=!!raw&&!A.u,price=old?AD.again:AD.first,lack=price-Math.floor(coins);
-  var same=old&&old.t===A.t&&old.u===A.u&&old.i===A.i,empty=!A.t&&!A.i;
+  var S=AD.cur;if(!S)return;var A=adNow(),old=adGet(S.id),mine=!!old&&old.mine,lock=pubLock('a',S.id),raw=AD.inU.value.replace(/\s+/g,''),bad=!!raw&&!A.u,ng=engBad(A.t),eq=mine&&old.t===A.t&&old.u===A.u&&old.i===A.i,free=pubLive()&&eq&&!old.pub,price=free?0:adPrice(S,old),lack=price-Math.floor(coins);
+  var same=eq&&!free,empty=!A.t&&!A.i,cw=S.wide?1024:960,chh=S.wide?256:640;if(AD.pv.width!==cw||AD.pv.height!==chh){AD.pv.width=cw;AD.pv.height=chh;}
   function paint(im){adDraw(AD.pv,A,im);}
   if(A.i){if(AD.imgEl&&AD.imgEl._s===A.i&&AD.imgEl.complete)paint(AD.imgEl);else{var im=new Image();im._s=A.i;im.onload=function(){AD.imgEl=im;if(AD.cur===S)adDraw(AD.pv,adNow(),im);};im.src=A.i;paint(null);}}else paint(null);
   AD.num.textContent=engLen(A.t)+' / '+S.max+' 文字';AD.have.textContent='所持コイン '+engCoins();
-  AD.uMsg.textContent=bad?'リンクは https:// で始まるふつうのアドレスだけ使えます':A.u?'押すと開く先：'+adHost(A.u):'リンクなしでも立てられます';AD.uMsg.style.color=bad?'#ffb3a8':'';
-  AD.buy.disabled=empty||bad||same||lack>0;AD.buy.textContent=empty?'画像か文字を入れてください':bad?'リンクを直してください':same?'いま立っている看板と同じです':lack>0?'コインが足りません（あと '+lack.toLocaleString('ja-JP')+'）':(old?'看板をはりかえる':'看板を立てる')+'（'+price.toLocaleString('ja-JP')+' コイン）';
+  AD.own.textContent=old&&!mine?'いまは '+old.n+' さんの看板が出ています。'+(lock?'あと'+lock+'日は上書きできません。':'出してから7日たったので、上書きできます。'):(mine?(old.pub?'あなたの看板です。みんなの画面に出ています。':'あなたの看板です。いまは、この端末にだけ出ています。'+(pubLive()?'下のボタンで、みんなの画面にも出せます。':'')):'');
+  AD.uMsg.textContent=bad?'リンクは https:// で始まるふつうのアドレスだけ使えます':A.u?'押すと開く先：'+adHost(A.u):'リンクなしでも出せます';AD.uMsg.style.color=bad?'#ffb3a8':'';
+  AD.buy.disabled=empty||bad||ng||same||lack>0||lock>0||!!AD.busy;AD.buy.textContent=AD.busy?'送信中…':lock?'あと'+lock+'日は上書きできません':empty?'画像か文字を入れてください':bad?'リンクを直してください':ng?'この言葉は使えません':same?'いま出ている看板と同じです':lack>0?'コインが足りません（あと '+lack.toLocaleString('ja-JP')+'）':free?'みんなの画面にも出す（無料）':(mine?'看板をはりかえる':old?'上書きして看板を出す':'看板を出す')+'（'+price.toLocaleString('ja-JP')+' コイン）';
+  AD.note.textContent=pubLive()?'画像・文字・リンクは、このゲームを遊ぶ全員の画面に出ます。人の顔や名前、連絡先など、個人が分かるものは入れないでください。リンクは、行き先を確かめる画面が出てから開きます。':'いまは、画像・文字・リンクはこの端末にだけ保存され、ほかの人の画面には出ません。リンクは、行き先を確かめる画面が出てから開きます。';
 }
 function adEdit(S){
-  AD.cur=S;var A=AD.my[S.id]||{t:'',u:'',i:''};AD.ed.classList.remove('off');AD.ed.scrollTop=0;AD.edT.textContent=S.n;AD.edS.textContent=(S.pn?S.pn+'・':'')+S.note+'。最初は '+AD.first.toLocaleString('ja-JP')+' コイン、はりかえは '+AD.again.toLocaleString('ja-JP')+' コイン。';
-  AD.inT.value=A.t;AD.inT.maxLength=S.max*2;AD.inU.value=A.u;AD.img=A.i;AD.imgEl=null;AD.file.value='';AD.msg.textContent='';AD.del._a=null;AD.del.textContent='この看板をなくす';AD.del.style.display=AD.my[S.id]?'':'none';
-  AD.gd.style.display=AD.my[S.id]?'':'none';AD.gd.textContent=ENG.guide===S.id?'案内をやめる':'次の出撃でここへ案内する';adPrev();
+  var old=adGet(S.id),mine=!!old&&old.mine,A=mine?old:{t:'',u:'',i:''};AD.cur=S;AD.ed.classList.remove('off');AD.ed.scrollTop=0;AD.edT.textContent=S.n;
+  AD.edS.textContent=(S.pn?S.pn+'・':'')+S.note+'。最初は '+(AD.first*(S.wide?4:1)).toLocaleString('ja-JP')+' コイン、はりかえは '+(AD.again*(S.wide?4:1)).toLocaleString('ja-JP')+' コイン。';
+  AD.inT.value=A.t;AD.inT.maxLength=S.max*2;AD.inU.value=A.u;AD.img=A.i;AD.imgEl=null;AD.file.value='';AD.msg.textContent='';AD.msg.style.color='';AD.del._a=null;AD.del.textContent='この看板をなくす';AD.del.style.display=mine?'':'none';
+  AD.gd.style.display=(old&&!S.zn)?'':'none';AD.gd.textContent=ENG.guide===S.id?'案内をやめる':'次の出撃でここへ案内する';adPrev();
+  if(mine&&old.pub&&!A.i)pubImg(S.id,function(src){if(AD.cur===S&&!AD.img&&src){AD.img=src;adPrev();}});
 }
 function adEdClose(){AD.ed.classList.add('off');AD.cur=null;try{AD.inT.blur();AD.inU.blur();}catch(e){}}
 function adBuy(){
-  var S=AD.cur;if(!S)return;var A=adNow(),old=AD.my[S.id],price=old?AD.again:AD.first;AD.inT.value=A.t;
-  if((!A.t&&!A.i)||(AD.inU.value.replace(/\s+/g,'')&&!A.u)||Math.floor(coins)<price||(old&&old.t===A.t&&old.u===A.u&&old.i===A.i)){adPrev();return;}
-  AD.my[S.id]=A;if(!adSave()){if(old)AD.my[S.id]=old;else delete AD.my[S.id];AD.msg.textContent='保存できませんでした（端末の空きが足りません）。画像を小さいものに変えてみてください。';AD.msg.style.color='#ffb3a8';return;}
-  AD.msg.style.color='';coins-=price;saveMeta();try{adPut(S.id);}catch(e){}
-  [784,988,1175,1568].forEach(function(f,i){tone({f:f,dur:i===3?0.6:0.16,v:0.06,type:'triangle',t0:i*0.13,rv:0.4});});
-  adEdit(S);AD.msg.textContent=(old?'看板をはりかえました。':'看板を立てました。')+'出撃して、その場所で見られます。';engList();
+  var S=AD.cur;if(!S||AD.busy)return;var A=adNow(),old=adGet(S.id),mine=!!old&&old.mine,eq=mine&&old.t===A.t&&old.u===A.u&&old.i===A.i,free=pubLive()&&eq&&!old.pub,price=free?0:adPrice(S,old);AD.inT.value=A.t;
+  if((!A.t&&!A.i)||engBad(A.t)||(AD.inU.value.replace(/\s+/g,'')&&!A.u)||Math.floor(coins)<price||pubLock('a',S.id)||(eq&&!free)){adPrev();return;}
+  function fail(m){AD.busy=false;if(AD.cur===S){AD.msg.style.color='#ffb3a8';AD.msg.textContent=m;adPrev();}}
+  function done(){AD.busy=false;var keep=AD.my[S.id];AD.my[S.id]=A;if(!adSave()){if(keep)AD.my[S.id]=keep;else delete AD.my[S.id];if(!pubLive()){fail('保存できませんでした（端末の空きが足りません）。画像を小さいものに変えてみてください。');return;}}
+    coins-=price;saveMeta();try{adPut(S.id);}catch(e){}
+    [784,988,1175,1568].forEach(function(f,i){tone({f:f,dur:i===3?0.6:0.16,v:0.06,type:'triangle',t0:i*0.13,rv:0.4});});
+    if(AD.cur===S){adEdit(S);AD.msg.textContent=(mine?'看板をはりかえました。':'看板を出しました。')+(pubLive()?'みんなの画面に出ます。':'出撃して、その場所で見られます。');}engList();}
+  if(!pubLive()){done();return;}
+  AD.busy=true;adPrev();pubPut('a',S.id,{x:A.t,l:A.u}).then(function(){return pubImgPut(S.id,A.i).then(function(){PUB.imgT[S.id]=PUB.d.a[S.id].t;},function(){PUB.imgT[S.id]=PUB.d.a[S.id].t;PUB.img[S.id]='';});}).then(done,function(e){fail(e.message);});
 }
-function adErase(){var S=AD.cur;if(!S||!AD.my[S.id])return;if(AD.del._a!==S.id){AD.del._a=S.id;AD.del.textContent='もう一度押すとなくなります（コインは戻りません）';return;}
-  delete AD.my[S.id];if(ENG.guide===S.id)ENG.guide=null;adSave();adPut(S.id);sClick(0,500,0.2);adEdit(S);AD.msg.textContent='看板をなくしました。';engList();}
+function adErase(){var S=AD.cur,old=S?adGet(S.id):null;if(!old||!old.mine)return;if(AD.del._a!==S.id){AD.del._a=S.id;AD.del.textContent='もう一度押すとなくなります（コインは戻りません）';return;}
+  function done(){delete AD.my[S.id];if(ENG.guide===S.id)ENG.guide=null;adSave();adPut(S.id);sClick(0,500,0.2);adEdit(S);AD.msg.textContent='看板をなくしました。';engList();}
+  if(old.pub)pubImgPut(S.id,'').then(null,function(){}).then(function(){return pubDel('a',S.id);}).then(done,function(e){AD.msg.style.color='#ffb3a8';AD.msg.textContent=e.message;});else done();}
 (function(){
   var st=document.createElement('style');st.textContent=[
   '#adEd{position:fixed;inset:0;z-index:16;display:flex;align-items:flex-start;justify-content:center;background:rgba(3,8,13,.78);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:max(14px,env(safe-area-inset-top,0px)) 12px 24px}#adEd.off,#adAsk.off{display:none}',
   '#adBox{width:min(520px,100%);display:flex;flex-direction:column;gap:9px;padding:16px 14px 14px;border-radius:14px;border:1px solid rgba(240,198,114,.6);background:#101c27;color:#fff;font-family:var(--body);box-shadow:0 14px 44px rgba(0,0,0,.6)}',
-  '#adBox h3{margin:0;font:800 18px/1.3 var(--body);color:#f3d9a4}#adBox p{margin:0;font:500 12.5px/1.6 var(--body);color:#c6d3dc}#adBox p.ok{color:#9be28a;font-weight:700;min-height:1.6em}#adBox label{font:700 12.5px/1.3 var(--body);color:#e8d3a6;margin-top:2px}',
+  '#adBox h3{margin:0;font:800 18px/1.3 var(--body);color:#f3d9a4}#adBox p{margin:0;font:500 12.5px/1.6 var(--body);color:#c6d3dc}#adBox p.own{color:#ffe7b3;font-weight:700}#adBox p.ok{color:#9be28a;font-weight:700;min-height:1.6em}#adBox label{font:700 12.5px/1.3 var(--body);color:#e8d3a6;margin-top:2px}',
   '#adPv{width:100%;max-width:420px;height:auto;align-self:center;border-radius:6px;border:4px solid #232c36;box-shadow:0 4px 12px rgba(0,0,0,.45)}',
   '#adBox input[type=text],#adBox input[type=url]{width:100%;box-sizing:border-box;height:44px;padding:0 12px;font:700 15px var(--body);color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.45);border-radius:9px;outline:none;user-select:text;-webkit-user-select:text}#adBox input:focus{border-color:#f0c672}',
   '#adBox .sub{display:flex;gap:8px;flex-wrap:wrap}#adBox .sub button,#adPick{flex:1;min-width:120px;min-height:40px;padding:6px 10px;font:700 12.5px/1.3 var(--body);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;cursor:pointer}#adDel{color:#ffb3a8!important}',
@@ -10990,7 +11035,7 @@ function adErase(){var S=AD.cur;if(!S||!AD.my[S.id])return;if(AD.del._a!==S.id){
   '#adAskB .sub{display:flex;gap:8px}#adAskB .sub>*{flex:1;height:46px;display:flex;align-items:center;justify-content:center;font:800 14px var(--body);border-radius:10px;cursor:pointer;text-decoration:none;box-sizing:border-box}#adGo{color:#201400;background:linear-gradient(180deg,#ffd77a,#e9a92c);border:0}#adNo{color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35)}'
   ].join('\n');document.head.appendChild(st);
   var ed=engEl('div','off',null,document.body);ed.id='adEd';AD.ed=ed;ed.addEventListener('click',function(e){if(e.target===ed)adEdClose();});
-  var bx=engEl('div','',null,ed);bx.id='adBox';AD.edT=engEl('h3','','',bx);AD.edS=engEl('p','','',bx);
+  var bx=engEl('div','',null,ed);bx.id='adBox';AD.edT=engEl('h3','','',bx);AD.edS=engEl('p','','',bx);AD.own=engEl('p','own','',bx);
   AD.pv=document.createElement('canvas');AD.pv.id='adPv';AD.pv.width=960;AD.pv.height=640;bx.appendChild(AD.pv);
   engEl('label','','① 画像（1枚。なくてもOK）',bx);var pr=engEl('div','sub',null,bx);AD.file=document.createElement('input');AD.file.type='file';AD.file.accept='image/*';AD.file.style.display='none';bx.appendChild(AD.file);
   var pick=engEl('button','','画像をえらぶ',pr);pick.id='adPick';pick.type='button';pick.addEventListener('click',function(){AD.file.click();});var noimg=engEl('button','','画像をはずす',pr);noimg.type='button';noimg.addEventListener('click',function(){AD.img='';AD.imgEl=null;AD.file.value='';adPrev();});
@@ -11000,7 +11045,7 @@ function adErase(){var S=AD.cur;if(!S||!AD.my[S.id])return;if(AD.del._a!==S.id){
   engEl('label','','③ 押すと開くリンク（なくてもOK）',bx);AD.inU=document.createElement('input');AD.inU.type='url';AD.inU.autocomplete='off';AD.inU.setAttribute('autocapitalize','off');AD.inU.spellcheck=false;AD.inU.placeholder='https://';AD.inU.maxLength=300;AD.inU.setAttribute('aria-label','リンク');bx.appendChild(AD.inU);
   AD.uMsg=engEl('p','','',bx);
   AD.buy=engEl('button','','',bx);AD.buy.id='adBuy';AD.buy.type='button';AD.buy.addEventListener('click',adBuy);AD.msg=engEl('p','ok','',bx);
-  engEl('p','','画像・文字・リンクはこの端末にだけ保存され、ほかの人の画面には出ません。リンクは、看板の前で「看板のリンクを見る」を押し、行き先を確かめてから開きます。',bx);
+  AD.note=engEl('p','','',bx);
   var sub=engEl('div','sub',null,bx);AD.gd=engEl('button','','',sub);AD.gd.type='button';AD.del=engEl('button','','この看板をなくす',sub);AD.del.id='adDel';AD.del.type='button';var bk=engEl('button','','もどる',sub);bk.type='button';
   AD.gd.addEventListener('click',function(){var S=AD.cur;if(!S)return;sClick(0,900,0.2);ENG.guide=ENG.guide===S.id?null:S.id;AD.gd.textContent=ENG.guide===S.id?'案内をやめる':'次の出撃でここへ案内する';AD.msg.textContent=ENG.guide===S.id?'次に出撃すると、この場所に地図のピンが立ちます。':'';});
   AD.del.addEventListener('click',adErase);bk.addEventListener('click',function(){sClick(0,700,0.2);adEdClose();});
@@ -11011,8 +11056,155 @@ function adErase(){var S=AD.cur;if(!S||!AD.my[S.id])return;if(AD.del._a!==S.id){
   // the question asked in the game before a link is opened
   var ak=engEl('div','off',null,document.body);ak.id='adAsk';AD.ask=ak;ak.addEventListener('pointerdown',function(e){e.stopPropagation();if(e.target===ak)adAskClose();});
   var ab=engEl('div','',null,ak);ab.id='adAskB';AD.askT=engEl('b','','',ab);engEl('p','','このリンクを開きますか？ ゲームの外のページへ移動します。',ab);AD.askH=engEl('em','','',ab);AD.askU=engEl('small','','',ab);
-  var as=engEl('div','sub',null,ab);AD.go=document.createElement('a');AD.go.id='adGo';AD.go.textContent='ひらく';AD.go.target='_blank';AD.go.rel='noopener noreferrer';as.appendChild(AD.go);var no=engEl('button','','やめる',as);no.id='adNo';no.type='button';
+  var as=engEl('div','sub',null,ab);AD.go=document.createElement('a');AD.go.id='adGo';AD.go.textContent='ひらく';AD.go.target='_blank';AD.go.rel='noopener noreferrer nofollow';as.appendChild(AD.go);var no=engEl('button','','やめる',as);no.id='adNo';no.type='button';
   AD.go.addEventListener('click',function(){setTimeout(adAskClose,50);});no.addEventListener('click',function(){sClick(0,700,0.2);adAskClose();});
+})();
+/* ---------- engravings, billboards and bricks shared with every player: kept in the same database as the ranking, under /pub. Where that is not reachable (the Artifact copy, no signal, or the table not opened yet) everything stays on this device as before ---------- */
+var PUB={ok:null,d:{e:{},a:{},b:{},r:{}},img:{},imgT:{},at:0,busy:false,WEEK:6048e5,err:'',moved:false};
+var PUBTEST=false;   // the test build never touches the real table: only the stand-in a test page supplies
+function pubCan(){if(PUBTEST&&!window.__db)return false;return worldOk()&&PUB.ok!==false;}                       // worth trying the shared table
+function pubLive(){return pubCan()&&PUB.ok===true;}                      // the shared table has answered
+function pubUid(){return (WORLD.a&&WORLD.a.u)||'';}
+function pubName(){var e=document.getElementById('nm');return String((e&&e.value||'').trim().slice(0,10)||me.name||'ななし').slice(0,10);}
+function pubUrl(p,tok){return WORLD.db+'/pub/'+p+'.json'+(tok?'?auth='+tok:'');}
+function pubKey(k){return typeof k==='string'&&/^([a-z]{1,4}-?[0-9]{1,5}(_-?[0-9]{1,5})?|ship)$/.test(k);}
+function pubClean(j){ // take only well-formed records; anything else in the table is ignored
+  var o={e:{},a:{},b:{},r:{}},k,u;if(!j||typeof j!=='object')return o;
+  ['e','a'].forEach(function(K){var s=j[K];if(!s||typeof s!=='object')return;for(k in s){var v=s[k];if(!pubKey(k)||!v||typeof v!=='object'||typeof v.u!=='string'||typeof v.x!=='string'||!fin(v.t))continue;
+    o[K][k]={u:v.u.slice(0,40),n:engClean(typeof v.n==='string'?v.n:'',10)||'ななし',x:engClean(v.x,K==='a'?20:20),t:v.t};if(K==='a')o.a[k].l=adUrl(v.l);}});
+  var b=j.b;if(b&&typeof b==='object')for(k in b){var w=b[k];if(!/^[0-9]{1,3}$/.test(k)||!w||typeof w!=='object'||typeof w.u!=='string'||typeof w.x!=='string'||!fin(w.t))continue;var x=engClean(w.x,10);if(x)o.b[+k]={u:w.u.slice(0,40),n:engClean(typeof w.n==='string'?w.n:'',10)||'ななし',x:x,t:w.t};}
+  var r=j.r;if(r&&typeof r==='object')for(k in r){if(!/^[eab]_[a-z0-9_-]{1,24}$/.test(k)||!r[k]||typeof r[k]!=='object')continue;o.r[k]={};for(u in r[k])if(fin(r[k][u]))o.r[k][u]=r[k][u];}
+  return o;
+}
+function pubHidden(K,id){var P=PUB.d[K][id],R=PUB.d.r[K+'_'+id];if(!P||!R)return false;var n=0,meU=pubUid();for(var u in R)if(R[u]===P.t){if(u===meU)return true;n++;}return n>=3;}
+function pubRec(K,id){if(PUB.ok!==true)return null;var P=PUB.d[K][id];if(!P||pubHidden(K,id))return null;if(KIDS.on&&P.u!==pubUid())return null;return P;}
+function pubMine(P){return !!P&&!!pubUid()&&P.u===pubUid();}
+function pubLock(K,id){var P=PUB.ok===true?PUB.d[K][id]:null;if(!P||pubMine(P))return 0;var left=P.t+PUB.WEEK-Date.now();return left>0?Math.ceil(left/864e5):0;}   // days until someone else's may be written over
+function pubLoad(force){
+  if(!pubCan()||PUB.busy||(!force&&Date.now()<PUB.at))return;PUB.busy=true;PUB.at=Date.now()+60000;
+  wJson(pubUrl('d')).then(function(j){PUB.d=pubClean(j);PUB.ok=true;PUB.err='';},function(e){if(/permission/i.test(String(e&&e.message)))PUB.ok=false;else PUB.err='みんなの刻印を読みこめませんでした。電波のよいところでもう一度開いてください。';})
+    .then(function(){PUB.busy=false;try{engAll();brAll();if(ENG.ov&&!ENG.ov.classList.contains('off')){engList();if(ENG.cur)engPrev();if(AD.cur)adPrev();if(BR.open)brShow();}}catch(e){}});
+}
+function pubPut(K,id,rec){ // write one record as this browser's account; resolves with the stored record, rejects with a reason in Japanese
+  rec.u='';rec.n=pubName();rec.t={'.sv':'timestamp'};
+  return worldAuth().then(function(tok){rec.u=pubUid();return wJson(pubUrl('d/'+K+'/'+id,tok),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});})
+    .then(function(j){var o={u:pubUid(),n:rec.n,x:rec.x,t:(j&&fin(j.t))?j.t:Date.now()};if(K==='a')o.l=adUrl(rec.l);PUB.d[K][id]=o;delete PUB.d.r[K+'_'+id];return o;},
+      function(e){var m=String(e&&e.message);if(/permission/i.test(m)){PUB.at=0;pubLoad(true);throw new Error('ほかの人が先に入れたか、まだ上書きできない場所です。');}throw new Error('送れませんでした。電波のよいところでもう一度ためしてください。');});
+}
+function pubDel(K,id){return worldAuth().then(function(tok){return fetch(pubUrl('d/'+K+'/'+id,tok),{method:'DELETE'});}).then(function(r){if(!r.ok)throw new Error('消せませんでした。');delete PUB.d[K][id];});}
+function pubImgPut(id,data){return worldAuth().then(function(tok){return fetch(pubUrl('img/'+id,tok),data?{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{method:'DELETE'});}).then(function(r){if(!r.ok)throw new Error('画像を送れませんでした。');PUB.img[id]=data||'';});}
+function pubImg(id,done){ // the picture of a shared billboard, fetched once per version of the board
+  var P=PUB.d.a[id];if(!P)return;if(PUB.imgT[id]===P.t){if(PUB.img[id]!==undefined)done(PUB.img[id]);return;}PUB.imgT[id]=P.t;PUB.img[id]=undefined;
+  wJson(pubUrl('img/'+id)).then(function(s){PUB.img[id]=(typeof s==='string'&&s.length<160000&&s.indexOf('data:image/jpeg;base64,')===0)?s:'';},function(){PUB.img[id]='';}).then(function(){if(PUB.d.a[id]===P)done(PUB.img[id]);});
+}
+function pubReport(K,id){var P=PUB.d[K][id];if(!P)return Promise.resolve();return worldAuth().then(function(tok){return fetch(pubUrl('d/r/'+K+'_'+id+'/'+pubUid(),tok),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(P.t)});})
+  .then(function(){var R=PUB.d.r[K+'_'+id]=PUB.d.r[K+'_'+id]||{};R[pubUid()]=P.t;engAll();brAll();});}
+var ENGNG=['死ね','しね','殺す','ころす','殺せ','バカ','ばか','馬鹿','アホ','あほ','クソ','くそ','糞','うんこ','ウンコ','ちんこ','チンコ','まんこ','マンコ','ちんちん','おっぱい','セックス','せっくす','エロ','えろい','レイプ','ガイジ','がいじ','キチガイ','きちがい','きもい','キモい','うざい','ウザい','消えろ','きえろ','ホモ','レズ','チョン','シナ人','fuck','shit','bitch','sex','porn','nigg','rape','kill','dick','pussy','asshole'];
+function engBad(s){s=String(s||'').toLowerCase().replace(/[\s\u3000・.。、,_\-ー～~*]/g,'');for(var i=0;i<ENGNG.length;i++)if(s.indexOf(ENGNG[i].toLowerCase())>=0)return true;return /0[789]0\d{8}|\d{2,4}-\d{2,4}-\d{4}|@[a-z0-9_]{3,}|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(String(s));}
+function pubDate(t){var d=new Date(t);return (d.getMonth()+1)+'月'+d.getDate()+'日';}
+function pubList(G){ // everything engraved so far, newest first, for anyone to read
+  if(!worldOk()){engEl('p','engNote','みんなの刻印は、友達用のURL（GitHub）で開いたときに見られます。',G);return;}
+  if(PUB.ok===false||!pubCan()){engEl('p','engNote','みんなに見える刻印は、いま準備中です。準備ができるまでは、刻んだ文字は自分の端末にだけ出ます。',G);return;}
+  if(PUB.ok!==true){engEl('p','engNote',PUB.err||'読み込み中…',G);pubLoad();return;}
+  var L=[],k;for(k in PUB.d.e)if(ENG.by[k]&&!pubHidden('e',k))L.push(['e',k,PUB.d.e[k],ENG.by[k].n+(ENG.by[k].pn?'（'+ENG.by[k].pn+'）':'')]);
+  for(k in PUB.d.a)if(ENG.by[k]&&!pubHidden('a',k))L.push(['a',k,PUB.d.a[k],ENG.by[k].n+(ENG.by[k].pn?'（'+ENG.by[k].pn+'）':'')]);
+  for(k in PUB.d.b)if(k<BR.n&&!pubHidden('b',k))L.push(['b',k,PUB.d.b[k],'名を刻むレンガ '+brName(+k)]);
+  L.sort(function(a,b){return b[2].t-a[2].t;});
+  engEl('h3','','みんなの刻印（'+L.length+'件・新しい順）',G);
+  if(!L.length){engEl('p','engNote','まだだれも刻んでいません。最初の1人になれます。',G);return;}
+  var box=engEl('div','engL',null,G);
+  L.slice(0,150).forEach(function(r){var P=r[2],row=engEl('div','engLr'+(pubMine(P)?' me':''),null,box),tx=engEl('div','',null,row);
+    engEl('q','',P.x||'（画像だけの看板）',tx);engEl('small','',r[3]+(r[0]==='a'&&P.l?'　▶ '+adHost(P.l):''),tx);
+    var by=engEl('div','by',null,row);engEl('b','',P.n+(pubMine(P)?'（あなた）':''),by);engEl('i','',pubDate(P.t),by);
+    if(!pubMine(P)){var rp=engEl('button','','通報',by);rp.type='button';rp.addEventListener('click',function(){if(!rp._a){rp._a=1;rp.textContent='もう一度押すと通報';return;}rp.disabled=true;rp.textContent='送信中…';pubReport(r[0],r[1]).then(function(){engList();},function(){rp.textContent='送れませんでした';});});}
+  });
+  engEl('p','engNote','よくない言葉や、だれかを傷つける内容を見つけたら「通報」を押してください。通報した人の画面からはすぐ消え、3人が通報すると全員の画面から消えます。',G);
+}
+/* ---------- the name bricks of Stadium City: a paved strip at the foot of the main stand, 400 bricks, each carrying a name bought with coins ---------- */
+var BR={cols:40,rows:10,n:400,w:1.2,h:0.6,price:300,max:10,my:{},tiles:null,sel:-1,open:false,last:-1,z0:78.2};
+try{var brRaw=JSON.parse(localStorage.getItem('ic_brick')||'{}');if(brRaw&&typeof brRaw==='object')for(var brK in brRaw)if(/^[0-9]{1,3}$/.test(brK)&&+brK<BR.n&&typeof brRaw[brK]==='string'&&brRaw[brK])BR.my[+brK]=brRaw[brK].slice(0,30);}catch(e){}
+function brSave(){try{localStorage.setItem('ic_brick',JSON.stringify(BR.my));}catch(e){}}
+function brZone(){for(var i=0;i<ZONES.length;i++)if(ZONES[i].n.indexOf('スタジアムシティ')>=0)return ZONES[i];return null;}
+function brName(n){return (Math.floor(n/BR.cols)+1)+'列目・'+(n%BR.cols+1)+'番';}
+function brGet(n){var P=pubRec('b',n);if(P)return {x:P.x,n:P.n,mine:pubMine(P),pub:true};if(BR.my[n]&&!(PUB.ok===true&&PUB.d.b[n]))return {x:BR.my[n],n:'',mine:true,pub:false};return null;}
+function brPos(n){var Z=brZone(),c=n%BR.cols,r=Math.floor(n/BR.cols);return [Z.x-BR.cols*BR.w/2+(c+0.5)*BR.w,Z.z+BR.z0+(r+0.5)*BR.h];}
+function brAt(x,z){var Z=brZone();if(!Z)return -1;var c=Math.floor((x-(Z.x-BR.cols*BR.w/2))/BR.w),r=Math.floor((z-(Z.z+BR.z0))/BR.h);return c<0||c>=BR.cols||r<0||r>=BR.rows?-1:r*BR.cols+c;}
+function brPaint(T){ // one tile of ten bricks by ten: fired clay, pale joints, the names pressed in
+  var g=T.c.getContext('2d'),W=T.c.width,H=T.c.height,bw=W/10,bh=H/BR.rows,r,c,F=ENG.FONT;g.fillStyle='#8f8a80';g.fillRect(0,0,W,H);
+  for(r=0;r<BR.rows;r++)for(c=0;c<10;c++){var n=r*BR.cols+T.i*10+c,B=brGet(n),h=(n*2654435761>>>0)%1000/1000,x=c*bw+3,y=r*bh+3,w=bw-6,hh=bh-6;
+    g.fillStyle=B&&B.mine?'hsl(38,'+(46+h*10)+'%,'+(46+h*8)+'%)':'hsl('+(12+h*10)+','+(40+h*12)+'%,'+(34+h*9)+'%)';g.fillRect(x,y,w,hh);
+    g.fillStyle='rgba(255,255,255,.07)';g.fillRect(x,y,w,3);g.fillStyle='rgba(0,0,0,.14)';g.fillRect(x,y+hh-3,w,3);
+    if(!B)continue;var fs=bh*0.42;g.font='800 '+fs+'px '+F;var tw=g.measureText(B.x).width;if(tw>w*0.9){fs*=w*0.9/tw;g.font='800 '+fs+'px '+F;}g.textAlign='center';g.textBaseline='middle';
+    g.fillStyle='rgba(255,240,220,.35)';g.fillText(B.x,x+w/2+1.5,y+hh/2+2.5);g.fillStyle=B.mine?'#3a2400':'#2a130c';g.fillText(B.x,x+w/2,y+hh/2+1);}
+  T.tex.needsUpdate=true;
+}
+function brBuild(){ // laid the first time anyone needs to see them
+  if(BR.tiles)return;var Z=brZone();if(!Z)return;BR.tiles=[];
+  for(var i=0;i<4;i++){var c=cvs(2048,1024),tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=ANISO;
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(10*BR.w,BR.rows*BR.h),new THREE.MeshStandardMaterial({map:tex,roughness:0.92,metalness:0,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));
+    m.rotation.x=-Math.PI/2;m.position.set(Z.x-BR.cols*BR.w/2+(i*10+5)*BR.w,0.035,Z.z+BR.z0+BR.rows*BR.h/2);m.receiveShadow=true;scene.add(m);var T={i:i,c:c,tex:tex,m:m};BR.tiles.push(T);brPaint(T);}
+}
+function brAll(){if(BR.tiles)BR.tiles.forEach(brPaint);}
+function brTick(){ // called a little more than once a second: lay the bricks when the player is in Stadium City, and say whose brick is underfoot
+  var Z=brZone();if(!Z||!me.inGame)return;if(zoneOf(me.x,me.z)!==Z){BR.last=-1;return;}
+  if(!BR.tiles){brBuild();pubLoad();}
+  var n=brAt(me.x,me.z);if(n===BR.last)return;BR.last=n;if(n<0)return;var B=brGet(n);if(B)toast('「'+B.x+'」'+(B.mine?'　あなたのレンガ':(B.n?'　'+B.n+' さんのレンガ':'')),3.5);
+}
+function brCount(){var k=0;for(var n=0;n<BR.n;n++)if(brGet(n)||(PUB.ok===true&&PUB.d.b[n]))k++;return k;}
+function brGrid(){ // the picker: every brick as a cell; empty, taken, yours, chosen
+  var c=BR.cv,g=c.getContext('2d'),cw=c.width/BR.cols,ch=c.height/BR.rows,n;g.fillStyle='#5d5a54';g.fillRect(0,0,c.width,c.height);
+  for(n=0;n<BR.n;n++){var B=brGet(n),taken=B||(PUB.ok===true&&PUB.d.b[n]),x=(n%BR.cols)*cw,y=Math.floor(n/BR.cols)*ch;
+    g.fillStyle=n===BR.sel?'#ffffff':B&&B.mine?'#f0b93a':taken?'#3b2a24':'#b5563b';g.fillRect(x+1,y+1,cw-2,ch-2);}
+}
+function brShow(){
+  var n=BR.sel,B=n>=0?brGet(n):null,taken=n>=0&&(B||(PUB.ok===true&&PUB.d.b[n])),lack=BR.price-Math.floor(coins),t=engClean(BR.inp.value,BR.max);brGrid();
+  BR.cnt.textContent='のこり '+(BR.n-brCount())+' / '+BR.n+' 個　　所持コイン '+engCoins();
+  BR.info.textContent=n<0?'上の図で、あいているレンガ（赤茶色）をえらんでください。黄色はあなたのレンガ、こげ茶はほかの人のレンガです。':taken?(brName(n)+'：「'+(B?B.x:'（表示されていません）')+'」'+(B&&B.mine?'　あなたのレンガ':(B&&B.n?'　'+B.n+' さん':''))):(brName(n)+'：あいています');
+  var up=pubLive()&&!!B&&B.mine&&!B.pub;BR.inp.style.display=BR.num.style.display=(n>=0&&!taken)?'':'none';BR.go.style.display=(n>=0&&!taken)||up?'':'none';BR.rm.style.display=(B&&B.mine)?'':'none';
+  if(up){BR.go.disabled=!!BR.busy;BR.go.textContent=BR.busy?'送信中…':'このレンガをみんなの画面にも出す（無料）';BR.num.textContent='';return;}
+  BR.num.textContent=engLen(t)+' / '+BR.max+' 文字';
+  var bad=engBad(t);BR.go.disabled=!t||bad||lack>0||BR.busy;BR.go.textContent=BR.busy?'送信中…':!t?'名前や言葉を入れてください':bad?'この言葉は使えません':lack>0?'コインが足りません（あと '+lack.toLocaleString('ja-JP')+'）':'このレンガに刻む（'+BR.price+' コイン）';
+}
+function brOpen(){BR.open=true;BR.ed.classList.remove('off');BR.ed.scrollTop=0;BR.msg.textContent='';BR.inp.value='';brShow();pubLoad();}
+function brClose(){BR.open=false;BR.ed.classList.add('off');try{BR.inp.blur();}catch(e){}}
+function brDone(n,t){coins-=BR.price;BR.my[n]=t;brSave();saveMeta();BR.busy=false;BR.inp.value='';[784,988,1175,1568].forEach(function(f,i){tone({f:f,dur:i===3?0.6:0.16,v:0.06,type:'triangle',t0:i*0.13,rv:0.4});});
+  BR.msg.style.color='';BR.msg.textContent='「'+t+'」を刻みました（'+brName(n)+'）。スタジアムシティの、メインスタンド前の地面で見られます。';brAll();brShow();engList();}
+function brBuy(){
+  var n=BR.sel,t=engClean(BR.inp.value,BR.max),B0=n>=0?brGet(n):null;if(BR.busy)return;
+  if(pubLive()&&B0&&B0.mine&&!B0.pub){if(engBad(B0.x))return;BR.busy=true;brShow();pubPut('b',n,{x:B0.x}).then(function(){BR.busy=false;BR.msg.style.color='';BR.msg.textContent='みんなの画面にも出しました。';brAll();brShow();engList();},function(e){BR.busy=false;BR.msg.style.color='#ffb3a8';BR.msg.textContent=e.message;brShow();});return;}
+  if(n<0||!t||engBad(t)||Math.floor(coins)<BR.price||brGet(n))return;
+  if(!pubLive()){brDone(n,t);return;}
+  BR.busy=true;brShow();pubPut('b',n,{x:t}).then(function(){brDone(n,t);},function(e){BR.busy=false;BR.msg.style.color='#ffb3a8';BR.msg.textContent=e.message;brShow();});
+}
+function brErase(){var n=BR.sel,B=n>=0?brGet(n):null;if(!B||!B.mine)return;if(BR.rm._a!==n){BR.rm._a=n;BR.rm.textContent='もう一度押すと消えます（コインは戻りません）';return;}BR.rm._a=-1;BR.rm.textContent='このレンガの文字を消す';
+  function fin2(){delete BR.my[n];brSave();brAll();brShow();engList();BR.msg.style.color='';BR.msg.textContent='レンガの文字を消しました。';}
+  if(B.pub)pubDel('b',n).then(fin2,function(e){BR.msg.style.color='#ffb3a8';BR.msg.textContent=e.message;});else fin2();}
+(function(){
+  var st=document.createElement('style');st.textContent=[
+  '#brEd{position:fixed;inset:0;z-index:16;display:flex;align-items:flex-start;justify-content:center;background:rgba(3,8,13,.78);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:max(14px,env(safe-area-inset-top,0px)) 12px 24px}#brEd.off{display:none}',
+  '#brBox{width:min(680px,100%);display:flex;flex-direction:column;gap:9px;padding:16px 14px 14px;border-radius:14px;border:1px solid rgba(240,198,114,.6);background:#101c27;color:#fff;font-family:var(--body);box-shadow:0 14px 44px rgba(0,0,0,.6)}',
+  '#brBox h3{margin:0;font:800 18px/1.3 var(--body);color:#f3d9a4}#brBox p{margin:0;font:500 12.5px/1.6 var(--body);color:#c6d3dc}#brBox p.ok{color:#9be28a;font-weight:700;min-height:1.6em}#brBox p.inf{color:#fff;font-weight:700;font-size:13.5px}',
+  '#brCv{width:100%;height:auto;border-radius:6px;cursor:pointer;touch-action:manipulation;image-rendering:pixelated}',
+  '#brIn{width:100%;box-sizing:border-box;height:46px;padding:0 12px;font:700 17px var(--body);color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.45);border-radius:9px;outline:none;user-select:text;-webkit-user-select:text}#brIn:focus{border-color:#f0c672}',
+  '#brGo{height:48px;font:800 15px var(--body);color:#201400;background:linear-gradient(180deg,#ffd77a,#e9a92c);border:0;border-radius:10px;cursor:pointer}#brGo:disabled{background:rgba(255,255,255,.14);color:#93a1ac;cursor:default}',
+  '#brBox .sub{display:flex;gap:8px;flex-wrap:wrap}#brBox .sub button{flex:1;min-width:120px;min-height:40px;padding:6px 10px;font:700 12.5px/1.3 var(--body);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:9px;cursor:pointer}#brRm{color:#ffb3a8!important}'
+  ].join('\n');document.head.appendChild(st);
+  var ed=engEl('div','off',null,document.body);ed.id='brEd';BR.ed=ed;ed.addEventListener('click',function(e){if(e.target===ed)brClose();});
+  var bx=engEl('div','',null,ed);bx.id='brBox';engEl('h3','','名を刻むレンガ（スタジアムシティ）',bx);
+  engEl('p','','スタジアムシティのメインスタンド前に、400個のレンガが敷いてあります。1個 '+BR.price+' コインで、名前や言葉（'+BR.max+'文字まで）を刻めます。スタジアムシティへは、スタート地点そばのワープから行けます。',bx);
+  BR.cnt=engEl('p','',null,bx);BR.cv=document.createElement('canvas');BR.cv.id='brCv';BR.cv.width=BR.cols*16;BR.cv.height=BR.rows*14;bx.appendChild(BR.cv);
+  BR.cv.addEventListener('click',function(e){var r=BR.cv.getBoundingClientRect(),c=Math.floor((e.clientX-r.left)/r.width*BR.cols),w=Math.floor((e.clientY-r.top)/r.height*BR.rows);if(c<0||c>=BR.cols||w<0||w>=BR.rows)return;BR.sel=w*BR.cols+c;BR.rm._a=-1;BR.rm.textContent='このレンガの文字を消す';BR.msg.textContent='';sClick(0,900,0.15);brShow();});
+  BR.info=engEl('p','inf',null,bx);
+  BR.inp=document.createElement('input');BR.inp.type='text';BR.inp.id='brIn';BR.inp.autocomplete='off';BR.inp.placeholder=BR.max+'文字まで';BR.inp.maxLength=BR.max*2;BR.inp.setAttribute('aria-label','レンガに刻む文字');bx.appendChild(BR.inp);
+  BR.num=engEl('p','',null,bx);BR.go=engEl('button','','',bx);BR.go.id='brGo';BR.go.type='button';BR.go.addEventListener('click',brBuy);BR.msg=engEl('p','ok','',bx);
+  var sub=engEl('div','sub',null,bx),fr=engEl('button','','あいている場所をえらぶ',sub);fr.type='button';BR.rm=engEl('button','','このレンガの文字を消す',sub);BR.rm.id='brRm';BR.rm.type='button';var bk=engEl('button','','もどる',sub);bk.type='button';
+  fr.addEventListener('click',function(){var f=[],n;for(n=0;n<BR.n;n++)if(!brGet(n)&&!(PUB.ok===true&&PUB.d.b[n]))f.push(n);if(!f.length)return;f.sort(function(a,b){return Math.abs(a%BR.cols-BR.cols/2)+Math.floor(a/BR.cols)*0.5-Math.abs(b%BR.cols-BR.cols/2)-Math.floor(b/BR.cols)*0.5;});BR.sel=f[0];sClick(0,900,0.15);brShow();});
+  BR.rm.addEventListener('click',brErase);bk.addEventListener('click',function(){sClick(0,700,0.2);brClose();});
+  ['keydown','keyup','keypress'].forEach(function(ev){BR.inp.addEventListener(ev,function(e){e.stopPropagation();if(ev==='keydown'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();BR.inp.blur();}});});
+  function clip(){var v=BR.inp.value;if(engLen(v)>BR.max)BR.inp.value=Array.from(v).slice(0,BR.max).join('');}
+  BR.inp.addEventListener('input',function(e){if(!e.isComposing)clip();brShow();});BR.inp.addEventListener('compositionend',function(){clip();brShow();});
+  window.addEventListener('keydown',function(e){if(e.code==='Escape'&&BR.open){e.stopImmediatePropagation();brClose();}},true);
+  setInterval(function(){try{brTick();}catch(e){}},600);
 })();
 
 var COMPANIONS=[
