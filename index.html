@@ -5554,7 +5554,8 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月17日','刻印工房：ためたコインで、アイランドシティの建物・お店（壁の銘板）、公園の遊具（ブランコ、スプリングカー、ジャングルジム、すべり台など）、クルーズ船の横に、好きな文字を刻める。タイトル画面の「刻印工房」から。建物は16文字まで、遊具は10文字まで、船は20文字まで。強さは変わらない。刻んだ文字はこの端末に残り、出撃してその場所へ行くと見られる（「次の出撃でここへ案内する」で地図のピンが立つ）／公園の看板（3か所）：画像1枚と文字（20文字まで）、押すと開くリンクをつけられる。看板の前で「看板のリンクを見る」を押すと行き先が出て、確かめてから開く。この端末にだけ保存され、ほかの人の画面には出ない／スタジアムシティに刻める場所を追加：ピッチをかこむ看板32枚（20文字まで）、ゴールの上の大型ビジョン2つ（画像・文字・リンク）、メインスタンド前の「名を刻むレンガ」400個（10文字まで、1個300コイン）／刻印工房に「みんなの刻印」の一覧（刻んだものを全員で見られる。準備ができしだい、刻んだ文字・看板・レンガが全員の画面に出るようになる）／公園の看板とスタジアムの大型ビジョンに審査を追加：出した看板はまず「審査中」になり、通ったものだけが全員の画面に出る。掲載できなかったときは理由が出て、無料で出し直せる（審査の結果は、管理者があとから変えられる）／刻印・看板・レンガの値段を10倍に変更／毎日はじめて開いたときにログインボーナス 100コイン／家や店を買えるように：建物に入ってすぐの立て札で、住宅を買ったり、店のオーナーになったりできる。買った物件は、家具24種類を自由に置いて、壁の色・床・店の名前を変えられる（この端末に保存。売ると半額もどる）／刻印は早いもの勝ちに変更：ほかの人の刻印は上書きできない（看板と大型ビジョンは今までどおり7日で交代できる）／刻印工房の説明を新しく：はじめての人向けの案内と3つの手順の絵、場所ごとに「ゲームの中でどう見えるか」の見本写真／スタート地点の「のるーと のりば」の横に、姉妹ゲーム「天神ラッシュ」の看板（近づくとリンクを開ける）。看板の上に「ChatGPTでつくってみました」の札'],
+  [['2026年12月19日','カジノのスロット3台（ノーマル・AT・ART）を、ぜんぶ「パーラー アイランドシティ」の中にまとめました。カジノのホールからパーラーに入り、中で台をえらびます。パーラーに入るときに「20歳以上ですか？」と年齢を確認します（今までは18歳）'],
+   ['2026年12月17日','刻印工房：ためたコインで、アイランドシティの建物・お店（壁の銘板）、公園の遊具（ブランコ、スプリングカー、ジャングルジム、すべり台など）、クルーズ船の横に、好きな文字を刻める。タイトル画面の「刻印工房」から。建物は16文字まで、遊具は10文字まで、船は20文字まで。強さは変わらない。刻んだ文字はこの端末に残り、出撃してその場所へ行くと見られる（「次の出撃でここへ案内する」で地図のピンが立つ）／公園の看板（3か所）：画像1枚と文字（20文字まで）、押すと開くリンクをつけられる。看板の前で「看板のリンクを見る」を押すと行き先が出て、確かめてから開く。この端末にだけ保存され、ほかの人の画面には出ない／スタジアムシティに刻める場所を追加：ピッチをかこむ看板32枚（20文字まで）、ゴールの上の大型ビジョン2つ（画像・文字・リンク）、メインスタンド前の「名を刻むレンガ」400個（10文字まで、1個300コイン）／刻印工房に「みんなの刻印」の一覧（刻んだものを全員で見られる。準備ができしだい、刻んだ文字・看板・レンガが全員の画面に出るようになる）／公園の看板とスタジアムの大型ビジョンに審査を追加：出した看板はまず「審査中」になり、通ったものだけが全員の画面に出る。掲載できなかったときは理由が出て、無料で出し直せる（審査の結果は、管理者があとから変えられる）／刻印・看板・レンガの値段を10倍に変更／毎日はじめて開いたときにログインボーナス 100コイン／家や店を買えるように：建物に入ってすぐの立て札で、住宅を買ったり、店のオーナーになったりできる。買った物件は、家具24種類を自由に置いて、壁の色・床・店の名前を変えられる（この端末に保存。売ると半額もどる）／刻印は早いもの勝ちに変更：ほかの人の刻印は上書きできない（看板と大型ビジョンは今までどおり7日で交代できる）／刻印工房の説明を新しく：はじめての人向けの案内と3つの手順の絵、場所ごとに「ゲームの中でどう見えるか」の見本写真／スタート地点の「のるーと のりば」の横に、姉妹ゲーム「天神ラッシュ」の看板（近づくとリンクを開ける）。看板の上に「ChatGPTでつくってみました」の札'],
    ['2026年12月16日','動きをなめらかに：画面の細かさを最初は軽めにして、余裕のある端末だけ自動でくっきりに上げる。数秒に1回カクッと止まるのを見つけたら、1〜2秒で細かさを下げる（今までは平均の速さしか見ておらず、止まりを見落としていた）／車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）／ART機を「パチスロ アイランドシティ」に：黒い筐体と光るLED、大きな液晶（川沿い・中央公園・花火大会のステージ、アイランドラッシュ、極アイランドラッシュの専用画面）、図柄を赤7・青7・BAR・ベル・スイカ・チェリー・リプレイの絵に、文字を金属風に。AT機も同じ筐体と図柄に／「パチスロ アイランドシティ」を新しいART機に作り直し（カジノのホールから入る別画面）：20スロ・40スロ・100スロ（1回転 60・120・300コイン）をえらべる、天井300G、川沿いと中央公園のステージ、花火大会のチャンスゾーン（期待度をためて最後にPUSH）、ナビつきのアイランドラッシュ（COMBOと上乗せ、1000枚でLIMIT BREAK）、90%で続く極アイランドラッシュ、オート・高速・目押しアシスト、データカウンター（ゲーム数・初当たりの履歴・差枚グラフ）／パチスロの入口を「パーラー アイランドシティ」に（カジノのホールから入る。入るときに年齢確認）／パチスロ アイランドシティをART機に（ラッシュ中はリプレイが増える）。レア役で「上乗せチャンス」の演出（PUSHで結果）。極ミッション（ベル6連・上乗せ3回・1000枚のどれかで極アイランドラッシュ）'],
    ['2026年12月11日','地図にピン（目印）を立てられるようにした：右上の地図を開いて行きたい場所をタップするとピンが立ち、その場所に光の柱、画面に方向と距離の目印（画面の外なら端に矢印）、ミニマップと全体マップにピンと自分からの点線が出る。別の場所をタップで移動、ピンをタップするか「ピンを消す」で消える。着くと自動で消える'],
    ['2026年12月4日','キャラクターを作り直した：箱を組み合わせた体から、骨格のあるなめらかな体・顔・髪・服に変更。歩く、走る、ダッシュ、しゃがむ、伏せる、ジャンプと着地、座る、泳ぐ、倒れるが、実際の人の動きをもとにした動作になり、銃は両手で構えて視線の上下にも合わせる／自分（三人称視点）、ほかのプレイヤー、仲間キャラクター、着せ替え画面に反映／着せ替えに「体型（男性・女性）」を追加／動作の仕上げ：車・バイク・セグウェイは手を伸ばしてから乗り、バイクとセグウェイはハンドルを握って乗る姿が見える／ブランコは鎖を握ってこぐ、スプリングカー、はしご・ジャングルジムは手足で登る、すべり台、ジップラインは滑車にぶら下がる／船では腰を下ろす・立ち上がる・デッキチェアに寝そべる・泳ぐ・ジュースを飲む／品出しはケースを抱えて歩き、棚に手を伸ばして並べる／カジノ・レジ・服の店は、手を伸ばしてから画面が切り替わる（一人称視点のときは、その一瞬だけ自分の姿が見える）／起動画面を縦向き・横向きのどちらでも整うように調整（横向きはタイトルを中央に大きく、小さい画面でもボタンや文字が重ならない・切れない）／伏せたときに体や脚が地面にめり込むのを修正（体は地面に乗り、脚は地面に沿ってのびる。伏せる途中・立ち上がる途中も沈まない）／歩き方を速さに合わせた：ゆっくり動かすと歩き、速くなるにつれて早歩き・小走り・走りへ自然につながる（構えながら・荷物を持って・後ろへ下がるときも、走りのスロー再生にならない）／バイクは、サドルに腰を下ろし、両手でハンドルを握り、足をステップに置く。ハンドルを切ると手も一緒に動き、止まると片足を地面につく（ハンドルと座席の形も手足が届くように直した）／スプリングカーは両手で持ち手を握る／コイン10万プレゼントを再開：まだ受け取っていない人は、スタート地点そばの「のるーと のりば」の横でひろえる（1回限り・期限なし）'],['2026年12月3日','アリーナ前の赤いバスケットボールの丘と、中央公園の緑の丘・ガラスのドームに、そのまま歩いて登れる／島の西側の青い建物「スーパーセンター」の中を、建物いっぱいの広さ（約70m四方・高い天井）で作り込み。入口は駐車場側。入って左が食品（青果・惣菜・パン・精肉・鮮魚・乳製品・冷凍）、右が日用品・衣料。右手前に会計：通るだけで会計できるスマートカートレーン、セルフレジ6台、有人レジ。売り場で商品をカゴに入れて会計すると使える（体力回復の食べ物、包帯、弾薬など）／のるーと利用券と駐車場の自動キーは、いる場所に近づくと手に入れ方が出る。スーパーセンターのサービスカウンターでも買える／クルーズ船でくつろげるようになりました：屋上プールデッキのデッキチェア・いす・バーのスツール、船内プロムナードのソファに座れる（近づいて「座る」）／テーブルやバーに置いてあるジュースを飲める（「ジュースを飲む」、体力 +12。しばらくするとおかわりが届く）／プールに入ると「泳ぐ」ボタンが出て、押すと泳げる（スティックで進む、もう一度押すとやめる）'],['2026年12月1日','長崎スタジアムシティを作り直しました：実際の並びに合わせて、ピッチを囲むスタンドと白い屋根、ピッチを見下ろすホテル（北側）、屋上コートのあるアリーナとノース棟（西側）、温泉テラスのあるサウス棟と立体駐車場（東側）、川沿いの道、路面電車と電停を置いています。場内の6か所に「SEGWAY のりば」ができ、セグウェイで移動できます（歩いて触れると乗れて、その場で向きを変えられます）。ジップラインはホテルの屋上からピッチの上を渡り、サウス棟のテラスに着きます。一人称視点でジャンプすると、視点も一緒に上がって下がるようになりました'],['2026年11月30日','操作ができなくなる不具合を直しました：全体マップを開くと「閉じる」ボタンが出ず、地図が画面をふさいだままになっていました（地図の外をさわっても閉じます）。指を離したことをゲームが取りこぼしても、次にさわったときに移動・視点・射撃が元に戻ります。乗り物に乗るときはダッシュ固定を解除。スマホのメモリ不足などで絵が止まったときは、固まったままにせず「読み込み直す」ボタンを出します。動かなくなったときの記録がポーズ画面の下に小さく出ます'],['2026年11月25日','タイトル画面を軽くしました：タイトルが出ている間は裏の3Dの島を描くのを休み、スマホでは背景の絵を止め絵に。スマホで開けない・落ちる・熱くなるのを防ぎます'],
@@ -8927,8 +8928,8 @@ function csWheel(g,cx,cy,R,wa,ba,res){var n=37,i,a0,st=6.2832/n;
   g.restore();}
 /* the hall, and each game */
 function csShow(v){
-  CAS.tm.forEach(clearTimeout);CAS.tm=[];cancelAnimationFrame(CAS.rraf);cancelAnimationFrame(SL.raf);SL.on=false;CAS.busy=false;CAS.view=v;cxStop();CAS.body.textContent='';CAS.msg=null;CAS.back.textContent=v==='hall'?(CAS.inG?'プロムナードへ戻る':'とじる'):'← ホールへ';csHud();
-  if(v==='hall')csHall();else if(v==='slot')csSlot();else if(v==='rou')csRou();else csBj();
+  CAS.tm.forEach(clearTimeout);CAS.tm=[];cancelAnimationFrame(CAS.rraf);cancelAnimationFrame(SL.raf);SL.on=false;CAS.busy=false;CAS.view=v;cxStop();CAS.body.textContent='';CAS.msg=null;CAS.back.textContent=v==='hall'?(CAS.inG?'プロムナードへ戻る':'とじる'):(v==='slot'?'← パーラーへ':(v==='parlor'?'← カジノへ':'← ホールへ'));csHud();
+  if(v==='hall')csHall();else if(v==='parlor')sltParlor();else if(v==='slot')csSlot();else if(v==='rou')csRou();else csBj();
 }
 function csHall(){
   var h=csEl('div','csHead','',CAS.body);var nb=csEl('b','',null,h);'CASINO'.split('').forEach(function(ch,k){var x=csEl('i','',ch,nb);x.style.animationDelay=(k*0.13)+'s';});csEl('span','','コインを賭けてあそぶ場所。ゲーム内のコインだけを使います（お金はかかりません）',h);
@@ -9274,7 +9275,7 @@ function casTick(use){
   CAS.bg=document.createElement('canvas');CAS.bg.id='csBg';ov.appendChild(CAS.bg);
   var top=csEl('div','','',ov);top.id='csTop';CAS.back=csEl('button','','とじる',top);CAS.back.id='csBack';csEl('b','','CASINO',top);var cn=csEl('span','cn','',top);CAS.coin=csEl('span','','0',cn);
   CAS.body=csEl('div','','',ov);CAS.body.id='csBody';
-  CAS.back.addEventListener('click',function(){sClick(0,700,0.2);if(CAS.view==='hall')casClose();else if(CAS.busy&&CAS.view!=='bj')return;else{if(CAS.view==='bj'&&CAS.bj&&CAS.bj.on)return;csShow('hall');}});
+  CAS.back.addEventListener('click',function(){sClick(0,700,0.2);if(CAS.view==='hall')casClose();else if(CAS.busy&&CAS.view!=='bj')return;else{if(CAS.view==='bj'&&CAS.bj&&CAS.bj.on)return;csShow(CAS.view==='slot'?'parlor':'hall');}});
   var gb=document.getElementById('gcBtn');
   var cb=document.createElement('button');cb.type='button';cb.id='csBtn';cb.appendChild(document.createElement('i'));cb.appendChild(document.createTextNode('カジノ'));
   if(gb&&gb.parentNode){var row=document.createElement('div');row.id='gcRow';gb.parentNode.insertBefore(row,gb);row.appendChild(gb);row.appendChild(cb);}
@@ -10103,13 +10104,33 @@ function sltClose(){var U=SLTU,B=U.B;if(!U.el)return;if(U.scr==='GAME')sltForce(
 function sltHostBridge(){return {
   getCoins:function(){return Math.floor(coins);},
   changeCoins:function(d){coins=Math.max(0,coins+d);csHud();if(d>0){saveMeta();try{if(typeof worldMaybe==='function')worldMaybe();}catch(e){}}},
-  onExit:function(){saveMeta();csHud();if(CAS.view==='hall')csShow('hall');}};}
-/* the hall card and the tab that used to open the old ART machine now open SLOT ISLAND CITY */
-CXM.art.t='パーラー アイランドシティ';CXM.art.tag='パチスロ店';CXM.art.d='18歳以上のお店。ART機「パチスロ アイランドシティ」が打てます。天井300G・20／40／100スロ';if(CSM==='art')CSM='n';
+  onExit:function(){saveMeta();csHud();if(CAS.view==='parlor')csShow('parlor');}};}
+/* every slot machine (normal, AT, ART) lives inside the parlor; the casino hall only has the parlor's door */
+CXM.art.t='パチスロ アイランドシティ';CXM.art.tag='ART';CXM.art.d='花火大会からラッシュへ。天井300G・20／40／100スロ';if(CSM==='art')CSM='n';
 var sltPick0=cxPick,sltStat0=cxStat;
-cxPick=function(m){if(m==='art'){if(CAS.busy)return;sltAgeAsk(function(){sltOpen(sltHostBridge());});return;}sltPick0(m);};
+cxPick=function(m){if(m==='art'){if(CAS.busy)return;sltOpen(sltHostBridge());return;}sltPick0(m);};
 cxStat=function(m){if(m!=='art')return sltStat0(m);try{var S=sltLoad(),E=S.E[S.rate];return SLT_RATES[S.rate].name+'　'+(E.st==='NORMAL'?E.g+'G':(E.st==='CZ'?'花火大会中':'ラッシュ中'));}catch(e){return '';}};
-/* ---- PARLOR ISLAND CITY : the door. Asks the age every time before the slot opens ---- */
+/* the casino hall: one door to the parlor, then the table games */
+function cxHall(){
+  csEl('div','csSec','パーラー（スロット）',CAS.body);var w=csEl('div','csHall','',CAS.body),b=csEl('button','csCard kart kpar','',w),c=document.createElement('img'),tx;c.alt='';c.src=CXI.cab;c.className='cxCab';b.appendChild(c);
+  tx=csEl('div','csCT','',b);csEl('em','','パチスロ店',tx);csEl('strong','','パーラー アイランドシティ',tx);csEl('small','','20歳以上のお店。スロット3台（ノーマル・AT・ART）は、ぜんぶこの中にあります',tx);csEl('u','','入口で年齢を確認します',tx);
+  b.addEventListener('click',function(){sClick(0,900,0.2);if(CAS.busy)return;sltAgeAsk(function(){csShow('parlor');});});
+  csEl('div','csSec','テーブルゲーム',CAS.body);w=csEl('div','csHall','',CAS.body);
+  [['rou','ルーレット','玉がどこに止まるかを当てる。赤か黒かなら2倍'],['bj','ブラックジャック','カードの合計を21に近づける。相手より近ければ勝ち']].forEach(function(q){
+    var b=csEl('button','csCard k'+q[0],'',w),c=document.createElement('canvas');c.width=360;c.height=240;b.appendChild(c);csArt(c,q[0]);var tx=csEl('div','csCT','',b);csEl('strong','',q[1],tx);csEl('small','',q[2],tx);
+    b.addEventListener('click',function(){sClick(0,900,0.2);csShow(q[0]);});});
+}
+/* inside the parlor: the three machines */
+function sltParlor(){
+  var h=csEl('div','csHead','',CAS.body);csEl('b','','PARLOR',h);csEl('span','','パーラー アイランドシティ。スロットは3台。ゲーム内のコインだけを使います（お金はかかりません）',h);
+  csEl('div','csSec','スロット',CAS.body);var w=csEl('div','csHall','',CAS.body);
+  ['n','at','art'].forEach(function(k){var q=CXM[k],b=csEl('button','csCard k'+k,'',w),c;
+    if(k==='art'){c=document.createElement('img');c.alt='';c.src=CXI.cab;c.className='cxCab';b.appendChild(c);}else{c=document.createElement('canvas');c.width=360;c.height=240;b.appendChild(c);csArt(c,'slot');}
+    var tx=csEl('div','csCT','',b);csEl('em','',q.tag,tx);csEl('strong','',q.t,tx);csEl('small','',q.d,tx);csEl('u','',cxStat(k),tx);
+    b.addEventListener('click',function(){sClick(0,900,0.2);cxPick(k);});});
+  CAS.msg=csEl('div','csMsg','打ちたい台をタップ。台の上のタブで、ほかの台にもすぐ移れます。',CAS.body);
+}
+/* ---- PARLOR ISLAND CITY : the door. Asks the age every time someone walks in ---- */
 var SLTAGE={el:null};
 function sltAgeCss(){if(document.getElementById('sltAgeCss'))return;var st=document.createElement('style');st.id='sltAgeCss';st.textContent=
 '.sltAge{position:fixed;inset:0;z-index:99991;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(2,4,12,.86);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation}'+
@@ -10131,11 +10152,11 @@ function sltAgeKey(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation(
 function sltAgeAsk(ok){var A=SLTAGE,p,bx,y,n;if(A.el)return;sltAgeCss();
   A.el=sltEl('div','sltAge','',document.body);A.el.setAttribute('role','dialog');A.el.setAttribute('aria-label','年齢確認');p=sltEl('div','sltAgeP','',A.el);
   sltEl('span','sltAgeN','PARLOR',p);sltEl('b','sltAgeT','パーラー アイランドシティ',p);sltEl('span','sltAgeM','年齢確認',p);
-  sltEl('p','sltAgeQ','あなたは18歳以上ですか？',p);sltEl('p','sltAgeS','18歳未満の方は入場できません。ゲーム内のコインだけを使います（お金はかかりません）。',p);
-  bx=sltEl('div','sltAgeB','',p);n=sltEl('button','sltAgeNo','いいえ',bx);y=sltEl('button','sltAgeY','はい（18歳以上）',bx);n.type=y.type='button';
+  sltEl('p','sltAgeQ','あなたは20歳以上ですか？',p);sltEl('p','sltAgeS','20歳未満の方は入場できません。ゲーム内のコインだけを使います（お金はかかりません）。',p);
+  bx=sltEl('div','sltAgeB','',p);n=sltEl('button','sltAgeNo','いいえ',bx);y=sltEl('button','sltAgeY','はい（20歳以上）',bx);n.type=y.type='button';
   y.addEventListener('click',function(){sltAgeClose();ok();});
-  n.addEventListener('click',function(){p.textContent='';sltEl('span','sltAgeN','PARLOR',p);sltEl('b','sltAgeT','パーラー アイランドシティ',p);sltEl('p','sltAgeQ','ごめんなさい',p);sltEl('p','sltAgeS','18歳未満の方は入場できません。',p);
-    var b2=sltEl('div','sltAgeB','',p),c=sltEl('button','sltAgeNo','ホールへ戻る',b2);c.type='button';c.addEventListener('click',sltAgeClose);});
+  n.addEventListener('click',function(){p.textContent='';sltEl('span','sltAgeN','PARLOR',p);sltEl('b','sltAgeT','パーラー アイランドシティ',p);sltEl('p','sltAgeQ','ごめんなさい',p);sltEl('p','sltAgeS','20歳未満の方は入場できません。',p);
+    var b2=sltEl('div','sltAgeB','',p),c=sltEl('button','sltAgeNo','カジノへ戻る',b2);c.type='button';c.addEventListener('click',sltAgeClose);});
   window.addEventListener('keydown',sltAgeKey,true);}
 
 /* ---------- experience pass, five rounds: (1) a leaner, more legible battle screen with bigger touch targets, (2) every press answers back, (3) the first minute is played, not read, (4) menus sorted by what they are for, (5) small screens, larger text, and nothing told by colour alone ---------- */
