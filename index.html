@@ -5555,6 +5555,7 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
   [['2026年12月20日','「今日のお題」ができました：毎日3つのお題（ロボットをたおす、ウェーブをクリアする、品出し、乗り物で走る など）が出て、達成するとその場でコインがもらえます。3つぜんぶ達成でさらにボーナス。お題は毎日0時に変わります（タイトル画面の「今日のお題」から見られます）／買った家やお店が、時間がたつごとに売上のコインを生むようになりました。家具を置くと少し増え、お店は品出しをした日にも増えます。24時間ぶんまでたまり、「今日のお題」の画面で受け取れます'],
+   ['2026年12月20日','街の灯火：街の12か所に灯火台が立ちました。5ウェーブごとに出るボスをたおすと、灯火が1つともって光の柱が立ち、コインももらえます。ともった灯火のそばにいると体力がもどります。12個ぜんぶともすと大きなボーナス／日替わりの天気：晴れ・夕焼け・霧・雨が日によって変わります（その日はみんな同じ天気）。雨の日はウェーブクリアのボーナスが1.5倍、霧の日は遠くが見えにくくなります'],
    ['2026年12月19日','カジノのスロット3台（ノーマル・AT・ART）を、ぜんぶ「パーラー アイランドシティ」の中にまとめました。カジノのホールからパーラーに入り、中で台をえらびます。パーラーに入るときに「20歳以上ですか？」と年齢を確認します（今までは18歳）／のるーと のりばの横の「天神ラッシュ」の看板は、キッズモードでもリンクを開けるようにしました（ほかの看板のリンクは、キッズモードでは今までどおり出ません）'],
    ['2026年12月17日','刻印工房：ためたコインで、アイランドシティの建物・お店（壁の銘板）、公園の遊具（ブランコ、スプリングカー、ジャングルジム、すべり台など）、クルーズ船の横に、好きな文字を刻める。タイトル画面の「刻印工房」から。建物は16文字まで、遊具は10文字まで、船は20文字まで。強さは変わらない。刻んだ文字はこの端末に残り、出撃してその場所へ行くと見られる（「次の出撃でここへ案内する」で地図のピンが立つ）／公園の看板（3か所）：画像1枚と文字（20文字まで）、押すと開くリンクをつけられる。看板の前で「看板のリンクを見る」を押すと行き先が出て、確かめてから開く。この端末にだけ保存され、ほかの人の画面には出ない／スタジアムシティに刻める場所を追加：ピッチをかこむ看板32枚（20文字まで）、ゴールの上の大型ビジョン2つ（画像・文字・リンク）、メインスタンド前の「名を刻むレンガ」400個（10文字まで、1個300コイン）／刻印工房に「みんなの刻印」の一覧（刻んだものを全員で見られる。準備ができしだい、刻んだ文字・看板・レンガが全員の画面に出るようになる）／公園の看板とスタジアムの大型ビジョンに審査を追加：出した看板はまず「審査中」になり、通ったものだけが全員の画面に出る。掲載できなかったときは理由が出て、無料で出し直せる（審査の結果は、管理者があとから変えられる）／刻印・看板・レンガの値段を10倍に変更／毎日はじめて開いたときにログインボーナス 100コイン／家や店を買えるように：建物に入ってすぐの立て札で、住宅を買ったり、店のオーナーになったりできる。買った物件は、家具24種類を自由に置いて、壁の色・床・店の名前を変えられる（この端末に保存。売ると半額もどる）／刻印は早いもの勝ちに変更：ほかの人の刻印は上書きできない（看板と大型ビジョンは今までどおり7日で交代できる）／刻印工房の説明を新しく：はじめての人向けの案内と3つの手順の絵、場所ごとに「ゲームの中でどう見えるか」の見本写真／スタート地点の「のるーと のりば」の横に、姉妹ゲーム「天神ラッシュ」の看板（近づくとリンクを開ける）。看板の上に「ChatGPTでつくってみました」の札'],
    ['2026年12月16日','動きをなめらかに：画面の細かさを最初は軽めにして、余裕のある端末だけ自動でくっきりに上げる。数秒に1回カクッと止まるのを見つけたら、1〜2秒で細かさを下げる（今までは平均の速さしか見ておらず、止まりを見落としていた）／車に乗っているあいだ受けるダメージをさらに軽く（4割減 → 6割減。バイクとヘリは今までどおり4割減）／カーラジオ：車に乗ると音楽が流れる。左上の♪ボタン（キーボードはL）で3曲とOFFを切り替え、選んだ曲は次回も同じ／タイトル画面のメニューを新しい見た目に（光るガラスの板。並びや働きは同じ）／起動したら「PRESS START」で止まるように（読み込み中にさわっても先に進まない。出てからタップで開始）／ガチャの演出を作り直し（ライトの当たるステージ、カプセルがレア度の色で力をためて割れる、SR・URは画面のふちが光る、レア度のスタンプと名前の帯）／ガチャのコスチューム11種に小物を追加（忍者のはちがね・マスク・刀、宇宙服のヘルメット、ロボのアンテナとバイザー、金ピカの肩かざりとメダル など）／カジノのスロットが3台に：今までの「LUCKY SEVEN」に加えて、AT機「LAST GUARDIAN」（ガーディアンタイム：ナビどおりに止めるとベルがそろう。30ゲームごとに継続の抽選）と、ART機「ISLAND RUSH」（アイランドラッシュと極アイランドラッシュの2種類。ゲーム数の上乗せあり、天井999）を追加／カジノのホールを見やすく（スロットとテーブルゲームに分けて表示）／ART機を「パチスロ アイランドシティ」に：黒い筐体と光るLED、大きな液晶（川沿い・中央公園・花火大会のステージ、アイランドラッシュ、極アイランドラッシュの専用画面）、図柄を赤7・青7・BAR・ベル・スイカ・チェリー・リプレイの絵に、文字を金属風に。AT機も同じ筐体と図柄に／「パチスロ アイランドシティ」を新しいART機に作り直し（カジノのホールから入る別画面）：20スロ・40スロ・100スロ（1回転 60・120・300コイン）をえらべる、天井300G、川沿いと中央公園のステージ、花火大会のチャンスゾーン（期待度をためて最後にPUSH）、ナビつきのアイランドラッシュ（COMBOと上乗せ、1000枚でLIMIT BREAK）、90%で続く極アイランドラッシュ、オート・高速・目押しアシスト、データカウンター（ゲーム数・初当たりの履歴・差枚グラフ）／パチスロの入口を「パーラー アイランドシティ」に（カジノのホールから入る。入るときに年齢確認）／パチスロ アイランドシティをART機に（ラッシュ中はリプレイが増える）。レア役で「上乗せチャンス」の演出（PUSHで結果）。極ミッション（ベル6連・上乗せ3回・1000枚のどれかで極アイランドラッシュ）'],
@@ -11468,6 +11469,94 @@ function estSell(){var A=EST.cur,R=A&&estOwned(A);if(!R)return;var back=Math.flo
     var n=el('div','','ログインボーナス　+100 コイン',document.body);n.id='dayBn';setTimeout(function(){n.style.opacity='0';},4200);setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n);},5000);}catch(e){}},1800);
 })();
 
+/* ---------- the city's beacons, and the day's weather (2026-12-20).
+   A beacon lights each time a boss (the machine of every fifth wave) falls; lit ones stay lit on this device and mend you when you stand by them.
+   The weather is the same for everybody on the same day; looks, plus a better wave bonus in the rain. Neither runs in kids mode. ---------- */
+var LT={n:0,sites:null,g:[],made:false,seen:{},t:0,healT:0,REW:1000,LAST:30000};
+try{LT.n=Math.max(0,parseInt(localStorage.getItem('ic_lt')||'0',10)||0);}catch(e){}
+function ltSites(){ // twelve fixed places on open ground around the start
+  var a=[],i,k,R=[70,165,285];
+  for(i=0;i<12;i++){var r=R[i%3],an=(Math.floor(i/3)*1.5708)+(i%3)*0.52+0.3,x0=SPAWN.x+Math.cos(an)*r,z0=SPAWN.z+Math.sin(an)*r,got=null;
+    for(k=0;k<60&&!got;k++){var q=k*2.4,x=x0+Math.cos(q)*k*1.4,z=z0+Math.sin(q)*k*1.4;if(ltFree(x,z)&&ltFree(x+1.5,z)&&ltFree(x-1.5,z)&&ltFree(x,z+1.5)&&ltFree(x,z-1.5))got=[x,z];}
+    if(got)a.push(got);}
+  return a;
+}
+function ltFree(x,z){try{if(zoneOf(x,z).i||!inIsland(x,z,5))return false;var h=Math.max(hillY(x,z)||0,0);return (groundAt(x,z)||0)-h<0.4;}catch(e){return false;}}
+function ltBuild(){
+  LT.made=true;LT.sites=ltSites();
+  var stone=new THREE.MeshStandardMaterial({roughness:0.85,metalness:0.1}),dark=new THREE.MeshStandardMaterial({roughness:0.6,metalness:0.5});stone.color.setRGB(0.3,0.3,0.32);dark.color.setRGB(0.07,0.07,0.08);
+  var gBase=new THREE.CylinderGeometry(0.55,0.7,0.5,10),gPost=new THREE.CylinderGeometry(0.11,0.14,2.6,8),gCage=new THREE.CylinderGeometry(0.34,0.26,0.62,8),gCap=new THREE.ConeGeometry(0.46,0.34,8),gBeam=new THREE.CylinderGeometry(0.75,0.4,1,10,1,true),gRing=new THREE.RingGeometry(1.5,1.8,32);
+  LT.sites.forEach(function(s,i){var y=0;try{y=Math.max(hillY(s[0],s[1])||0,0);}catch(e){}
+    var G=new THREE.Group();G.position.set(s[0],y,s[1]);
+    var b=new THREE.Mesh(gBase,stone);b.position.y=0.25;G.add(b);var p=new THREE.Mesh(gPost,dark);p.position.y=1.8;G.add(p);
+    var off=new THREE.MeshStandardMaterial({roughness:0.5,metalness:0.2});off.color.setRGB(0.12,0.12,0.14);var c=new THREE.Mesh(gCage,off);c.position.y=3.4;G.add(c);var cp=new THREE.Mesh(gCap,dark);cp.position.y=3.88;G.add(cp);
+    var glow=new THREE.MeshBasicMaterial({fog:false});glow.color.setRGB(7,4.2,1.3);
+    var bm=new THREE.MeshBasicMaterial({transparent:true,opacity:0.42,depthWrite:false,fog:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});bm.color.setRGB(1,0.62,0.2);
+    var beam=new THREE.Mesh(gBeam,bm);beam.scale.set(1,90,1);beam.position.y=3.7+45;beam.visible=false;G.add(beam);
+    var ring=new THREE.Mesh(gRing,bm.clone());ring.rotation.x=-Math.PI/2;ring.position.y=0.08;ring.visible=false;G.add(ring);
+    b.castShadow=p.castShadow=true;scene.add(G);LT.g.push({G:G,c:c,off:off,glow:glow,beam:beam,ring:ring,x:s[0],z:s[1],lit:false});});
+  ltPaint();
+}
+function ltPaint(){LT.g.forEach(function(o,i){var on=i<LT.n&&!KIDS.on;if(on===o.lit)return;o.lit=on;o.c.material=on?o.glow:o.off;o.beam.visible=o.ring.visible=on;});}
+function ltTot(){return LT.sites?LT.sites.length:12;}
+function ltBoss(id){ // a boss fell
+  if(KIDS.on||(practice&&!window.__lt)||LT.seen[id])return;LT.seen[id]=1;if(!LT.made)ltBuild();
+  var tot=ltTot(),was=LT.n;coins+=LT.REW;
+  if(was<tot){LT.n=was+1;try{localStorage.setItem('ic_lt',String(LT.n));}catch(e){}ltPaint();var o=LT.g[was];
+    if(LT.n>=tot){coins+=LT.LAST;setTimeout(function(){banner('最後の灯火がともった','街じゅうの灯火 '+tot+' / '+tot+'　ボーナス +'+LT.LAST.toLocaleString('ja-JP')+' コイン',6);},2600);}
+    else setTimeout(function(){banner('街に灯火がともった　'+LT.n+' / '+tot,'ボス撃破 +'+LT.REW.toLocaleString('ja-JP')+' コイン　灯火のそばにいると体力がもどる',5);},2600);
+    [523,659,784,1047,1319].forEach(function(f,i){tone({f:f,dur:i===4?0.7:0.16,v:0.06,type:'triangle',t0:2.6+i*0.14,rv:0.5});});
+  }else setTimeout(function(){banner('ボス撃破','+'+LT.REW.toLocaleString('ja-JP')+' コイン',3.5);},2600);
+  saveMeta();try{dqShow();}catch(e){}
+}
+/* --- weather --- */
+var WX={k:0,name:['晴れ','夕焼け','霧','雨'],on:false,veil:null,rain:null,rp:null,rv:null,fog0:null,sun0:null,si0:0,fi0:0,den:0,snd:0};
+function wxOf(day){var h=2166136261,i;day='wx'+day;for(i=0;i<day.length;i++){h^=day.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}h=Math.imul(h^(h>>>15),2246822519)>>>0;h=(h^(h>>>13))>>>0;var q=h%100;return q<46?0:(q<66?1:(q<82?2:3));}
+function wxSet(k){ // dress the world for today's weather (called when a sortie starts, and by the tests)
+  if(!WX.fog0){WX.fog0=scene.fog.color.clone();WX.sun0=sun.color.clone();WX.si0=sun.intensity;WX.fi0=fill.intensity;}
+  if(!WX.veil){var vm=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,fog:false,side:THREE.BackSide});WX.veil=new THREE.Mesh(new THREE.SphereGeometry(9000,20,12),vm);WX.veil.renderOrder=-1;WX.veil.frustumCulled=false;WX.veil.visible=false;scene.add(WX.veil);}
+  WX.k=k;var V=WX.veil.material,den=FOGD;
+  scene.fog.color.copy(WX.fog0);sun.color.copy(WX.sun0);sun.intensity=WX.si0;fill.intensity=WX.fi0;V.opacity=0;
+  if(k===1){scene.fog.color.setRGB(0.80,0.56,0.42);sun.color.setRGB(1.0,0.56,0.30);sun.intensity=WX.si0*0.92;V.color.setRGB(0.95,0.5,0.28);V.opacity=0.42;den=FOGD*1.5;}
+  else if(k===2){scene.fog.color.setRGB(0.70,0.72,0.74);sun.intensity=WX.si0*0.62;fill.intensity=WX.fi0*1.15;V.color.setRGB(0.70,0.72,0.74);V.opacity=0.93;den=0.0042;}
+  else if(k===3){scene.fog.color.setRGB(0.42,0.46,0.52);sun.intensity=WX.si0*0.42;fill.intensity=WX.fi0*0.92;V.color.setRGB(0.40,0.44,0.50);V.opacity=0.9;den=0.0011;}
+  WX.den=den;WX.veil.visible=V.opacity>0;scene.fog.density=den;seaU.uFog.value=Math.min(den,0.0009);
+  try{gunSun.color.copy(sun.color);gunSun.intensity=3.1*sun.intensity/WX.si0;}catch(e){}
+  if(k===3&&!WX.rain){var N=LOW?500:900,pos=new Float32Array(N*6),i;WX.rv=new Float32Array(N*3);
+    for(i=0;i<N;i++){WX.rv[i*3]=(Math.random()-0.5)*44;WX.rv[i*3+1]=Math.random()*26;WX.rv[i*3+2]=(Math.random()-0.5)*44;}
+    var ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.BufferAttribute(pos,3));WX.rp=pos;
+    var rm=new THREE.LineBasicMaterial({transparent:true,opacity:0.34,depthWrite:false,fog:false});rm.color.setRGB(0.75,0.82,0.95);WX.rain=new THREE.LineSegments(ge,rm);WX.rain.frustumCulled=false;scene.add(WX.rain);}
+  if(WX.rain)WX.rain.visible=k===3;
+}
+function wxTick(dt){
+  if(WX.veil&&WX.veil.visible)WX.veil.position.copy(camera.position);
+  if(scene.fog.density!==WX.den&&WX.den&&me.inGame&&!INB)scene.fog.density=WX.den;
+  if(WX.k!==3||!WX.rain)return;var indoors=!!INB;WX.rain.visible=!indoors;if(indoors)return;
+  var p=WX.rp,v=WX.rv,n=v.length/3,cx=camera.position.x,cy=camera.position.y,cz=camera.position.z,i,f=26*dt;
+  for(i=0;i<n;i++){var a=i*3,b=i*6;v[a+1]-=f;v[a]-=f*0.12;if(v[a+1]<-4){v[a+1]+=26;v[a]=(Math.random()-0.5)*44;v[a+2]=(Math.random()-0.5)*44;}
+    p[b]=cx+v[a];p[b+1]=cy+v[a+1];p[b+2]=cz+v[a+2];p[b+3]=p[b]+0.1;p[b+4]=p[b+1]+0.85;p[b+5]=p[b+2];}
+  WX.rain.geometry.attributes.position.needsUpdate=true;
+  WX.snd-=dt;if(WX.snd<=0){WX.snd=0.9;try{burst({dur:1.1,type:'bandpass',f:5200,q:0.6,v:0.012});}catch(e){}}
+}
+(function(){
+  var k0=fxKill2;fxKill2=function(v,T,d,mine){k0(v,T,d,mine);try{if(v.t===4)ltBoss(v.id);}catch(e){}};
+  var last=performance.now(),was=false,st='',gen=-1;
+  function loop(t){requestAnimationFrame(loop);var dt=Math.min(0.1,(t-last)/1000);last=t;try{
+    var inG=!!(me.inGame&&hs);
+    if(inG&&!was){ // a sortie begins: stand the beacons, pick the weather
+      if(!LT.made)ltBuild();ltPaint();var d=new Date(),k=KIDS.on?0:wxOf(d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate());if(window.__wx!==undefined)k=window.__wx;wxSet(k);
+      if(k&&!KIDS.on)setTimeout(function(){try{toast('今日の天気：'+WX.name[k]+(k===3?'（ウェーブのボーナスが1.5倍）':k===2?'（遠くが見えにくい）':''),5);}catch(e){}},6000);}
+    was=inG;if(!inG)return;
+    wxTick(dt);
+    // rain pays half as much again when a wave is cleared
+    if(hs.gen!==gen){gen=hs.gen;st=hs.st;}else if(hs.st!==st){if(st==='fight'&&hs.st==='break'&&hs.w>=1&&WX.k===3&&!practice&&!KIDS.on){var ex=Math.round((20+5*Math.min(hs.w,20))*0.5);coins+=ex;setTimeout(function(){try{toast('雨の日ボーナス　+'+ex+' コイン',3);}catch(e){}},3900);}st=hs.st;}
+    LT.t+=dt;var i,o,near=false;
+    for(i=0;i<LT.g.length;i++){o=LT.g[i];if(!o.lit)continue;var ph=(LT.t*0.5+i*0.37)%1;o.ring.scale.setScalar(1+ph*1.2);o.ring.material.opacity=0.3*(1-ph);if(Math.hypot(o.x-me.x,o.z-me.z)<6)near=true;}
+    if(near&&!me.down&&me.hp<100&&!KIDS.on){me.hp=Math.min(100,me.hp+6*dt);LT.healT-=dt;if(LT.healT<=0){LT.healT=8;toast('灯火のそば：体力がもどっていく',2.5);}}
+  }catch(e){}}
+  requestAnimationFrame(loop);
+})();
+
 /* ---------- today's three jobs, and the takings from the places you own (2026-12-20).
    Kept on this device. Nothing is counted in kids mode; fighting jobs are not counted in practice. ---------- */
 var DQ={pool:[
@@ -11514,6 +11603,7 @@ function dqShow(){var s=dqGet(),b=DQ.bar;if(b){var a=rentSum();b.firstChild.text
   s.q.forEach(function(q){var r=dqEl('div','dqQ'+(q.ok?' ok':''),null,L),t=dqEl('div','dqT',null,r);dqEl('b','',dqTxt(q),t);dqEl('span','',q.ok?'達成':'+'+dqDef(q.k)[3]+' コイン',t);
     var g=dqEl('div','dqG',null,r),f=dqEl('i','',null,g);f.style.width=Math.round(100*q.v/q.n)+'%';dqEl('small','',Math.floor(q.v).toLocaleString('ja-JP')+' / '+q.n.toLocaleString('ja-JP')+' '+dqDef(q.k)[4],r);});
   dqEl('p','dqAll'+(s.all?' ok':''),s.all?'今日のお題はぜんぶ達成しました。また明日、新しいお題が出ます。':'3つぜんぶ達成すると、さらに +'+DQ.all.toLocaleString('ja-JP')+' コイン。お題は毎日0時に変わります。',L);
+  dqEl('p','dqLt','街の灯火　'+Math.min(LT.n,ltTot())+' / '+ltTot()+'　5ウェーブごとに出るボスをたおすと、1つともります。ともった灯火のそばでは体力がもどります。',L);
   var a=rentSum(),R=DQ.rent;R.textContent='';dqEl('h4','','物件の売上',R);
   if(!a.n){dqEl('p','','まだ物件を持っていません。街の家やお店の中の「売り物件」の立て札から買えます。持っていると、時間がたつごとにコインが入ります。',R);return;}
   dqEl('p','','持っている物件 '+a.n+' 件　1時間に約 '+a.rate.toLocaleString('ja-JP')+' コイン（24時間ぶんまでたまります）。家具を置くと少し増え、お店は今日こなした品出しの数でも増えます。',R);
