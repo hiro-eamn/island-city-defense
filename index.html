@@ -5554,7 +5554,9 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月20日','「今日のお題」ができました：毎日3つのお題（ロボットをたおす、ウェーブをクリアする、品出し、乗り物で走る など）が出て、達成するとその場でコインがもらえます。3つぜんぶ達成でさらにボーナス。お題は毎日0時に変わります（タイトル画面の「今日のお題」から見られます）／買った家やお店が、時間がたつごとに売上のコインを生むようになりました。家具を置くと少し増え、お店は品出しをした日にも増えます。24時間ぶんまでたまり、「今日のお題」の画面で受け取れます'],
+  [['2026年12月23日','みんなの街：ほかの人が買った家や店が、あなたの街の同じ場所に出ます。歩いて入ると、その人の模様替えが見られ、入口のピンクの立て札で「いいね」を送れます。自分の物件に「いいね」がつくと、1件100コイン。ランキング画面の「みんな」→「物件」に一覧（地図にピンを立てられます）'],
+   ['2026年12月23日','今週のランキング：毎週 月曜の0時にゼロからやり直す「今週の撃破」「今週の品出し」。先週の10位までに入るとごほうびのコイン、3位までは称号がつきます。ランキング画面の「みんな」→「今週」（ランキングに参加している人だけ。キッズモードでは送りも見えもしません）'],
+   ['2026年12月20日','「今日のお題」ができました：毎日3つのお題（ロボットをたおす、ウェーブをクリアする、品出し、乗り物で走る など）が出て、達成するとその場でコインがもらえます。3つぜんぶ達成でさらにボーナス。お題は毎日0時に変わります（タイトル画面の「今日のお題」から見られます）／買った家やお店が、時間がたつごとに売上のコインを生むようになりました。家具を置くと少し増え、お店は品出しをした日にも増えます。24時間ぶんまでたまり、「今日のお題」の画面で受け取れます'],
    ['2026年12月20日','街の灯火：街の12か所に灯火台が立ちました。5ウェーブごとに出るボスをたおすと、灯火が1つともって光の柱が立ち、コインももらえます。ともった灯火のそばにいると体力がもどります。12個ぜんぶともすと大きなボーナス／日替わりの天気：晴れ・夕焼け・霧・雨が日によって変わります（その日はみんな同じ天気）。雨の日はウェーブクリアのボーナスが1.5倍、霧の日は遠くが見えにくくなります'],
    ['2026年12月20日','はじめての人向けのガイド：操作をおぼえたあと、「ロボットを1台たおす → ウェーブを1つクリアする → 近くのCマートへ行く」を1つずつ案内します（それぞれコインがもらえます。スキップもできます。前から遊んでいる人には出ません）'],
    ['2026年12月19日','カジノのスロット3台（ノーマル・AT・ART）を、ぜんぶ「パーラー アイランドシティ」の中にまとめました。カジノのホールからパーラーに入り、中で台をえらびます。パーラーに入るときに「20歳以上ですか？」と年齢を確認します（今までは18歳）／のるーと のりばの横の「天神ラッシュ」の看板は、キッズモードでもリンクを開けるようにしました（ほかの看板のリンクは、キッズモードでは今までどおり出ません）'],
@@ -6399,8 +6401,9 @@ function worldDraw(body,row,note){
   if(!worldOk()){note(worldArt()||!WORLD.db?'みんなのランキングは、友達用のURL（GitHub）で開いたときに見られます。':'この端末では使えません。');if(!WORLD.db||!WORLD.key)return;}
   if(!worldOk())return;
   worldMaybe();worldLoad();
-  var tg=document.createElement('div');tg.style.cssText='display:flex;gap:6px';['たたかい','品出し','コイン'].forEach(function(n,i){var q=document.createElement('button');q.type='button';q.className='sdel';q.textContent=n;q.style.cssText='flex:1;height:38px;font-size:13px;padding:0 4px;'+((WORLD.board|0)===i?'color:#1a1200;background:var(--signal);border-color:var(--signal)':'');q.addEventListener('click',function(){WORLD.board=i;socDraw();});tg.appendChild(q);});body.appendChild(tg);
+  var tg=document.createElement('div');tg.style.cssText='display:flex;gap:6px';['たたかい','品出し','コイン','今週','物件'].forEach(function(n,i){var q=document.createElement('button');q.type='button';q.className='sdel';q.textContent=n;q.style.cssText='flex:1;height:38px;font-size:12px;padding:0 2px;'+((WORLD.board|0)===i?'color:#1a1200;background:var(--signal);border-color:var(--signal)':'');q.addEventListener('click',function(){WORLD.board=i;socDraw();});tg.appendChild(q);});body.appendChild(tg);
   if(WORLD.err)note(WORLD.err);
+  if(WORLD.board===3){wkDraw(body,row,note);}else if(WORLD.board===4){hmDraw(body,row,note);}else
   if(WORLD.board===2){   // who holds the most coins, among the people on the two boards
     var CM={},CL=[];(WORLD.rows||[]).concat(WORLD.rowsP||[]).forEach(function(r){if(r.g>=0&&!CM[r.id]){CM[r.id]=1;CL.push(r);}});CL.sort(function(a,b){return b.g-a.g;});
     if(!WORLD.rows){if(!WORLD.err)note('読み込み中…');}
@@ -6418,7 +6421,7 @@ function worldDraw(body,row,note){
   else if(!WORLD.rows.length)note('まだだれも載っていません。ロボットを5台倒すと最初の1人になれます。');
   else{row(['順位','なまえ','','クリア','WAVE','撃破','品出し','コイン'],'h');WORLD.rows.forEach(function(r,i){gcRow(row([(i+1)+'位',r.n,r.m?'協力':'ソロ',r.c+' 回','WAVE '+r.w,r.k+' 台',r.p>0?r.p+' ケース':'—',r.g>=0?Number(r.g).toLocaleString()+' 枚':'—'],WORLD.a&&r.id===WORLD.a.u?'me':''),r.n,r.f);});}
   }
-  note(WORLD.on?'たたかいは、クリア回数 → 到達WAVE → 撃破数の順の上位50人です。あなたの「なまえ」、アバター（顔と服装）、いちばん良かった1回の記録、品出しの数と段位、持っているコインの数だけが、このゲームを開いた全員に見えます。顔のある行をタップすると、その人のアバターを大きく見られます。品出しが「—」の人は、まだ新しい版で記録を送っていない人です。':'いまは参加していません。あなたの記録はだれにも見えません。');
+  note(WORLD.on?'たたかいは、クリア回数 → 到達WAVE → 撃破数の順の上位50人です。あなたの「なまえ」、アバター（顔と服装）、いちばん良かった1回の記録、品出しの数と段位、持っているコインの数、今週の撃破・品出しの数、買った家や店（場所・模様替え・店の名前）だけが、このゲームを開いた全員に見えます。顔のある行をタップすると、その人のアバターを大きく見られます。品出しが「—」の人は、まだ新しい版で記録を送っていない人です。':'いまは参加していません。あなたの記録はだれにも見えません。');
   var b=document.createElement('button');b.type='button';b.className='sdel';b.textContent=WORLD.on?'ランキングに参加しない（自分の記録を消す）':'ランキングに参加する';
   b.addEventListener('click',function(){if(WORLD.on)worldOff();else{WORLD.on=true;WORLD.t=0;try{localStorage.setItem('ic_won','1');}catch(e){}worldMaybe();}socDraw();});body.appendChild(b);
 }
@@ -7323,7 +7326,7 @@ function inScan(){ // which doors are close: draw their street side, and furnish
 function inDrop(A){var i=INS.indexOf(A);if(i>=0)INS.splice(i,1);if(A.g){scene.remove(A.g);A.g.traverse(function(o){if(o.geometry&&o.geometry!==inDrop.keep)o.geometry.dispose();});A.g=null;}A.B.cb.inb=null;A.cols=[];A.wins=[];A.anim=null;}
 var INLOOT={};
 function inMini(c,mx,mz){ // doors you can walk through, as small amber marks on the minimap
-  for(var i=0;i<inNear.length&&i<40;i++){var A=inNear[i],px=mx(A.ox),py=mz(A.oz);if(px<2||py<2||px>238||py>188)continue;c.fillStyle='#1a1200';c.fillRect(px-3,py-3,6,6);c.fillStyle=A===INB?'#ffffff':(EST.my[estKey(A.B)]?'#5dff8a':'#ffc93d');c.fillRect(px-2,py-2,4,4);}
+  for(var i=0;i<inNear.length&&i<40;i++){var A=inNear[i],px=mx(A.ox),py=mz(A.oz);if(px<2||py<2||px>238||py>188)continue;c.fillStyle='#1a1200';c.fillRect(px-3,py-3,6,6);c.fillStyle=A===INB?'#ffffff':(EST.my[estKey(A.B)]?'#5dff8a':(HM.by[estKey(A.B)]&&!KIDS.on?'#ff8ad0':'#ffc93d'));c.fillRect(px-2,py-2,4,4);}
 }
 function inTick(dt,use){
   if(!inReady){inReady=true;inMats();}
@@ -7336,11 +7339,12 @@ function inTick(dt,use){
   for(i=0;i<INS.length;i++){var Z=INS[i];if(Z!==A)Z.open+=((INB===Z?1:0)-Z.open)*Math.min(1,dt*6);if(Z.anim)Z.anim(Z.open,dt);}
   if(INB&&INB.shop&&!promptAct)supTick(INB,use);
   if(INB&&!promptAct)estTick(INB,use);
+  if(INB&&!promptAct)hmTick(INB,use);
   var Z2=INB;
   if(Z2&&Z2.loot&&!INLOOT[Z2.B.id]&&!promptAct&&!me.down){inL(Z2,me.x,me.z,_il);
     if(Math.hypot(_il.u-Z2.loot.u,_il.v-Z2.loot.v)<1.6){promptTxt=KIDS.on?'たからばこを あける':'物資ケースを開ける';promptAct=true;
       if(use){quickAct('Chest_Open',{full:true,rate:1.5,t0:0.25});INLOOT[Z2.B.id]=1;Z2.loot.m.visible=false;var cn=20+(Z2.seed%5)*10,heal=me.hp<100;coins+=cn;if(heal)me.hp=Math.min(100,me.hp+30);
-        banner(KIDS.on?'みつけた！':'物資を見つけた','+'+cn+'コイン'+(heal?'　体力 +30':''),2.2);[784,988,1319].forEach(function(f,i){tone({f:f,dur:0.12,v:0.06,type:'triangle',t0:i*0.09,rv:0.3});});}}}  if(!INB&&!promptTxt&&A&&A.g&&!myVeh){inL(A,me.x,me.z,_il);if(_il.v<0&&_il.v>-5&&Math.abs(_il.u)<3.2)promptTxt=INNAME[A.kind]+'（そのまま歩いて入れます）';}
+        banner(KIDS.on?'みつけた！':'物資を見つけた','+'+cn+'コイン'+(heal?'　体力 +30':''),2.2);[784,988,1319].forEach(function(f,i){tone({f:f,dur:0.12,v:0.06,type:'triangle',t0:i*0.09,rv:0.3});});}}}  if(!INB&&!promptTxt&&A&&A.g&&!myVeh){inL(A,me.x,me.z,_il);if(_il.v<0&&_il.v>-5&&Math.abs(_il.u)<3.2){var HG=hmGuest(A);promptTxt=(HG?HG.n+' さんの'+hmKindName(HG):INNAME[A.kind])+'（そのまま歩いて入れます）';}}
 }
 
 var INBX=null;
@@ -7360,7 +7364,7 @@ function inBuild(A){
       CARD=[0.62,0.47,0.3],CEIL=[0.74,0.74,0.72],GOLD=[0.58,0.4,0.13],MAR=[0.6,0.59,0.56],WAL=[0.17,0.11,0.07],CRM=[0.52,0.48,0.41],HNK=[0.62,0.5,0.33],
       WC={house:[0.7,0.67,0.62],lobby:[0.64,0.61,0.55],office:[0.64,0.64,0.64],cafe:[0.62,0.57,0.5],clinic:[0.68,0.68,0.65],ware:[0.5,0.51,0.52],super:[0.7,0.7,0.68],spa:[0.7,0.63,0.52],ramen:[0.6,0.55,0.46]}[kind],
       BB={house:WAL,lobby:[0.2,0.2,0.2],office:[0.25,0.26,0.28],cafe:WDD,clinic:[0.45,0.62,0.55],ware:[0.75,0.6,0.1],super:[0.55,0.1,0.1],spa:WDD,ramen:WDD}[kind];
-  var EO=estOwned(A);if(EO&&EO.wc>=0&&EST.wall[EO.wc])WC=EST.wall[EO.wc][1];
+  var EO=estShown(A);if(EO&&EO.wc>=0&&EST.wall[EO.wc])WC=EST.wall[EO.wc][1];
   G.position.set(A.ox,0,A.oz);G.rotation.y=A.ang;g.box=gl.box=lt.box=ao.box=pr.box=inFBox;
   function mul(c,k){return [c[0]*k,c[1]*k,c[2]*k];}
   function pk(a){return a[Math.floor(r()*a.length)];}
@@ -11153,7 +11157,7 @@ function adErase(){var S=AD.cur,old=S?adGet(S.id):null;if(!old||!old.mine)return
   AD.go.addEventListener('click',function(){setTimeout(adAskClose,50);});no.addEventListener('click',function(){sClick(0,700,0.2);adAskClose();});
 })();
 /* ---------- engravings, billboards and bricks shared with every player: kept in the same database as the ranking, under /pub. Where that is not reachable (the Artifact copy, no signal, or the table not opened yet) everything stays on this device as before ---------- */
-var PUB={adm:false,rev:null,k:{},ok:null,d:{e:{},a:{},b:{},r:{}},img:{},imgT:{},at:0,busy:false,WEEK:6048e5,err:'',moved:false};
+var PUB={adm:false,rev:null,k:{},ok:null,d:{e:{},a:{},b:{},r:{},h:{},l:{},hr:{}},img:{},imgT:{},at:0,busy:false,WEEK:6048e5,err:'',moved:false};
 var PUBTEST=false;   // the test build never touches the real table: only the stand-in a test page supplies
 function pubCan(){if(PUBTEST&&!window.__db)return false;return worldOk()&&PUB.ok!==false;}                       // worth trying the shared table
 function pubLive(){return pubCan()&&PUB.ok===true;}                      // the shared table has answered
@@ -11162,11 +11166,14 @@ function pubName(){var e=document.getElementById('nm');return String((e&&e.value
 function pubUrl(p,tok){return WORLD.db+'/pub/'+p+'.json'+(tok?'?auth='+tok:'');}
 function pubKey(k){return typeof k==='string'&&/^([a-z]{1,4}-?[0-9]{1,5}(_-?[0-9]{1,5})?|ship)$/.test(k);}
 function pubClean(j){ // take only well-formed records; anything else in the table is ignored
-  var o={e:{},a:{},b:{},r:{}},k,u;if(!j||typeof j!=='object')return o;
+  var o={e:{},a:{},b:{},r:{},h:{},l:{},hr:{}},k,u;if(!j||typeof j!=='object')return o;
   ['e','a'].forEach(function(K){var s=j[K];if(!s||typeof s!=='object')return;for(k in s){var v=s[k];if(!pubKey(k)||!v||typeof v!=='object'||typeof v.u!=='string'||typeof v.x!=='string'||!fin(v.t))continue;
     o[K][k]={u:v.u.slice(0,40),n:engClean(typeof v.n==='string'?v.n:'',10)||'ななし',x:engClean(v.x,K==='a'?20:20),t:v.t};if(K==='a')o.a[k].l=adUrl(v.l);}});
   var b=j.b;if(b&&typeof b==='object')for(k in b){var w=b[k];if(!/^[0-9]{1,3}$/.test(k)||!w||typeof w!=='object'||typeof w.u!=='string'||typeof w.x!=='string'||!fin(w.t))continue;var x=engClean(w.x,10);if(x)o.b[+k]={u:w.u.slice(0,40),n:engClean(typeof w.n==='string'?w.n:'',10)||'ななし',x:x,t:w.t};}
   var r=j.r;if(r&&typeof r==='object')for(k in r){if(!/^[eab]_[a-z0-9_-]{1,24}$/.test(k)||!r[k]||typeof r[k]!=='object')continue;o.r[k]={};for(u in r[k])if(fin(r[k][u]))o.r[k][u]=r[k][u];}
+  var h=j.h,meU=pubUid(),KY=/^p-?[0-9]{1,5}_-?[0-9]{1,5}$/;if(h&&typeof h==='object')for(u in h){var H=h[u];if(!H||typeof H!=='object'||typeof H.x!=='string'||!fin(H.t)||u.length>40)continue;o.h[u]={n:engClean(typeof H.n==='string'?H.n:'',10)||'ななし',x:H.x.slice(0,900),t:H.t};}
+  var l=j.l;if(l&&typeof l==='object')for(u in l){if(!l[u]||typeof l[u]!=='object')continue;o.l[u]={};for(k in l[u]){if(!KY.test(k)||!l[u][k]||typeof l[u][k]!=='object')continue;var n=0,mine=false;for(var f in l[u][k])if(fin(l[u][k][f])){n++;if(f===meU)mine=true;}o.l[u][k]={n:n,me:mine};}}
+  var hr=j.hr;if(hr&&typeof hr==='object')for(u in hr){if(!hr[u]||typeof hr[u]!=='object')continue;o.hr[u]={};for(k in hr[u])if(fin(hr[u][k]))o.hr[u][k]=hr[u][k];}
   return o;
 }
 // billboards are looked at by a reviewer before anyone but their owner sees them: 'ok' passed, 'ng' turned down, 'wait' not looked at yet. Where the table has no review list, everything counts as passed
@@ -11373,6 +11380,7 @@ function estStand(A,h){ // the little board just inside the door: for sale, or w
   var t=R?'あなたの物件':'売り物件',bg=R?'#1d6a2c':'#a3271c';h.sign(t,0.46,0.26,u,h.F+1.15,v+0.017,0,bg,'#ffffff');h.sign(t,0.46,0.26,u,h.F+1.15,v-0.017,Math.PI,bg,'#ffffff');
   A.est={u:u,v:v};
   if(R&&R.nm)h.sign(R.nm,Math.min(h.W*0.6,3.2),0.42,0,h.H-0.45,h.zb-0.02,Math.PI,'#17335c','#ffffff',2);
+  if(!R)try{hmStand(A,h);}catch(e){}
 }
 function estFurnish(A,h,L){for(var i=0;i<L.length&&i<EST.max;i++){var it=estFix(A,L[i].slice());if(!it)continue;var d=EST.by[it[0]];try{d[5](h,it[1],h.T+it[2],it[3]*Math.PI/2,EST.pal[it[4]][1],it[3]);}catch(e){}}}
 function estRebuild(A){try{inDrop(A);inBuild(A);}catch(e){}}
@@ -11687,6 +11695,145 @@ function gdEnd(skip){GD.done=true;GD.i=3;gdSave();if(skip){GD.el.className='off'
     if(ok){var r=GD.R[GD.i];coins+=r;saveMeta();GD.i++;gdSave();GD.w=GD.i>=3?1.5:1.5;E.className='ok';E.children[0].textContent='✓';E.children[1].textContent='できた！　コイン +'+r;
       try{tone({f:1319,dur:0.08,v:0.05,type:'triangle'});tone({f:1760,dur:0.14,v:0.05,type:'triangle',t0:0.07});uxBuzz(20);}catch(e){}}
   }catch(e){}},250);
+})();
+/* ---------- the town you share: other players' homes and shops stand where they bought them (walk in, look round, leave a like), and a board that starts again every Monday. Both ride on the ranking switch: off there, off here. Kids mode sends and shows nothing ---------- */
+var HM={by:{},lay:{},myLikes:0,due:0,busy:false,KEY:/^p-?[0-9]{1,5}_-?[0-9]{1,5}$/,KINDS:['house','cafe','ramen','clinic','office','ware','lobby']};
+var WK={s:null,rows:null,last:null,at:0,busy:false,due:0,sent:'',tab:0,OFF:3132e5,W:6048e5,PRIZE:[5000,3000,2000]};
+function hmOn(){return pubLive()&&WORLD.on&&!KIDS.on;}
+function hmHidden(u){var H=PUB.d.h[u],R=PUB.d.hr[u];if(!H||!R)return false;var n=0,meU=pubUid();for(var f in R)if(R[f]===H.t){if(f===meU)return true;n++;}return n>=3;}
+function hmKindName(r){return r.k==='house'?'家':(r.nm||EST.label[r.k]||'店');}
+function hmIndex(){ // everything other people own, by building; the best-liked owner is the one whose room you see
+  var by={},meU=pubUid(),tot=0,u,k;
+  if(PUB.ok===true&&!KIDS.on&&PUB.d.h)for(u in PUB.d.h){var H=PUB.d.h[u];if(u!==meU&&hmHidden(u))continue;
+    H.x.split('|').slice(0,25).forEach(function(s){var a=s.split(',');if(!HM.KEY.test(a[0]))return;var kd=HM.KINDS[a[1]|0];if(!kd||EST.price[kd]===undefined)return;
+      var nm=kd==='house'?'':engClean(a.slice(3).join(' '),12);if(engBad(nm)){if(u!==meU)return;nm='';}var lk=(PUB.d.l[u]&&PUB.d.l[u][a[0]])||{n:0,me:false};
+      if(u===meU){tot+=lk.n;return;}
+      (by[a[0]]=by[a[0]]||[]).push({u:u,n:engBad(H.n)?'ななし':H.n,key:a[0],k:kd,c:clamp(a[2]|0,0,EST.max),nm:nm,lk:lk.n,liked:lk.me,t:H.t});});}
+  for(k in by)by[k].sort(function(a,b){return b.lk-a.lk||b.t-a.t;});
+  var old=HM.by;HM.by=by;HM.myLikes=tot;
+  try{INS.slice().forEach(function(A){var a=old[estKey(A.B)],b=by[estKey(A.B)];if(!estOwned(A)&&((a&&a[0].u)!==(b&&b[0].u)||(a&&a[0].t)!==(b&&b[0].t)))estRebuild(A);});}catch(e){}
+  hmThanks();if(!HM.due)HM.due=Date.now()+3000;
+}
+function hmGuest(A){ // whose room this is, if someone else's; its layout comes a moment later and the room is then put up again
+  if(!A||KIDS.on||!estCan(A)||estOwned(A))return null;var L=HM.by[estKey(A.B)];if(!L)return null;var g=null;for(var i=0;i<L.length;i++)if(L[i].k===A.kind){g=L[i];break;}if(!g)return null;
+  var id=g.u+'/'+g.key+'/'+g.t,Y=HM.lay[id];
+  if(Y===undefined){HM.lay[id]=null;wJson(pubUrl('h/'+g.u+'/'+g.key)).then(function(s){var o=null;try{o=typeof s==='string'&&s.length<=4000?JSON.parse(s):null;}catch(e){}
+      var ok=o&&typeof o==='object';HM.lay[id]=ok?{wc:fin(o.wc)&&o.wc>=0&&o.wc<EST.wall.length?o.wc|0:-1,fl:typeof o.fl==='string'&&/^[a-z]{0,8}$/.test(o.fl)?o.fl:'',L:Array.isArray(o.L)?o.L.filter(function(it){return Array.isArray(it)&&EST.by[it[0]];}).slice(0,EST.max).map(function(it){return [it[0],+it[1]||0,+it[2]||0,it[3]|0,it[4]|0];}):null}:false;
+      var g2=HM.lay[id]&&A.g?hmGuest(A):null;if(g2&&g2.u===g.u&&g2.t===g.t)estRebuild(A);},function(){HM.lay[id]=undefined;});}
+  g.rec=Y?{k:g.k,nm:g.nm,wc:Y.wc,fl:Y.fl,L:Y.L}:{k:g.k,nm:g.nm,wc:-1,fl:'',L:null};return g;
+}
+function estShown(A){var R=estOwned(A);if(R)return R;var G=hmGuest(A);return G?G.rec:null;}
+function hmStand(A,h){ // the pink plate on the other side of the door: whose place this is
+  A.hm=null;var G=hmGuest(A);if(!G)return;var u=-Math.min(h.hw-0.3,A.dw/2+0.4),v=h.T+0.4,p=h.at(u,v,0);p.cyl(0.03,0.03,1.0,0,0,0,[0.3,0.31,0.33]);p.cyl(0.14,0.16,0.03,0,0,0,[0.3,0.31,0.33]);p(0.62,0.3,0.03,0,1.0,0,[0.55,0.14,0.34]);
+  var t=G.n+' さんの'+(G.k==='house'?'家':'店');h.sign(t,0.58,0.26,u,h.F+1.15,v+0.017,0,'#b02a6c','#ffffff');h.sign(t,0.58,0.26,u,h.F+1.15,v-0.017,Math.PI,'#b02a6c','#ffffff');
+  if(G.nm)h.sign(G.nm,Math.min(h.W*0.6,3.2),0.42,0,h.H-0.45,h.zb-0.02,Math.PI,'#17335c','#ffffff',2);
+  A.hm={u:u,v:v,g:G};
+}
+function hmTick(A,use){
+  if(KIDS.on||!A.hm||me.down||EST.cur||EST.ask)return;inL(A,me.x,me.z,_il);if(Math.hypot(_il.u-A.hm.u,_il.v-A.hm.v)>1.4)return;var G=A.hm.g;
+  promptTxt=G.liked?'♥ いいね済み（'+G.n+' さんの'+hmKindName(G)+'・'+G.lk+'）':G.n+' さんの'+hmKindName(G)+'に「いいね」を送る（いま ♥'+G.lk+'）';promptAct=!G.liked&&!HM.busy;
+  if(use&&promptAct)hmLike(G);
+}
+function hmLike(G){if(G.liked||HM.busy||!pubLive())return;HM.busy=true;
+  worldAuth().then(function(tok){return wJson(pubUrl('d/l/'+G.u+'/'+G.key+'/'+pubUid(),tok),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({'.sv':'timestamp'})});})
+    .then(function(){G.liked=true;G.lk++;var L=PUB.d.l[G.u]=PUB.d.l[G.u]||{};L[G.key]={n:G.lk,me:true};toast('♥ '+G.n+' さんに「いいね」を送りました',2.6);tone({f:1175,dur:0.1,v:0.05,type:'triangle'});tone({f:1568,dur:0.3,v:0.05,type:'triangle',t0:0.1,rv:0.3});},
+      function(){toast('送れませんでした。電波のよいところでもう一度ためしてください。',3);})
+    .then(function(){HM.busy=false;});
+}
+function hmReport(r){var H=PUB.d.h[r.u];if(!H)return Promise.resolve();return worldAuth().then(function(tok){return fetch(pubUrl('d/hr/'+r.u+'/'+pubUid(),tok),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(H.t)});})
+  .then(function(x){if(!x.ok)throw new Error('x');(PUB.d.hr[r.u]=PUB.d.hr[r.u]||{})[pubUid()]=H.t;hmIndex();});}
+function hmThanks(){ // likes that arrived on your places since you last looked: a small thank-you
+  if(!hmOn())return;var seen=0;try{seen=+localStorage.getItem('ic_hk')||0;}catch(e){}var n=HM.myLikes;if(n===seen)return;try{localStorage.setItem('ic_hk',String(n));}catch(e){return;}
+  if(n>seen){var d=Math.min(n-seen,30),gain=d*100;coins+=gain;saveMeta();try{dqPill('♥ あなたの物件に「いいね」が '+d+' 件　+'+gain.toLocaleString('ja-JP')+' コイン');}catch(e){toast('あなたの物件に「いいね」が '+d+' 件つきました　+'+gain+' コイン',4);}}
+}
+function hmMine(){var L=[],k;for(k in EST.my){var R=EST.my[k];if(!HM.KEY.test(k)||!R||HM.KINDS.indexOf(R.k)<0)continue;L.push([k,R]);}L.sort(function(a,b){return (a[1].t||0)-(b[1].t||0);});return L.slice(0,25);}
+function hmLay(R){return JSON.stringify({wc:R.wc|0,fl:R.fl||'',L:R.L?R.L.slice(0,EST.max):null});}
+function hmPush(){ // put your places on the shared map (or take them off), only when something changed
+  if(HM.busy2||!pubLive()||KIDS.on)return;var st={};try{st=JSON.parse(localStorage.getItem('ic_hs')||'{}')||{};}catch(e){}
+  var L=WORLD.on?hmMine():[],x=L.map(function(a){var R=a[1];return a[0]+','+HM.KINDS.indexOf(R.k)+','+(R.L?R.L.length:0)+','+(R.k==='house'?'':String(R.nm||'').replace(/[|,]/g,' '));}).join('|').slice(0,900),sig=pubName()+'#'+x,lay={},todo=[],k;
+  L.forEach(function(a){lay[a[0]]=hmLay(a[1]);});
+  if(sig===(st.sig||'')){var same=true;for(k in lay)if(lay[k]!==(st.lay||{})[k])same=false;if(same)return;}
+  if(!L.length&&!st.sig)return;
+  HM.busy2=true;
+  worldAuth().then(function(tok){var u=pubUid(),J={'Content-Type':'application/json'},ps=[];
+      if(!L.length)ps.push(fetch(pubUrl('d/h/'+u,tok),{method:'DELETE'}));
+      else if(sig!==st.sig)ps.push(wJson(pubUrl('d/h/'+u,tok),{method:'PUT',headers:J,body:JSON.stringify({n:pubName(),x:x,t:{'.sv':'timestamp'}})}));
+      for(k in lay)if(lay[k]!==(st.lay||{})[k])ps.push(wJson(pubUrl('h/'+u+'/'+k,tok),{method:'PUT',headers:J,body:JSON.stringify(lay[k])}));
+      for(k in (st.lay||{}))if(lay[k]===undefined&&HM.KEY.test(k))ps.push(fetch(pubUrl('h/'+u+'/'+k,tok),{method:'DELETE'}));
+      return Promise.all(ps);})
+    .then(function(){try{localStorage.setItem('ic_hs',JSON.stringify({sig:L.length?sig:'',lay:lay}));if(L.length&&!localStorage.getItem('ic_ht')){localStorage.setItem('ic_ht','1');toast('あなたの家・店が、ほかの人の街にも出るようになりました（ランキング画面でOFFにできます）',6);}}catch(e){}},function(){})
+    .then(function(){HM.busy2=false;});
+}
+function hmDraw(body,row,note){ // the list on the ranking screen
+  if(KIDS.on){note('キッズモードでは見られません。');return;}
+  if(PUB.ok!==true){note(PUB.ok===false||!pubCan()?'いまは準備中です。':(PUB.err||'読み込み中…'));pubLoad();return;}
+  var L=[],k;for(k in HM.by)HM.by[k].forEach(function(r){L.push(r);});L.sort(function(a,b){return b.lk-a.lk||b.t-a.t;});
+  if(!L.length)note('まだだれの物件も出ていません。家や店を買うと、ここと街の中に出ます。');
+  L.slice(0,60).forEach(function(r){var d=document.createElement('div');d.className='sr hmR';var s=document.createElement('span');s.textContent=r.n+' さんの'+hmKindName(r)+'　'+EST.label[r.k]+'・家具'+r.c+'個　♥'+r.lk;d.appendChild(s);
+    function btn(t,fn){var b=document.createElement('button');b.type='button';b.className='sdel';b.textContent=t;b.style.cssText='flex:0 0 auto;height:34px;font-size:12px;padding:0 10px;margin-left:6px';b.addEventListener('click',function(e){e.stopPropagation();fn(b);});d.appendChild(b);return b;}
+    btn('場所にピン',function(b){var m=/^p(-?\d+)_(-?\d+)$/.exec(r.key);if(!m)return;try{pinSet(+m[1],+m[2]);b.textContent='ピンを立てました';}catch(e){}});
+    btn('通報',function(b){if(!b._a){b._a=1;b.textContent='もう一度押すと通報';return;}b.disabled=true;b.textContent='送信中…';hmReport(r).then(function(){socDraw();},function(){b.textContent='送れませんでした';});});
+    body.appendChild(d);});
+  note('ほかの人が買った家や店です。「場所にピン」で地図に目印が立ち、歩いて中に入ると、その人の模様替えが見られます。入口のピンクの立て札で「いいね」を送れます（送った相手には、あなたの名前は出ません）。あなたの物件についた「いいね」：'+HM.myLikes+' 件（1件につき100コインもらえます）。');
+}
+/* --- the weekly board --- */
+function wkB(t){t=t||Date.now();return t-((t-WK.OFF)%WK.W);}
+function wkSave(){try{localStorage.setItem('ic_wk',JSON.stringify(WK.s));}catch(e){}}
+function wkGet(){var s=WK.s,b=wkB();if(!s){try{s=JSON.parse(localStorage.getItem('ic_wk')||'null');}catch(e){s=null;}if(!s||!fin(s.b))s=null;}
+  if(!s||s.b!==b){var o=s;s={b:b,k:0,w:0,p:0};if(o&&o.b===b-WK.W&&(o.k>0||o.p>0)){s.lb=o.b;s.lk=o.k|0;s.lw=o.w|0;s.lp=o.p|0;}WK.s=s;wkSave();}
+  WK.s=s;return s;}
+function wkAdd(f,v,abs){if(KIDS.on||!(v>0))return;var s=wkGet();if(abs){if(v<=s[f])return;s[f]=v;}else s[f]+=v;s.k=Math.min(s.k,999999);s.w=Math.min(s.w,999);s.p=Math.min(s.p,999999);wkSave();if(!WK.due)WK.due=Date.now()+20000;}
+function wkSend(){ // this week's numbers, at most once a minute and only when they moved
+  if(WK.busy||!pubCan()||!WORLD.on||KIDS.on)return;var s=wkGet();if(s.k<1&&s.p<1)return;var nm=worldBest().n,sig=s.b+'|'+s.k+'|'+s.w+'|'+s.p+'|'+nm;if(sig===WK.sent)return;
+  WK.busy=true;var rec={n:nm,b:s.b,k:s.k,w:s.w,p:s.p,f:myFace.join(','),t:{'.sv':'timestamp'}};if(s.lb===s.b-WK.W){rec.lb=s.lb;rec.lk=s.lk;rec.lw=s.lw;rec.lp=s.lp;}
+  worldAuth().then(function(tok){return wJson(WORLD.db+'/wk/'+WORLD.a.u+'.json?auth='+tok,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});})
+    .then(function(){WK.sent=sig;WK.at=0;},function(){}).then(function(){WK.busy=false;});
+}
+function wkRows(j,last){var L=[];if(j&&typeof j==='object')for(var id in j){var x=j[id];if(!x||typeof x.n!=='string')continue;var k=last?x.lk:x.k,w=last?x.lw:x.w,p=last?x.lp:x.p;if(!fin(k)||!fin(p))continue;
+  L.push({id:id,n:engBad(x.n)?'ななし':x.n.slice(0,12),k:clamp(k|0,0,999999),w:clamp(w|0,0,999),p:clamp(p|0,0,999999),f:last?null:gcParse(x.f)});}return L;}
+function wkRank(L,f){return L.filter(function(r){return r[f]>0;}).sort(function(a,b){return b[f]-a[f]||(a.id<b.id?-1:1);});}
+function wkLoad(){
+  if(!pubCan()||KIDS.on||Date.now()<WK.at)return;WK.at=Date.now()+30000;var b=wkB(),q=WORLD.db+'/wk.json?orderBy=';
+  wJson(q+'%22b%22&equalTo='+b+'&limitToLast=300').then(function(j){WK.rows=wkRows(j);WK.err='';
+      return Promise.all([wJson(q+'%22b%22&equalTo='+(b-WK.W)+'&limitToLast=300'),wJson(q+'%22lb%22&equalTo='+(b-WK.W)+'&limitToLast=300')]).then(function(a){var M={},L=[];wkRows(a[0]).concat(wkRows(a[1],true)).forEach(function(r){if(!M[r.id]){M[r.id]=1;L.push(r);}});WK.last=L;wkPrize();},function(){});},
+    function(){WK.err='読み込めませんでした。電波のよいところでもう一度開いてください。';})
+    .then(function(){if(socPop&&!socPop.classList.contains('off')&&socTab===3&&WORLD.board===3)socDraw();});
+}
+function wkPlace(f){var u=pubUid(),R=wkRank(WK.last||[],f);for(var i=0;i<R.length;i++)if(R[i].id===u)return i+1;return 0;}
+function wkPrize(){ // last week's result, once: a prize for the top ten of either board
+  if(!WORLD.on||KIDS.on||!WK.last||!pubUid())return;var b=String(wkB());try{if(localStorage.getItem('ic_wkr')===b)return;localStorage.setItem('ic_wkr',b);}catch(e){return;}
+  var pk=wkPlace('k'),pp=wkPlace('p'),best=Math.min(pk||99,pp||99);if(best>10)return;var gain=best<=3?WK.PRIZE[best-1]:1000,what=(pk&&pk<=(pp||99))?'撃破':'品出し';
+  coins+=gain;saveMeta();banner('先週の'+what+'ランキング '+best+'位！','ごほうび +'+gain.toLocaleString('ja-JP')+' コイン',5);[784,988,1175,1568].forEach(function(f,i){tone({f:f,dur:i===3?0.6:0.16,v:0.06,type:'triangle',t0:i*0.13,rv:0.4});});
+}
+function wkTitle(id){var a=wkRank(WK.last||[],'k'),b=wkRank(WK.last||[],'p');if(a[0]&&a[0].id===id)return '先週の撃破王';if(b[0]&&b[0].id===id)return '先週の品出し王';for(var i=1;i<3;i++){if(a[i]&&a[i].id===id)return '先週 撃破'+(i+1)+'位';if(b[i]&&b[i].id===id)return '先週 品出し'+(i+1)+'位';}return '';}
+function wkDraw(body,row,note){
+  if(KIDS.on){note('キッズモードでは見られません。');return;}
+  wkSend();wkLoad();var s=wkGet(),f=WK.tab?'p':'k',left=Math.max(1,Math.ceil((s.b+WK.W-Date.now())/864e5));
+  var tg=document.createElement('div');tg.style.cssText='display:flex;gap:6px;margin-top:6px';['今週の撃破','今週の品出し'].forEach(function(n,i){var q=document.createElement('button');q.type='button';q.className='sdel';q.textContent=n;q.style.cssText='flex:1;height:34px;font-size:12px;padding:0 4px;'+((WK.tab|0)===i?'color:#1a1200;background:var(--signal);border-color:var(--signal)':'');q.addEventListener('click',function(){WK.tab=i;socDraw();});tg.appendChild(q);});body.appendChild(tg);
+  if(WK.err)note(WK.err);
+  if(!WK.rows){if(!WK.err)note('読み込み中…');}
+  else{var R=wkRank(WK.rows,f).slice(0,50);
+    if(!R.length)note(WK.tab?'今週はまだだれも品出しをしていません。1ケース並べると最初の1人になれます。':'今週はまだだれも載っていません。ロボットを1台倒すと最初の1人になれます。');
+    else{row(WK.tab?['順位','なまえ','今週の品出し','称号']:['順位','なまえ','今週の撃破','最高WAVE','称号'],'h');R.forEach(function(r,i){var c=WK.tab?[(i+1)+'位',r.n,r.p+' ケース',wkTitle(r.id)]:[(i+1)+'位',r.n,r.k+' 台','WAVE '+r.w,wkTitle(r.id)];gcRow(row(c,WORLD.a&&r.id===WORLD.a.u?'me':''),r.n,r.f);});}}
+  if(WK.last){var T=wkRank(WK.last,f).slice(0,3);if(T.length)note('先週の'+(WK.tab?'品出し':'撃破')+'　'+T.map(function(r,i){return (i+1)+'位 '+r.n+'（'+(WK.tab?r.p+'ケース':r.k+'台')+'）';}).join('　'));}
+  note('毎週 月曜の0時にゼロからやり直しです（あと'+left+'日）。あなたの今週：撃破 '+s.k+' 台・最高 WAVE '+s.w+'・品出し '+s.p+' ケース。先週の10位までに入ると、次に開いたときにごほうびのコイン（1位 5,000／2位 3,000／3位 2,000／10位まで 1,000）がもらえ、3位までは称号がつきます。練習モードの撃破は数えません。');
+}
+(function(){
+  var _ea=engAll;engAll=function(){try{hmIndex();}catch(e){}return _ea.apply(this,arguments);};
+  var _es=estSave;estSave=function(){var r=_es.apply(this,arguments);HM.due=Date.now()+4000;return r;};
+  var _wo=worldOff;worldOff=function(){_wo.apply(this,arguments);HM.due=Date.now()+500;WK.sent='';try{if(pubCan()&&WORLD.a)worldAuth().then(function(tok){return fetch(WORLD.db+'/wk/'+WORLD.a.u+'.json?auth='+tok,{method:'DELETE'});}).catch(function(){});}catch(e){}};
+  var _sp=spAdd;spAdd=function(n,cases){_sp(n,cases);if(cases>0&&(SHIFT.on||!practice))wkAdd('p',cases);};
+  var k0=-1;
+  setInterval(function(){try{
+    var now=Date.now();
+    if(HM.due&&now>=HM.due){HM.due=0;hmPush();}
+    if(WK.due&&now>=WK.due&&!WK.busy){WK.due=0;wkSend();}
+    if(KIDS.on||!me.inGame||!hs||practice){k0=-1;return;}
+    if(k0<0||myKills<k0)k0=myKills;if(myKills>k0){wkAdd('k',myKills-k0);k0=myKills;}
+    if(hs.st==='fight'&&hs.w>=1)wkAdd('w',hs.w,true);
+  }catch(e){}},1000);
+  setTimeout(function(){try{if(KIDS.on||window.__noDay)return;wkGet();pubLoad();wkLoad();wkSend();}catch(e){}},9000);   // on opening: last week's result, and whatever is new on your places
+  var st=document.createElement('style');st.textContent='.sr.hmR{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0}.sr.hmR span{flex:1 1 200px;text-align:left;white-space:normal}';document.head.appendChild(st);
 })();
 
 var COMPANIONS=[
