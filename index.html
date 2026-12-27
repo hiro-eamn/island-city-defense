@@ -5554,7 +5554,8 @@ var elGoal,elClear,elFlash,elWear,bBand,bKit;
   bBand.addEventListener('pointerdown',function(e){e.preventDefault();useBand();});bKit.addEventListener('pointerdown',function(e){e.preventDefault();useKit();});
   // what changed and when, on the start card
   var h=el('div','hist','',null,null),card=$('card');card.insertBefore(h,$('how'));
-  [['2026年12月23日','みんなの街：ほかの人が買った家や店が、あなたの街の同じ場所に出ます。歩いて入ると、その人の模様替えが見られ、入口のピンクの立て札で「いいね」を送れます。自分の物件に「いいね」がつくと、1件100コイン。ランキング画面の「みんな」→「物件」に一覧（地図にピンを立てられます）'],
+  [['2026年12月27日','キッズモードでも、仲間図鑑でえらんだ仲間（人）が相棒としてついてくるようになりました（えらんでいないときは、これまでどおりロボット）'],
+   ['2026年12月23日','みんなの街：ほかの人が買った家や店が、あなたの街の同じ場所に出ます。歩いて入ると、その人の模様替えが見られ、入口のピンクの立て札で「いいね」を送れます。自分の物件に「いいね」がつくと、1件100コイン。ランキング画面の「みんな」→「物件」に一覧（地図にピンを立てられます）'],
    ['2026年12月23日','今週のランキング：毎週 月曜の0時にゼロからやり直す「今週の撃破」「今週の品出し」。先週の10位までに入るとごほうびのコイン、3位までは称号がつきます。ランキング画面の「みんな」→「今週」（ランキングに参加している人だけ。キッズモードでは送りも見えもしません）'],
    ['2026年12月20日','「今日のお題」ができました：毎日3つのお題（ロボットをたおす、ウェーブをクリアする、品出し、乗り物で走る など）が出て、達成するとその場でコインがもらえます。3つぜんぶ達成でさらにボーナス。お題は毎日0時に変わります（タイトル画面の「今日のお題」から見られます）／買った家やお店が、時間がたつごとに売上のコインを生むようになりました。家具を置くと少し増え、お店は品出しをした日にも増えます。24時間ぶんまでたまり、「今日のお題」の画面で受け取れます'],
    ['2026年12月20日','街の灯火：街の12か所に灯火台が立ちました。5ウェーブごとに出るボスをたおすと、灯火が1つともって光の柱が立ち、コインももらえます。ともった灯火のそばにいると体力がもどります。12個ぜんぶともすと大きなボーナス／日替わりの天気：晴れ・夕焼け・霧・雨が日によって変わります（その日はみんな同じ天気）。雨の日はウェーブクリアのボーナスが1.5倍、霧の日は遠くが見えにくくなります'],
@@ -6169,11 +6170,11 @@ var HERO=(function(){
     sp.scale.set(w,w*0.25,1);sp.onBeforeRender=function(r,s,cam){var p=this.parent;if(!p)return;var k=clamp(Math.hypot(cam.position.x-p.position.x,cam.position.z-p.position.z)/7,0.45,1);this.scale.set(w*k,w*0.25*k,1);};
   }
   function body(){ // the robot, or the companion you chose in the picture book: a person in the colours of their picture, with their own weapon
-    var c=(typeof CGA!=='undefined'&&!KIDS.on)?CGA.cur():null,k=c?c.id:'robot';if(k===kind)return;kind=k;
+    var c=(typeof CGA!=='undefined')?CGA.cur():null,k=c?c.id:'robot';if(k===kind)return;kind=k;
     if(HUM){scene.remove(HUM.g);HUM=null;}RG.visible=false;
     if(c){makePlayer.ov=CGA.cols(c);try{HUM=makePlayer('cmp'+c.id,c.name,CGA.face(c),0);}catch(e){HUM=null;}makePlayer.ov=null;}
-    if(HUM){HUM.g.visible=false;try{HUM.sp.position.y=2.08;labFit(HUM.sp,1.2);}catch(e){}G=HUM.g;P={hips:HUM.hips,lL:{th:HUM.lL.th,sn:HUM.lL.sh},lR:{th:HUM.lR.th,sn:HUM.lR.sh},aL:DUM,aR:DUM};HB=0.95;W=CGA.wpn(c);beam.material.color.setRGB(2.2,1.7,0.8);
-      if(me.inGame)banner(c.name+' が一緒に戦います',c.role+'・'+c.weapon,3);}
+    if(HUM){HUM.g.visible=false;try{HUM.sp.position.y=2.08;labFit(HUM.sp,1.2);}catch(e){}G=HUM.g;P={hips:HUM.hips,lL:{th:HUM.lL.th,sn:HUM.lL.sh},lR:{th:HUM.lR.th,sn:HUM.lR.sh},aL:DUM,aR:DUM};HB=0.95;W=CGA.wpn(c);if(KIDS.on&&KIDS.water)beam.material.color.setRGB(0.5,1.3,2.2);else beam.material.color.setRGB(2.2,1.7,0.8);
+      if(me.inGame){if(KIDS.on)banner(c.name+' が いっしょだよ','',3);else banner(c.name+' が一緒に戦います',c.role+'・'+c.weapon,3);}}
     else{G=RG;P=RP;HB=1.12;W=null;kind='robot';beam.material.color.setRGB(0.4,1.8,1.0);}
     H.hidden=true;
   }
